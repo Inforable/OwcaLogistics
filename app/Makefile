@@ -1,29 +1,37 @@
-.PHONY: build run test clean all
+.PHONY: clean compile test run package
 
-# Download JavaFX SDK if needed
-javafx-sdk:
-    curl -L "https://download2.gluonhq.com/openjfx/17.0.1/openjfx-17.0.1_osx-x64_bin-sdk.zip" -o javafx-sdk.zip
-    unzip -o javafx-sdk.zip
-    rm javafx-sdk.zip
+# Default target
+all: compile
 
-# Build with JavaFX
-build: javafx-sdk
-    export PATH_TO_FX="$(PWD)/javafx-sdk-17.0.1/lib" && \
-    mvn clean package
+# Clean build artifacts
+clean:
+	mvn clean
 
-# Run tests with JavaFX
-test: javafx-sdk
-    export PATH_TO_FX="$(PWD)/javafx-sdk-17.0.1/lib" && \
-    mvn test -Dtestfx.robot=glass -Dglass.platform=Monocle -Dmonocle.platform=Headless -Dprism.order=sw
+# Compile the project
+compile:
+	mvn compile
+
+# Run tests
+test:
+	mvn test
 
 # Run the application
-run: javafx-sdk
-    export PATH_TO_FX="$(PWD)/javafx-sdk-17.0.1/lib" && \
-    java --module-path "$$PATH_TO_FX" --add-modules javafx.controls,javafx.fxml -jar target/courier-app-1.0-SNAPSHOT.jar
+run:
+	mvn javafx:run
 
-# Clean the build artifacts
-clean:
-    mvn clean
+# Package the application
+package:
+	mvn package
 
-# Build and run
-all: build run
+# Install dependencies
+install:
+	mvn install
+
+# Generate documentation
+docs:
+	mvn javadoc:javadoc
+
+# Create directories
+init:
+	mkdir -p data/shipments data/couriers data/parcels data/users data/settings
+	mkdir -p courier_photos plugins output_reports customs_documents

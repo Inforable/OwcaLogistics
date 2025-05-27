@@ -1,21 +1,33 @@
 body {
-    -fx-background-color: #f0f0f0;
+  -fx-background-color: #f5f5f5;
 }
 
 .button {
-    -fx-background-color: #007bff;
-    -fx-text-fill: white;
-    -fx-padding: 10px 20px;
-    -fx-font-size: 14px;
-    -fx-border-radius: 5px;
-    -fx-background-radius: 5px;
+  -fx-background-color: #2196f3;
+  -fx-text-fill: white;
+  -fx-padding: 10px 20px;
+  -fx-font-size: 14px;
+  -fx-border-radius: 5px;
+  -fx-background-radius: 5px;
 }
 
 .button:hover {
-    -fx-background-color: #0056b3;
+  -fx-background-color: #1976d2;
 }
 
 .label {
-    -fx-font-size: 16px;
-    -fx-text-fill: #333;
+  -fx-font-size: 14px;
+  -fx-text-fill: #333333;
+}
+
+.text-field {
+  -fx-padding: 8px;
+  -fx-background-radius: 3px;
+  -fx-border-color: #cccccc;
+  -fx-border-radius: 3px;
+}
+
+.table-view {
+  -fx-background-color: white;
+  -fx-border-color: #e0e0e0;
 }

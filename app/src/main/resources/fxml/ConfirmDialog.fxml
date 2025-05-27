@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <!-- Confirm dialog implementation -->
+   <center>
+      <VBox alignment="CENTER" spacing="15.0">
+         <children>
+            <Label fx:id="messageLabel" text="Are you sure?" />
+            <HBox alignment="CENTER" spacing="10.0">
+               <children>
+                  <Button fx:id="confirmButton" text="Confirm" />
+                  <Button fx:id="cancelButton" text="Cancel" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

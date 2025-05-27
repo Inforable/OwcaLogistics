@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Main-Class: com.owca.logistics.Main
+Implementation-Title: OWCA Logistics Management System
+Implementation-Version: 1.0.0
+Implementation-Vendor: OWCA Team
+Built-By: Maven
+Build-Jdk: 17
+Created-By: Apache Maven 3.9.0

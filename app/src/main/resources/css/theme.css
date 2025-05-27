@@ -1,0 +1,20 @@
+/* Theme CSS for additional styling */
+.primary-color {
+  -fx-background-color: #2196f3;
+}
+
+.secondary-color {
+  -fx-background-color: #ffc107;
+}
+
+.success-color {
+  -fx-background-color: #4caf50;
+}
+
+.error-color {
+  -fx-background-color: #f44336;
+}
+
+.warning-color {
+  -fx-background-color: #ff9800;
+}

@@ -1,0 +1,18 @@
+/* Login specific styles */
+.login-container {
+  -fx-background-color: linear-gradient(to bottom, #2196f3, #1976d2);
+  -fx-padding: 40px;
+}
+
+.login-form {
+  -fx-background-color: white;
+  -fx-background-radius: 10px;
+  -fx-padding: 30px;
+  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.3), 10, 0, 0, 5);
+}
+
+.login-title {
+  -fx-font-size: 24px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #333333;
+}

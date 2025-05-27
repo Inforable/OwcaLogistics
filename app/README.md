@@ -1,81 +1,264 @@
-# Template Tugas Besar 2
+<div align="center">
+  <h1>🚚 OWCA Logistics Management System</h1>
+  <p><em>A comprehensive logistics management system built with JavaFX and Maven</em></p>
+  
+  ![Java](https://img.shields.io/badge/Java-17+-orange?style=for-the-badge&logo=java)
+  ![JavaFX](https://img.shields.io/badge/JavaFX-19+-blue?style=for-the-badge&logo=java)
+  ![Maven](https://img.shields.io/badge/Maven-3.6+-red?style=for-the-badge&logo=apache-maven)
+  ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+</div>
 
-## Prerequisites
+---
 
-- Java Development Kit (JDK) 8 or higher
-- JavaFX SDK
-- Apache Maven
+## 📋 Table of Contents
 
-## Installation
+- [✨ Features](#-features)
+- [⚡ Quick Start](#-quick-start)
+- [🛠️ Installation](#️-installation)
+- [🚀 Running the Application](#-running-the-application)
+- [🧪 Testing](#-testing)
+- [🔧 Plugin Development](#-plugin-development)
+- [🐛 Common Problems](#-common-problems)
+- [📚 Documentation](#-documentation)
 
-1. **Download JavaFX SDK:**
+## ✨ Features
 
-   Pakai curl, download JavaFX SDK. Untuk memudahkan, pastikan lakukan command ini pada folder `app/` bukan pada root directory.
+<table>
+  <tr>
+    <td>
+      <h3>🔐 Authentication System</h3>
+      <ul>
+        <li>Secure user login</li>
+        <li>Role-based access (Admin/Courier)</li>
+        <li>Session management</li>
+      </ul>
+    </td>
+    <td>
+      <h3>📦 Shipment Management</h3>
+      <ul>
+        <li>Domestic & International shipping</li>
+        <li>Real-time tracking</li>
+        <li>Status updates</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3>👨‍💼 Courier Management</h3>
+      <ul>
+        <li>Courier profiles</li>
+        <li>Task assignment</li>
+        <li>Performance tracking</li>
+      </ul>
+    </td>
+    <td>
+      <h3>📊 Analytics Dashboard</h3>
+      <ul>
+        <li>Real-time statistics</li>
+        <li>Performance metrics</li>
+        <li>Visual reports</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3>🔌 Plugin System</h3>
+      <ul>
+        <li>Extensible architecture</li>
+        <li>Custom plugin development</li>
+        <li>Hot-swappable modules</li>
+      </ul>
+    </td>
+    <td>
+      <h3>📄 Report Generation</h3>
+      <ul>
+        <li>PDF reports</li>
+        <li>Custom templates</li>
+        <li>Automated scheduling</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
-   ```bash
-   curl -L "https://download2.gluonhq.com/openjfx/21.0.2/openjfx-21.0.2_linux-x64_bin-sdk.zip" -o javafx-sdk.zip
-   ```
+## ⚡ Quick Start
 
-2. **Unzip JavaFX SDK**
+```bash
+# Clone the repository
+git clone <repository-url>
+cd app
 
-   Setelah download berhasil, unzip sdk.
+# Quick run (after installation)
+mvn javafx:run
+```
 
-   ```bash
-   unzip javafx-sdk.zip
-   ```
+## 🛠️ Installation
 
-3. **Set Path Variable untuk JavaFX SDK:**
+### Prerequisites
 
-   Set `PATH_TO_FX` env variable
+> **📋 Requirements:**
+> - Java Development Kit (JDK) 17 or higher
+> - Apache Maven 3.6+
+> - JavaFX SDK 19+
 
-   ```bash
-   export PATH_TO_FX="$PWD/javafx-sdk-21.0.2/lib"
-   ```
+### Step-by-Step Installation
 
-4. **Compile Aplikasi**
+#### 1. 📥 Download JavaFX SDK
 
-   Untuk membuat runnable JAR file, gunakan command berikut.
+Navigate to the `app/` directory and download JavaFX SDK:
 
-   ```bash
-   mvn package
-   ```
+```bash
+curl -L "https://download2.gluonhq.com/openjfx/21.0.2/openjfx-21.0.2_linux-x64_bin-sdk.zip" -o javafx-sdk.zip
+```
 
-   Jar file akan berada di folder `target/`. Jalankan jar file dengan command berikut.
+#### 2. 📂 Extract JavaFX SDK
 
-   ```bash
-   java --module-path $PATH_TO_FX --add-modules javafx.controls,javafx.fxml -jar target/courier-app-1.0-SNAPSHOT.jar
-   ```
+```bash
+unzip javafx-sdk.zip
+```
 
-5. **Menjalankan Unit Testing**
+#### 3. 🔧 Set Environment Variables
 
-   Untuk menjalankan unit testing, gunakan command berikut.
+```bash
+export PATH_TO_FX="$PWD/javafx-sdk-21.0.2/lib"
+```
 
-   ```bash
-   mvn test -Djava.awt.headless=true -Dtestfx.robot=glass -Dglass.platform=Monocle -Dmonocle.platform=Headless -Dprism.order=sw
-   ```
+> **💡 Tip:** Add this to your `.bashrc` or `.zshrc` for permanent setup
 
-## Common Problems
+#### 4. 🔨 Build the Application
 
-1. Rendering Issue untuk MacOS Apple Silicon (Development)
+```bash
+mvn clean package
+```
 
-   Seharusnya ini tidak terjadi karena seharusnya menggunakan lingkungan Linux, tetapi jika kalian ada yang memakai MacOS untuk development (tidak disarankan), ini beberapa fix yang bisa dilakukan, download JavaFX SDK dengan `arch64`.
+## 🚀 Running the Application
 
-   **Cek arsitektur sistem:**
-   ```bash
-   <!-- Cek apakah sistem menggunakan ARM architecture (Apple Silicon) -->
-   uname -m
-   ```
+### Development Mode
 
-   ```bash
-   <!-- Download JavaFX SDK untuk Apple Silicon (M1/M2/M3) -->
-   curl -L "https://download2.gluonhq.com/openjfx/21.0.2/openjfx-21.0.2_osx-aarch64_bin-sdk.zip" -o javafx-sdk.zip
+```bash
+mvn javafx:run
+```
 
-   <!-- Unzip file -->
-   unzip javafx-sdk.zip
+### Production Mode
 
-   <!-- Set path -->
-   export PATH_TO_FX="$PWD/javafx-sdk-21.0.2/lib"
+```bash
+java --module-path $PATH_TO_FX \
+     --add-modules javafx.controls,javafx.fxml \
+     -jar target/courier-app-1.0-SNAPSHOT.jar
+```
 
-   <!-- Jalankan aplikasi dengan tambahan flag berikut -->
-   java --module-path $PATH_TO_FX --add-modules javafx.controls,javafx.fxml -Dprism.order=sw -jar target/courier-app-1.0-SNAPSHOT.jar
-   ```
+## 🧪 Testing
+
+Run the complete test suite:
+
+```bash
+mvn test -Djava.awt.headless=true \
+         -Dtestfx.robot=glass \
+         -Dglass.platform=Monocle \
+         -Dmonocle.platform=Headless \
+         -Dprism.order=sw
+```
+
+### Test Coverage
+
+- ✅ Unit Tests
+- ✅ Integration Tests
+- ✅ Plugin Tests
+- ✅ UI Tests (Headless)
+
+## 🔧 Plugin Development
+
+The OWCA Logistics system supports custom plugins for extended functionality:
+
+- 📊 **Analytics Plugins** - Custom data visualization
+- 📄 **Report Plugins** - Custom report formats
+- 🚗 **Simulator Plugins** - Driver simulation modules
+
+See the [Plugin Development Guide](docs/plugin-development.md) for detailed instructions.
+
+## 🐛 Common Problems
+
+### 🍎 macOS Apple Silicon Issues
+
+For development on macOS Apple Silicon (M1/M2/M3), use ARM64 JavaFX:
+
+<details>
+<summary>Click to expand macOS fix</summary>
+
+#### Check System Architecture
+```bash
+# Verify ARM architecture
+uname -m
+```
+
+#### Download ARM64 JavaFX SDK
+```bash
+# Download JavaFX SDK for Apple Silicon
+curl -L "https://download2.gluonhq.com/openjfx/21.0.2/openjfx-21.0.2_osx-aarch64_bin-sdk.zip" -o javafx-sdk.zip
+
+# Extract and setup
+unzip javafx-sdk.zip
+export PATH_TO_FX="$PWD/javafx-sdk-21.0.2/lib"
+```
+
+#### Run with Additional Flags
+```bash
+java --module-path $PATH_TO_FX \
+     --add-modules javafx.controls,javafx.fxml \
+     -Dprism.order=sw \
+     -jar target/courier-app-1.0-SNAPSHOT.jar
+```
+
+</details>
+
+### 🐧 Linux Issues
+
+<details>
+<summary>Common Linux troubleshooting</summary>
+
+- **Missing JavaFX**: Install OpenJFX package
+- **Permission Issues**: Check file permissions
+- **Display Issues**: Set `DISPLAY` environment variable
+
+</details>
+
+### 🪟 Windows Issues
+
+<details>
+<summary>Windows-specific solutions</summary>
+
+- **Path Separators**: Use `;` instead of `:` in classpath
+- **PowerShell**: Use PowerShell for better command support
+- **Encoding**: Set UTF-8 encoding for proper character display
+
+</details>
+
+## 📚 Documentation
+
+| Document | Description |
+|----------|-------------|
+| [API Documentation](docs/api.md) | Complete API reference |
+| [Plugin Development](docs/plugin-development.md) | Plugin creation guide |
+| [Database Schema](docs/database.md) | Data structure documentation |
+| [User Manual](docs/user-manual.md) | End-user documentation |
+
+## 🤝 Contributing
+
+1. 🍴 Fork the repository
+2. 🌟 Create a feature branch
+3. 💻 Make your changes
+4. ✅ Add tests
+5. 📝 Update documentation
+6. 🚀 Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+<div align="center">
+  <p>Made with ❤️ by the ZZZ Team</p>
+  <p>
+    <a href="#-table-of-contents">Back to Top ⬆️</a>
+  </p>
+</div>
