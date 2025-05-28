@@ -1,7 +1,87 @@
 package com.owca.logistics.repository;
 
-import com.owca.logistics.model.User;
+import com.owca.logistics.datastore.IDataStoreAdapter;
+import com.owca.logistics.model.User; // Diperlukan untuk anotasi @JsonSubTypes jika pakai Jackson
 
+/**
+ * Repository implementation for User entities.
+ * Extends AbstractFileRepository to handle file-based persistence.
+ * This repository will store instances of User's concrete subclasses
+ * (e.g., Admin, Courier). The IDataStoreAdapter implementation
+ * (e.g., JsonDataStoreAdapter with Jackson) must be configured to handle
+ * polymorphism.
+ */
 public class UserRepository extends AbstractFileRepository<User, String> {
-    // User repository implementation
+
+    // Path default untuk file data pengguna.
+    private static final String DEFAULT_USER_DATA_FILE = "data/users.json"; // atau .xml
+
+    /**
+     * Constructor for UserRepository.
+     *
+     * @param dataStoreAdapter The data store adapter (e.g., JsonDataStoreAdapter or XmlDataStoreAdapter)
+     * to be used for reading and writing user data.
+     */
+    public UserRepository(IDataStoreAdapter<User> dataStoreAdapter) {
+        super(DEFAULT_USER_DATA_FILE, dataStoreAdapter);
+    }
+
+    /**
+     * Constructor for UserRepository allowing a custom data file path.
+     *
+     * @param dataFilePath     The custom path to the user data file.
+     * @param dataStoreAdapter The data store adapter to be used.
+     */
+    public UserRepository(String dataFilePath, IDataStoreAdapter<User> dataStoreAdapter) {
+        super(dataFilePath, dataStoreAdapter);
+    }
+
+    /**
+     * Mengambil ID dari objek User.
+     *
+     * @param user Objek User (atau turunannya, Admin/Courier).
+     * @return String yang merupakan ID dari User.
+     */
+    @Override
+    protected String getEntityId(User user) {
+        if (user == null) {
+            throw new IllegalArgumentException("Objek User tidak boleh null untuk mendapatkan ID.");
+        }
+        return user.getUserId(); // Menggunakan getUserId() dari kelas User
+    }
+
+    // Catatan Penting untuk Serialisasi/Deserialisasi Polymorphic:
+    // Sama seperti pada ShipmentRepository, jika digunakan Jackson untuk
+    // JsonDataStoreAdapter, perlu ditambahkan anotasi seperti @JsonTypeInfo
+    // dan @JsonSubTypes pada kelas abstrak User agar Jackson tahu cara membuat
+    // instance dari kelas konkret yang benar (Admin atau Courier) saat deserialisasi.
+    //
+    // Contoh Anotasi di User.java (jika menggunakan Jackson):
+    // @JsonTypeInfo(
+    //   use = JsonTypeInfo.Id.NAME,
+    //   include = JsonTypeInfo.As.PROPERTY,
+    //   property = "userConcreteType") // nama field untuk menyimpan info tipe
+    // @JsonSubTypes({
+    //   @JsonSubTypes.Type(value = Admin.class, name = "admin"),
+    //   @JsonSubTypes.Type(value = Courier.class, name = "courier")
+    // })
+    // public abstract class User { ... }
+
+    // Metode spesifik untuk UserRepository bisa ditambahkan di sini jika diperlukan.
+    // Misalnya: findByUsername(String username), findByRole(UserRole role), dll.
+    /*
+    public Optional<User> findByUsername(String username) {
+        if (username == null || username.trim().isEmpty()) {
+            return Optional.empty();
+        }
+        lock.readLock().lock();
+        try {
+            return entitiesCache.stream()
+                                .filter(user -> username.equals(user.getUsername())) // Asumsi User punya getUsername()
+                                .findFirst();
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
+    */
 }
