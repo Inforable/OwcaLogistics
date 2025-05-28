@@ -2,11 +2,22 @@ package com.owca.logistics.model;
 
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.owca.logistics.enums.UserRole;
 
 /**
  * Base User model class
  */
+
+@JsonTypeInfo(
+  use = JsonTypeInfo.Id.NAME,
+  include = JsonTypeInfo.As.PROPERTY,
+  property = "userConcreteType") // nama field untuk menyimpan info tipe
+@JsonSubTypes({
+  @JsonSubTypes.Type(value = Admin.class, name = "admin"),
+  @JsonSubTypes.Type(value = Courier.class, name = "courier")
+})
 public abstract class User {
   protected String userID;
   protected String username;

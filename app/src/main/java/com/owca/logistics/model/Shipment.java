@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.owca.logistics.enums.ParcelSystemStatus;
 import com.owca.logistics.enums.ShipmentStatus;
 import com.owca.logistics.enums.ShipmentType;
@@ -14,6 +16,14 @@ import jakarta.xml.bind.annotation.XmlRootElement;
  * Abstract base class for shipments.
  */
 @XmlRootElement
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    include = JsonTypeInfo.As.PROPERTY,
+    property = "shipmentConcreteType") // nama field untuk menyimpan info tipe
+@JsonSubTypes({
+    @JsonSubTypes.Type(value = DomesticShipment.class, name = "domestic"),
+    @JsonSubTypes.Type(value = InternationalShipment.class, name = "international")
+})
 public abstract class Shipment {
     protected String shipmentID;
     protected String destAddress;
