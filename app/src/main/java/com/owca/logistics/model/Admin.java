@@ -1,7 +1,5 @@
 package com.owca.logistics.model;
 
-import java.time.LocalDateTime;
-
 import com.owca.logistics.enums.UserRole;
 
 public class Admin extends User {

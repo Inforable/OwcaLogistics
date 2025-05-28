@@ -8,7 +8,7 @@ import com.owca.logistics.enums.UserRole;
  * Base User model class
  */
 public abstract class User {
-  protected String userId;
+  protected String userID;
   protected String username;
   protected String password;
   protected String fullName;
@@ -20,9 +20,9 @@ public abstract class User {
     this.isActive = true;
   }
 
-  public User(String userId, String username, String password, String fullName, UserRole role) {
+  public User(String userID, String username, String password, String fullName, UserRole role) {
     this();
-    this.userId = userId;
+    this.userID = userID;
     this.username = username;
     this.password = password;
     this.fullName = fullName;
@@ -30,8 +30,8 @@ public abstract class User {
   }
 
   // Getters and setters
-  public String getUserId() { return userId; }
-  public void setUserId(String userId) { this.userId = userId; }
+  public String getUserId() { return userID; }
+  public void setUserId(String userId) { this.userID = userID; }
 
   public String getUsername() { return username; }
   public void setUsername(String username) { this.username = username; }
