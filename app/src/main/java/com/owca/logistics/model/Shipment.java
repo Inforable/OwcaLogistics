@@ -1,16 +1,19 @@
 package com.owca.logistics.model;
 
-import com.owca.logistics.enums.ShipmentStatus;
-import com.owca.logistics.enums.ShipmentType;
-import com.owca.logistics.enums.ParcelSystemStatus;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.owca.logistics.enums.ParcelSystemStatus;
+import com.owca.logistics.enums.ShipmentStatus;
+import com.owca.logistics.enums.ShipmentType;
+
+import jakarta.xml.bind.annotation.XmlRootElement;
+
 /**
  * Abstract base class for shipments.
  */
+@XmlRootElement
 public abstract class Shipment {
     protected String shipmentID;
     protected String destAddress;

@@ -1,13 +1,18 @@
 package com.owca.logistics.model; // Atau com.owca.logistics.config jika lebih sesuai
 
-import com.owca.logistics.enums.DataStoreFormat;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.owca.logistics.enums.DataStoreFormat;
+
+import jakarta.xml.bind.annotation.XmlRootElement;
 
 /**
  * Represents the application's configurable settings.
  * These settings are managed via the "Halaman Setting" and are persisted.
  */
+
+@XmlRootElement
 public class AppSettings {
     private String dataStorePath;
     private DataStoreFormat dataStoreFormat;

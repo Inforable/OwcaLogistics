@@ -2,6 +2,9 @@ package com.owca.logistics.model;
 
 import com.owca.logistics.enums.ParcelSystemStatus;
 
+import jakarta.xml.bind.annotation.XmlRootElement;
+
+@XmlRootElement
 public class Parcel {
   // cok satuannya gue asumsi aja ya
   private String parcelID;

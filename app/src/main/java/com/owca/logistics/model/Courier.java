@@ -5,6 +5,9 @@ import java.time.LocalDate;
 import com.owca.logistics.enums.Gender;
 import com.owca.logistics.enums.UserRole;
 
+import jakarta.xml.bind.annotation.XmlRootElement;
+
+@XmlRootElement
 public class Courier extends User {
   private Gender gender;
   private String profilPicPath;

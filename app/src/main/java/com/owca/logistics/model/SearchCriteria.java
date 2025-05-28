@@ -3,10 +3,12 @@ package com.owca.logistics.model;
 import com.owca.logistics.enums.ShipmentStatus;
 import com.owca.logistics.enums.ShipmentType;
 
+import jakarta.xml.bind.annotation.XmlRootElement;
 /**
  * Class to hold search criteria for filtering shipments.
  * Based on specification: text search (ID, destination, other notes), type filter, and status filter.
  */
+@XmlRootElement
 public class SearchCriteria {
     private String keyword;          // Untuk pencarian teks berdasarkan ID, alamat tujuan, atau catatan lain
     private ShipmentType type;       // Untuk filter tipe: All, Domestik, Internasional. Null berarti "All"

@@ -6,6 +6,9 @@ import java.util.List;
 import com.owca.logistics.enums.ShipmentStatus;
 import com.owca.logistics.enums.ShipmentType;
 
+import jakarta.xml.bind.annotation.XmlRootElement;
+
+@XmlRootElement
 public class DomesticShipment extends Shipment {
   public DomesticShipment(String shipmentID, String destAddress, ShipmentType type,
                   String sender, String senderTelephone, String receiver, String receiverTelephone){

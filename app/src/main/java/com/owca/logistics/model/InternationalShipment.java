@@ -6,6 +6,9 @@ import java.util.List;
 import com.owca.logistics.enums.ShipmentStatus;
 import com.owca.logistics.enums.ShipmentType;
 
+import jakarta.xml.bind.annotation.XmlRootElement;
+
+@XmlRootElement
 public class InternationalShipment extends Shipment {
     private final CustomsInformation customsData;
 

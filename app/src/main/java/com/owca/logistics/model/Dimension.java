@@ -1,5 +1,8 @@
 package com.owca.logistics.model;
 
+import jakarta.xml.bind.annotation.XmlRootElement;
+
+@XmlRootElement
 public class Dimension {
   final private float p; // length
   final private float l; // width

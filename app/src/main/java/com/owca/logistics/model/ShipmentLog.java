@@ -1,8 +1,12 @@
-package com.owca.logistics.model; // Asumsi package Anda
+package com.owca.logistics.model;
 
-import com.owca.logistics.enums.ShipmentStatus; // Pastikan enum ini ada
 import java.time.LocalDateTime;
 
+import com.owca.logistics.enums.ShipmentStatus;
+
+import jakarta.xml.bind.annotation.XmlRootElement;
+
+@XmlRootElement
 public class ShipmentLog {
     private LocalDateTime timestamp;
     private ShipmentStatus status;
