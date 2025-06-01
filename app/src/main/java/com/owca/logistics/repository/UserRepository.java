@@ -1,7 +1,10 @@
 package com.owca.logistics.repository;
 
-import com.owca.logistics.datastore.IDataStoreAdapter;
-import com.owca.logistics.model.User; // Diperlukan untuk anotasi @JsonSubTypes jika pakai Jackson
+import java.util.Optional;
+
+import com.owca.logistics.datastore.IDataStoreAdapter; // Diperlukan untuk anotasi @JsonSubTypes jika pakai Jackson
+import com.owca.logistics.model.Admin;
+import com.owca.logistics.model.User;
 
 /**
  * Repository implementation for User entities.
@@ -69,19 +72,33 @@ public class UserRepository extends AbstractFileRepository<User, String> {
 
     // Metode spesifik untuk UserRepository bisa ditambahkan di sini jika diperlukan.
     // Misalnya: findByUsername(String username), findByRole(UserRole role), dll.
-    /*
-    public Optional<User> findByUsername(String username) {
+    public Optional<User> findByFullname(String fullname) {
+        if (fullname == null || fullname.trim().isEmpty()) {
+            return Optional.empty();
+        }
+        lock.readLock().lock();
+        try {
+            return entitiesCache.stream()
+                                .filter(user -> fullname.equals(user.getFullname()))
+                                .findFirst();
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
+
+    public Optional<Admin> findByUsername(String username) {
         if (username == null || username.trim().isEmpty()) {
             return Optional.empty();
         }
         lock.readLock().lock();
         try {
             return entitiesCache.stream()
-                                .filter(user -> username.equals(user.getUsername())) // Asumsi User punya getUsername()
-                                .findFirst();
+                    .filter(user -> user instanceof Admin)
+                    .map(user -> (Admin) user)
+                    .filter(admin -> username.equals(admin.getUsername()))
+                    .findFirst();
         } finally {
             lock.readLock().unlock();
         }
     }
-    */
 }

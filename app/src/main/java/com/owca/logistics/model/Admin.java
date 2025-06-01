@@ -6,11 +6,20 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 
 @XmlRootElement
 public class Admin extends User {
-  public Admin(){
-    super();
-  }
+  protected String username;
+  protected String password;
   
-  public Admin(String userId, String username, String password, String fullName) {
-    super(userId, username, password, fullName, UserRole.ADMIN);
+  public Admin(String userId, String fullName, String username, String password) {
+    super(userId, fullName, UserRole.ADMIN);
+    this.username = username;
+    this.password = password;
   }
+
+  public String getUsername() { return username; }
+
+  public String getPassword() { return password; }
+
+  public void setUsername(String username) { this.username = username; }
+
+  public void setPassword(String password) { this.password = password; }
 }

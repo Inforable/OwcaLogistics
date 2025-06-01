@@ -13,9 +13,9 @@ public class Courier extends User {
   private String profilPicPath;
   private LocalDate birthDate;
 
-  public Courier(String userId, String username, String password, String fullName,
+  public Courier(String userId, String fullName,
                 Gender gender, String profilPicPath, LocalDate birthDate) {
-    super(userId, username, password, fullName, UserRole.COURIER);
+    super(userId, fullName, UserRole.COURIER);
     this.gender = gender;
     this.profilPicPath = profilPicPath;
     this.birthDate = birthDate;

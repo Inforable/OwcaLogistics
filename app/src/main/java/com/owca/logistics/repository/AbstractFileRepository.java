@@ -16,7 +16,7 @@ public abstract class AbstractFileRepository<T, ID> implements IRepository<T, ID
     protected final IDataStoreAdapter<T> dataStoreAdapter;
     protected final Class<T> entityClass; // Tipe kelas entitas
     protected List<T> entitiesCache; // Cache data di memori, gunakan implementasi yang thread-safe
-    private final ReadWriteLock lock = new ReentrantReadWriteLock(); // Untuk sinkronisasi akses
+    protected final ReadWriteLock lock = new ReentrantReadWriteLock(); // Untuk sinkronisasi akses
 
     /**
      * Konstruktor untuk AbstractFileRepository.

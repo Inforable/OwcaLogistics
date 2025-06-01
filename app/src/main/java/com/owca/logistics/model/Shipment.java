@@ -105,7 +105,7 @@ public abstract class Shipment {
     // public void setCreatedDate(LocalDateTime createdDate) { this.createdDate = createdDate; }
     // latestUpdatedDate akan diupdate oleh updateStatus
     // public void setLatestUpdatedDate(LocalDateTime latestUpdatedDate) { this.latestUpdatedDate = latestUpdatedDate; }
-    public void setLog(List<ShipmentLog> log) { // <-- Nama setter dikoreksi
+    public void setLog(List<ShipmentLog> log) { 
         this.log = (log != null) ? new ArrayList<>(log) : new ArrayList<>();
     }
     public void setSender(String sender) { this.sender = sender; }
@@ -121,11 +121,8 @@ public abstract class Shipment {
         this.status = newStatus;
         this.latestUpdatedDate = LocalDateTime.now();
         this.log.add(new ShipmentLog(this.latestUpdatedDate, newStatus, message));
-        // Di sini Anda juga akan memperbarui status semua Parcel dalam itemList
         if (this.itemList != null) {
             for (Parcel parcel : this.itemList) {
-                // Anda perlu memetakan ShipmentStatus ke ParcelSystemStatus yang sesuai
-                // Misalnya, buat metode di ParcelSystemStatus atau utilitas pemetaan
                 parcel.setStatus(mapShipmentStatusToParcelStatus(newStatus));
             }
         }
