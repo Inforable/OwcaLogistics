@@ -1,9 +1,11 @@
 package com.owca.logistics.repository;
 
+import java.util.List;
 import java.util.Optional;
 
-import com.owca.logistics.datastore.IDataStoreAdapter; // Diperlukan untuk anotasi @JsonSubTypes jika pakai Jackson
+import com.owca.logistics.datastore.IDataStoreAdapter;
 import com.owca.logistics.model.Admin;
+import com.owca.logistics.model.Courier;
 import com.owca.logistics.model.User;
 
 /**
@@ -82,6 +84,80 @@ public class UserRepository extends AbstractFileRepository<User, String> impleme
             return entitiesCache.stream()
                                 .filter(user -> fullname.equals(user.getFullname()))
                                 .findFirst();
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
+    @Override
+    public Optional<Courier> findCourierByFullname(String fullname){
+        if (fullname == null || fullname.trim().isEmpty()) {
+            return Optional.empty();
+        }
+        lock.readLock().lock();
+        try {
+            return entitiesCache.stream()
+                    .filter(user -> user instanceof Courier)
+                    .map(user -> (Courier) user)
+                    .filter(courier -> fullname.equals(courier.getFullname()))
+                    .findFirst();
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
+        
+    @Override
+    public List<Courier> findAllCouriers(){
+        lock.readLock().lock();
+        try {
+            return entitiesCache.stream()
+                    .filter(user -> user instanceof Courier)
+                    .map(user -> (Courier) user)
+                    .collect(java.util.stream.Collectors.toList());
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
+    
+    @Override
+    public List<Admin> findAllAdmins(){
+        lock.readLock().lock();
+        try {
+            return entitiesCache.stream()
+                    .filter(user -> user instanceof Admin)
+                    .map(user -> (Admin) user)
+                    .collect(java.util.stream.Collectors.toList());
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
+        
+    @Override
+    public Optional<Courier> findCourierById(String id){
+        if (id == null) {
+            return Optional.empty();
+        }
+        lock.readLock().lock();
+        try {
+            return entitiesCache.stream()
+                    .filter(user -> user instanceof Courier && id.equals(user.getUserId()))
+                    .map(user -> (Courier) user)
+                    .findFirst();
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
+        
+    @Override
+    public Optional<Admin> findAdminById(String id){
+        if (id == null) {
+            return Optional.empty();
+        }
+        lock.readLock().lock();
+        try {
+            return entitiesCache.stream()
+                    .filter(user -> user instanceof Admin && id.equals(user.getUserId()))
+                    .map(user -> (Admin) user)
+                    .findFirst();
         } finally {
             lock.readLock().unlock();
         }
