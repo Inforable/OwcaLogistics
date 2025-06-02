@@ -12,7 +12,7 @@ import com.owca.logistics.model.Shipment; // Pastikan import ini benar
  * configured to handle polymorphism if different subclasses need to be
  * deserialized correctly.
  */
-public class ShipmentRepository extends AbstractFileRepository<Shipment, String> {
+public class ShipmentRepository extends AbstractFileRepository<Shipment, String> implements IShipmentRepository {
 
     // Path default untuk file data pengiriman.
     private static final String DEFAULT_SHIPMENT_DATA_FILE = "data/shipments.json"; // atau .xml

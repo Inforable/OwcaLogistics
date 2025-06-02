@@ -7,7 +7,7 @@ import com.owca.logistics.model.Parcel; // Pastikan import ini benar
  * Repository implementation for Parcel entities.
  * Extends AbstractFileRepository to handle file-based persistence.
  */
-public class ParcelRepository extends AbstractFileRepository<Parcel, String> {
+public class ParcelRepository extends AbstractFileRepository<Parcel, String> implements IParcelRepository {
 
     // Path default untuk file data parsel.
     private static final String DEFAULT_PARCEL_DATA_FILE = "data/parcels.json"; // atau .xml
@@ -43,7 +43,7 @@ public class ParcelRepository extends AbstractFileRepository<Parcel, String> {
         if (parcel == null) {
             throw new IllegalArgumentException("Objek Parcel tidak boleh null untuk mendapatkan ID.");
         }
-        return parcel.getID(); // Menggunakan getID() dari kelas Parcel
+        return parcel.getID();
     }
 
     // Metode spesifik untuk ParcelRepository bisa ditambahkan di sini jika diperlukan di masa mendatang.

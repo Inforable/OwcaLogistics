@@ -6,19 +6,19 @@ import java.util.Optional;
 import com.owca.logistics.enums.UserRole;
 import com.owca.logistics.model.Admin;
 import com.owca.logistics.model.User;
-import com.owca.logistics.repository.UserRepository;
+import com.owca.logistics.repository.IUserRepository;
 
-public class AuthenticationService {
+public class AuthenticationService implements IAuthenticationService {
     private static AuthenticationService instance;
     private User currentUser;
-    private final UserRepository userRepository;
+    private final IUserRepository userRepository;
 
-    private AuthenticationService(UserRepository userRepository) {
+    private AuthenticationService(IUserRepository userRepository) {
         this.userRepository = userRepository;
         this.currentUser = null;
     }
 
-    public static AuthenticationService getInstance(UserRepository userRepo) {
+    public static AuthenticationService getInstance(IUserRepository userRepo) {
         if (instance == null) {
             if (userRepo == null) {
                 throw new IllegalArgumentException("UserRepository tidak boleh null saat inisialisasi AuthenticationService.");
@@ -28,6 +28,7 @@ public class AuthenticationService {
         return instance;
     }
 
+    @Override
     public boolean loginAdmin(String username, String password){
         if (username == null || password == null) return false;
         Optional<Admin> userOpt = userRepository.findByUsername(username);
@@ -45,13 +46,15 @@ public class AuthenticationService {
         return false;
     }
 
-    public boolean loginCourier(String username){
-        if (username == null) return false;
-        Optional<User> userOpt = userRepository.findByFullname(username);
+    @Override
+    public boolean loginCourier(String fullname){
+        if (fullname == null) return false;
+        Optional<User> userOpt = userRepository.findByFullname(fullname);
 
         return userOpt.isPresent();
     }
 
+    @Override
     public boolean logout(){
         try {
             this.currentUser = null;
@@ -61,14 +64,17 @@ public class AuthenticationService {
         }
     }
 
+    @Override
     public User getCurrentUser() {
         return currentUser;
     }
 
+    @Override
     public UserRole getCurrentUserRole() {
         return (currentUser != null) ? currentUser.getRole() : null;
     }
 
+    @Override
     public boolean isAuthenticated() {
         return currentUser != null;
     }

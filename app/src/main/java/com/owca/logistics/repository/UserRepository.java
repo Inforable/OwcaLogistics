@@ -14,7 +14,7 @@ import com.owca.logistics.model.User;
  * (e.g., JsonDataStoreAdapter with Jackson) must be configured to handle
  * polymorphism.
  */
-public class UserRepository extends AbstractFileRepository<User, String> {
+public class UserRepository extends AbstractFileRepository<User, String> implements IUserRepository {
 
     // Path default untuk file data pengguna.
     private static final String DEFAULT_USER_DATA_FILE = "data/users.json"; // atau .xml
@@ -72,6 +72,7 @@ public class UserRepository extends AbstractFileRepository<User, String> {
 
     // Metode spesifik untuk UserRepository bisa ditambahkan di sini jika diperlukan.
     // Misalnya: findByUsername(String username), findByRole(UserRole role), dll.
+    @Override
     public Optional<User> findByFullname(String fullname) {
         if (fullname == null || fullname.trim().isEmpty()) {
             return Optional.empty();
@@ -86,6 +87,7 @@ public class UserRepository extends AbstractFileRepository<User, String> {
         }
     }
 
+    @Override
     public Optional<Admin> findByUsername(String username) {
         if (username == null || username.trim().isEmpty()) {
             return Optional.empty();

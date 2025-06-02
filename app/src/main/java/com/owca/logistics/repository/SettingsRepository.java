@@ -1,16 +1,16 @@
 package com.owca.logistics.repository;
 
 import java.util.Collections;
-import java.util.List; // Pastikan import ini benar
+import java.util.List;
 
-import com.owca.logistics.datastore.IDataStoreAdapter; // Atau tangani exception dari adapter secara lebih spesifik
-import com.owca.logistics.model.AppSettings; // Untuk membuat list tunggal saat save
+import com.owca.logistics.datastore.IDataStoreAdapter;
+import com.owca.logistics.model.AppSettings;
 
 /**
  * Repository for managing application settings.
  * This repository handles saving and loading a single AppSettings object.
  */
-public class SettingsRepository {
+public class SettingsRepository implements ISettingsRepository {
 
     private final String settingsFilePath;
     private final IDataStoreAdapter<AppSettings> dataStoreAdapter;
@@ -73,6 +73,7 @@ public class SettingsRepository {
      *
      * @param settings The AppSettings object to save.
      */
+    @Override
     public void saveSettings(AppSettings settings) {
         if (settings == null) {
             throw new IllegalArgumentException("Objek AppSettings yang disimpan tidak boleh null.");
@@ -94,6 +95,7 @@ public class SettingsRepository {
      *
      * @return The current AppSettings object.
      */
+    @Override
     public AppSettings getSettings() {
         // Selalu kembalikan instance yang sama dari cache (atau default jika load gagal)
         // Jika ingin selalu membaca dari file, panggil loadSettings() di sini,
@@ -109,6 +111,7 @@ public class SettingsRepository {
     /**
      * Refreshes the settings from the file.
      */
+    @Override
     public void refreshSettings() {
         this.currentSettings = loadSettings();
     }
