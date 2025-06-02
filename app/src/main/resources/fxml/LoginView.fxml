@@ -3,6 +3,16 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.owca.logistics.controller.LoginController">
-   <!-- Login view implementation -->
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.owca.logistics.controller.LoginController"
+            styleClass="login-container">
+    <center>
+        <VBox styleClass="login-form" spacing="15" alignment="CENTER" maxWidth="300">
+            <Label styleClass="login-title" text="OWCA Logistics Login"/>
+            <TextField fx:id="usernameField" promptText="Enter Username" styleClass="login-input"/>
+            <Button fx:id="loginButton" onAction="#handleLogin" text="Login" styleClass="login-button"/>
+            <Label text="Tip: Use 'admin' for admin dashboard" style="-fx-text-fill: #666; -fx-font-size: 12px;"/>
+        </VBox>
+    </center>
 </BorderPane>
