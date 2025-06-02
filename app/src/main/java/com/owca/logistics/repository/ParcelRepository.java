@@ -1,7 +1,12 @@
 package com.owca.logistics.repository;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import com.owca.logistics.datastore.IDataStoreAdapter;
-import com.owca.logistics.model.Parcel; // Pastikan import ini benar
+import com.owca.logistics.enums.ParcelSystemStatus;
+import com.owca.logistics.model.Parcel;
 
 /**
  * Repository implementation for Parcel entities.
@@ -46,6 +51,45 @@ public class ParcelRepository extends AbstractFileRepository<Parcel, String> imp
         return parcel.getID();
     }
 
-    // Metode spesifik untuk ParcelRepository bisa ditambahkan di sini jika diperlukan di masa mendatang.
-    // Misalnya, findByStatus(ParcelSystemStatus status), findByItemType(String itemType), dll.
+    @Override
+    public List<Parcel> findByStatus(ParcelSystemStatus status) {
+        if (status == null) {
+            return new ArrayList<>();
+        }
+        lock.readLock().lock();
+        try {
+            return entitiesCache.stream()
+                    .filter(parcel -> status.equals(parcel.getStatus()))
+                    .collect(Collectors.toList());
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
+
+    @Override
+    public List<Parcel> findUnassignedParcels() {
+        lock.readLock().lock();
+        try {
+            return entitiesCache.stream()
+                    .filter(parcel -> ParcelSystemStatus.REGISTERED.equals(parcel.getStatus()))
+                    .collect(Collectors.toList());
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
+
+    @Override
+    public List<Parcel> findByItemType(String itemType) {
+        if (itemType == null || itemType.trim().isEmpty()) {
+            return new ArrayList<>();
+        }
+        lock.readLock().lock();
+        try {
+            return entitiesCache.stream()
+                    .filter(parcel -> itemType.equalsIgnoreCase(parcel.getItemType()))
+                    .collect(Collectors.toList());
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
 }
