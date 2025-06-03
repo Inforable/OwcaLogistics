@@ -2,7 +2,38 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
-<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.owca.logistics.controller.LoginController">
-   <!-- Login view implementation -->
-</BorderPane>
+<StackPane xmlns="http://javafx.com/javafx/11.0.1" 
+           xmlns:fx="http://javafx.com/fxml/1" 
+           fx:controller="com.owca.logistics.controller.LoginController"
+           styleClass="login-container">
+    
+    <!-- Main login form centered -->
+    <VBox styleClass="login-form" spacing="15" alignment="CENTER">
+        <Label styleClass="login-title" text="OWCA Logistics Login"/>
+        
+        <!-- Username Section -->
+        <VBox spacing="5" alignment="CENTER_LEFT">
+            <Label styleClass="login-label" text="Username"/>
+            <TextField fx:id="usernameField" 
+                      promptText="Masukkan username..." 
+                      styleClass="login-input"/>
+        </VBox>
+        
+        <Button fx:id="loginButton" 
+               onAction="#handleLogin" 
+               text="Masuk" 
+               styleClass="login-button"/>
+    </VBox>
+    
+    <!-- Copyright positioned at bottom -->
+    <Label styleClass="copyright-text" 
+           text="© ZZZ Team"
+           StackPane.alignment="BOTTOM_CENTER">
+        <StackPane.margin>
+            <Insets bottom="30.0"/>
+        </StackPane.margin>
+    </Label>
+    
+</StackPane>

@@ -1,18 +1,63 @@
 /* Login specific styles */
 .login-container {
-  -fx-background-color: linear-gradient(to bottom, #2196f3, #1976d2);
   -fx-padding: 40px;
 }
 
 .login-form {
   -fx-background-color: white;
-  -fx-background-radius: 10px;
+  -fx-background-radius: 25px;
   -fx-padding: 30px;
   -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.3), 10, 0, 0, 5);
+  -fx-pref-width: 30%;
+  -fx-pref-height: 25%;
+  -fx-max-width: 500px; /* 50% of 1080px */
+  -fx-max-height: 300px; /* 50% of 720px */
+  -fx-min-width: 400px; /* Minimum for usability */
+  -fx-min-height: 300px; /* Minimum for usability */
 }
 
 .login-title {
   -fx-font-size: 24px;
   -fx-font-weight: bold;
   -fx-text-fill: #333333;
+  -fx-alignment: center;
+  -fx-padding: 0 0 20px 0;
+}
+
+.login-label {
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #333333;
+  -fx-alignment: center-left;
+}
+
+.login-input {
+  -fx-pref-width: 250px;
+  -fx-pref-height: 35px;
+  -fx-background-radius: 5px;
+  -fx-border-radius: 5px;
+  -fx-border-color: #ddd;
+  -fx-padding: 5px 10px;
+  -fx-font-size: 14px;
+}
+
+.login-button {
+  -fx-pref-width: -1; /* Use parent's width */
+  -fx-max-width: Infinity; /* Allow unlimited expansion */
+  -fx-pref-height: 35px;
+  -fx-background-color: #2196f3;
+  -fx-text-fill: white;
+  -fx-background-radius: 5px;
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+}
+
+.login-button:hover {
+  -fx-background-color: #1976d2;
+}
+
+.copyright-text {
+  -fx-font-size: 12px;
+  -fx-text-fill: rgb(95, 95, 95);
+  -fx-alignment: center;
 }
