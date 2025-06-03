@@ -8,76 +8,89 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.Priority?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.layout.StackPane?>
 
 <VBox fx:id="sidebarRoot" prefWidth="250.0" styleClass="sidebar-container"
       xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.owca.logistics.component.SidebarController">
     
+    <padding>
+        <Insets left="8.0" right="8.0" />
+    </padding>
+
     <HBox styleClass="sidebar-header">
-        <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
-            <image>
-                <Image url="@/images/default-avatar.png" />
-            </image>
-        </ImageView>
+        <StackPane styleClass="sidebar-logo-container">
+            <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                <image>
+                    <Image url="@/images/logo.png" />
+                </image>
+            </ImageView>
+        </StackPane>
         <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
             <Label text="O.W.C.A Logistics" />
-            <Label fx:id="sidebarTitle" text="Role" style="-fx-font-size: 12px; -fx-text-fill: #b0bec5;" HBox.hgrow="ALWAYS" alignment="CENTER_RIGHT"/>
+            <Label fx:id="sidebarTitle" text="Role" style="-fx-font-size: 12px; -fx-text-fill: #b0bec5;" />
         </VBox>
     </HBox>
 
     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-hbar-policy: never; -fx-vbar-policy: as_needed;">
         <VBox spacing="5">
             <Label styleClass="sidebar-category-label" text="Management" alignment="CENTER_LEFT">
-                <VBox.margin>
-                    <Insets top="5.0" bottom="5.0" />
-                </VBox.margin>
             </Label>
             <Button fx:id="dashboardButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Dashboard">
                 <graphic>
-                    <ImageView fitHeight="20" fitWidth="20"><Image url="@../icons/dashboard.png" /></ImageView>
+                    <ImageView fitHeight="16" fitWidth="16"><Image url="@/images/chart-column.png" /></ImageView>
                 </graphic>
                 <userData>Dashboard</userData> </Button>
             <Button fx:id="couriersButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Couriers">
                 <graphic>
-                    <ImageView fitHeight="20" fitWidth="20"><Image url="@../icons/courier.png" /></ImageView>
+                    <ImageView fitHeight="16" fitWidth="16"><Image url="@/images/users.png" /></ImageView>
                 </graphic>
                 <userData>Couriers</userData>
             </Button>
             <Button fx:id="deliveriesButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Deliveries">
                 <graphic>
-                    <ImageView fitHeight="20" fitWidth="20"><Image url="@../icons/delivery.png" /></ImageView>
+                    <ImageView fitHeight="16" fitWidth="16"><Image url="@/images/package.png" /></ImageView>
                 </graphic>
                 <userData>Deliveries</userData>
             </Button>
             <Button fx:id="routesButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Routes">
                 <graphic>
-                    <ImageView fitHeight="20" fitWidth="20"><Image url="@../icons/route.png" /></ImageView>
+                    <ImageView fitHeight="16" fitWidth="16"><Image url="@/images/map-pin.png" /></ImageView>
                 </graphic>
                 <userData>Routes</userData>
             </Button>
             <Button fx:id="vehiclesButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Vehicles">
                 <graphic>
-                    <ImageView fitHeight="20" fitWidth="20"><Image url="@../icons/vehicle.png" /></ImageView>
+                    <ImageView fitHeight="16" fitWidth="16"><Image url="@/images/truck.png" /></ImageView>
                 </graphic>
                 <userData>Vehicles</userData>
             </Button>
             <Button fx:id="scheduleButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Schedule">
                 <graphic>
-                    <ImageView fitHeight="20" fitWidth="20"><Image url="@../icons/schedule.png" /></ImageView>
+                    <ImageView fitHeight="16" fitWidth="16"><Image url="@/images/calendar.png" /></ImageView>
                 </graphic>
                 <userData>Schedule</userData>
             </Button>
             <Button fx:id="notificationsButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Notifications">
                 <graphic>
-                    <ImageView fitHeight="20" fitWidth="20"><Image url="@../icons/notification.png" /></ImageView>
+                    <ImageView fitHeight="16" fitWidth="16"><Image url="@/images/bell.png" /></ImageView>
                 </graphic>
                 <userData>Notifications</userData>
             </Button>
-
+            <Button fx:id="settingsButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Settings">
+                <graphic>
+                    <ImageView fitHeight="16" fitWidth="16"><Image url="@/images/settings.png" /></ImageView>
+                </graphic>
+                <userData>Settings</userData>
+            </Button>
             <VBox VBox.vgrow="ALWAYS" /> </VBox>
     </ScrollPane>
 
-    <HBox styleClass="user-info-pane">
+    <HBox styleClass="user-info-pane" onMouseClicked="#handleUserInfoClick">
+        <cursor>
+            <Cursor fx:constant="HAND" />
+        </cursor>
         <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
             <image>
                 <Image url="@/images/default-avatar.png" />
@@ -87,5 +100,5 @@
             <Label fx:id="fullnameLabel" text="Fullname" style="-fx-font-weight: bold;" />
             <Label fx:id="usernameLabel" text="Username" styleClass="email" />
         </VBox>
-        </HBox>
+    </HBox>
 </VBox>
