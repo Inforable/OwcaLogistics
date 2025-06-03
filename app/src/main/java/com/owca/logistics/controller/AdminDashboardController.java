@@ -1,15 +1,22 @@
 package com.owca.logistics.controller;
 
 import javafx.fxml.FXML;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import com.owca.logistics.component.HeaderController;
 import com.owca.logistics.component.SidebarController;
 import com.owca.logistics.config.FXMLSceneManager;
 import com.owca.logistics.App;
+import java.io.IOException;
 
 public class AdminDashboardController {
     
     @FXML private HeaderController headerController;
     @FXML private SidebarController sidebarController;
+    @FXML private StackPane contentArea;
+    @FXML private VBox defaultContent;
     
     @FXML
     private void initialize() {
@@ -21,27 +28,99 @@ public class AdminDashboardController {
         // Set sidebar title
         if (sidebarController != null) {
             sidebarController.setSidebarTitle("Admin Panel");
+            
+            // ✅ Set up the navigation callback
+            sidebarController.setOnNavigationSelected(this::handleSidebarNavigation);
         }
         
         System.out.println("✅ Admin Dashboard initialized successfully");
     }
     
-    @FXML
-    private void navigateToShipmentManagement() {
-        FXMLSceneManager sceneManager = new FXMLSceneManager(App.getPrimaryStage());
-        sceneManager.showShipmentManagement();
+    /**
+     * ✅ Handle navigation from sidebar
+     * This method is called when a sidebar button is clicked
+     */
+    private void handleSidebarNavigation(String navItem) {
+        System.out.println("📍 Navigating to: " + navItem);
+        
+        switch (navItem) {
+            case "Dashboard":
+                showDefaultContent();
+                break;
+            case "Deliveries":
+                showShipmentManagement();
+                break;
+            case "Couriers":
+                showCourierManagement();
+                break;
+            case "Routes":
+                showRouteManagement();
+                break;
+            case "Vehicles":
+                showVehicleManagement();
+                break;
+            case "Schedule":
+                showScheduleManagement();
+                break;
+            case "Notifications":
+                showNotifications();
+                break;
+            default:
+                System.err.println("⚠️ Unknown navigation item: " + navItem);
+                showDefaultContent();
+        }
     }
     
-    @FXML
-    private void navigateToCourierManagement() {
-        // TODO: Implement courier management
+    private void showDefaultContent() {
+        // Show the default dashboard content
+        contentArea.getChildren().clear();
+        contentArea.getChildren().add(defaultContent);
+    }
+    
+    /**
+     * ✅ Load Shipment Management content into the content area
+     */
+    private void showShipmentManagement() {
+        try {
+            // Load the shipment management content
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ShipmentManagementContent.fxml"));
+            Node shipmentContent = loader.load();
+            
+            // Replace content area
+            contentArea.getChildren().clear();
+            contentArea.getChildren().add(shipmentContent);
+            
+            System.out.println("✅ Shipment Management content loaded");
+        } catch (IOException e) {
+            System.err.println("❌ Failed to load Shipment Management content: " + e.getMessage());
+            e.printStackTrace();
+            showAlert("Error", "Failed to load Shipment Management");
+        }
+    }
+    
+    private void showCourierManagement() {
+        // TODO: Implement courier management content loading
         showAlert("Coming Soon", "Courier Management will be available soon!");
     }
     
-    @FXML
-    private void navigateToReports() {
-        // TODO: Implement reports
-        showAlert("Coming Soon", "Reports & Analytics will be available soon!");
+    private void showRouteManagement() {
+        // TODO: Implement route management content loading
+        showAlert("Coming Soon", "Route Management will be available soon!");
+    }
+    
+    private void showVehicleManagement() {
+        // TODO: Implement vehicle management content loading
+        showAlert("Coming Soon", "Vehicle Management will be available soon!");
+    }
+    
+    private void showScheduleManagement() {
+        // TODO: Implement schedule management content loading
+        showAlert("Coming Soon", "Schedule Management will be available soon!");
+    }
+    
+    private void showNotifications() {
+        // TODO: Implement notifications content loading
+        showAlert("Coming Soon", "Notifications will be available soon!");
     }
     
     private void showAlert(String title, String message) {

@@ -8,38 +8,26 @@
             fx:controller="com.owca.logistics.controller.AdminDashboardController"
             styleClass="dashboard-container">
    
-   <top>
-       <fx:include source="components/HeaderComponent.fxml" fx:id="header"/>
-   </top>
-   
    <left>
        <fx:include source="components/SidebarComponent.fxml" fx:id="sidebar"/>
    </left>
    
    <center>
-       <VBox spacing="30" alignment="CENTER" styleClass="dashboard-content">
-           <!-- Your dashboard content here -->
-           <Label text="Welcome to Admin Dashboard" styleClass="page-title"/>
-           
-           <HBox spacing="30" alignment="CENTER">
-               <VBox spacing="15" alignment="CENTER" styleClass="dashboard-card" onMouseClicked="#navigateToShipmentManagement">
-                   <Label text="📦" styleClass="card-icon"/>
-                   <Label text="Shipment Management" styleClass="card-title"/>
-                   <Button text="Open" styleClass="card-button" onAction="#navigateToShipmentManagement"/>
-               </VBox>
+       <!-- ✅ Dynamic content area - will be replaced based on sidebar selection -->
+       <StackPane fx:id="contentArea" styleClass="main-content-area">
+           <!-- Default dashboard content -->
+           <VBox spacing="30" alignment="CENTER" fx:id="defaultContent">
+               <Label text="👑 Welcome to Admin Dashboard" styleClass="welcome-title"/>
+               <Label text="Select an option from the sidebar to get started" styleClass="welcome-subtitle"/>
                
-               <VBox spacing="15" alignment="CENTER" styleClass="dashboard-card" onMouseClicked="#navigateToCourierManagement">
-                   <Label text="🚚" styleClass="card-icon"/>
-                   <Label text="Courier Management" styleClass="card-title"/>
-                   <Button text="Open" styleClass="card-button" onAction="#navigateToCourierManagement"/>
-               </VBox>
-               
-               <VBox spacing="15" alignment="CENTER" styleClass="dashboard-card" onMouseClicked="#navigateToReports">
-                   <Label text="📊" styleClass="card-icon"/>
-                   <Label text="Reports and Analytics" styleClass="card-title"/>
-                   <Button text="Open" styleClass="card-button" onAction="#navigateToReports"/>
-               </VBox>
-           </HBox>
-       </VBox>
+               <!-- Quick stats or dashboard overview -->
+               <HBox spacing="20" alignment="CENTER">
+                   <VBox alignment="CENTER" styleClass="dashboard-stat">
+                       <Label text="TODO" styleClass="stat-number"/>
+                       <Label text="Stats" styleClass="stat-label"/>
+                   </VBox>
+               </HBox>
+           </VBox>
+       </StackPane>
    </center>
 </BorderPane>
