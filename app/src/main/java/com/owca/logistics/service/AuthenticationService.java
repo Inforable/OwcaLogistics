@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import com.owca.logistics.enums.UserRole;
 import com.owca.logistics.model.Admin;
+import com.owca.logistics.model.Courier;
 import com.owca.logistics.model.User;
 import com.owca.logistics.repository.IUserRepository;
 
@@ -32,11 +33,10 @@ public class AuthenticationService implements IAuthenticationService {
     public boolean loginAdmin(String username, String password){
         if (username == null || password == null) return false;
         Optional<Admin> userOpt = userRepository.findByUsername(username);
-
         if (userOpt.isPresent()) {
             Admin admin = userOpt.get();
             if (admin.getRole() == UserRole.ADMIN && admin instanceof Admin 
-            && admin.getPassword().equals(password) && admin.isActive()) {
+                && admin.getPassword().equals(password) && admin.isActive()) {
                 this.currentUser = admin;
                 admin.setLastLogin(LocalDateTime.now());
                 userRepository.save(admin);
@@ -49,9 +49,33 @@ public class AuthenticationService implements IAuthenticationService {
     @Override
     public boolean loginCourier(String fullname){
         if (fullname == null) return false;
+        
+        System.out.println("\n🔍 Attempting courier login for: '" + fullname + "'");
+        
         Optional<User> userOpt = userRepository.findByFullname(fullname);
-
-        return userOpt.isPresent();
+        if (userOpt.isPresent()) {
+            User user = userOpt.get();
+            System.out.println("✅ Found user: " + user.getFullname() + " (Type: " + user.getClass().getSimpleName() + ")");
+            
+            if (user instanceof Courier && user.isActive()) {
+                this.currentUser = user;
+                user.setLastLogin(LocalDateTime.now());
+                userRepository.save(user);
+                System.out.println("✅ Courier login successful!");
+                return true;
+            } else {
+                System.out.println("❌ User is not an active courier");
+            }
+        } else {
+            System.out.println("❌ No user found with fullname: '" + fullname + "'");
+            
+            // Debug: Print all available users
+            System.out.println("📋 Available users:");
+            userRepository.findAll().forEach(u -> 
+                System.out.println("  - '" + u.getFullname() + "' (" + u.getClass().getSimpleName() + ")")
+            );
+        }
+        return false;
     }
 
     @Override

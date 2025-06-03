@@ -1,32 +1,63 @@
 package com.owca.logistics.model;
 
-import java.time.LocalDate;
-
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.owca.logistics.enums.Gender;
 import com.owca.logistics.enums.UserRole;
+import java.time.LocalDate;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
-import jakarta.xml.bind.annotation.XmlRootElement;
-
-@XmlRootElement
+@JsonTypeName("courier")
 public class Courier extends User {
-  private Gender gender;
-  private String profilPicPath;
-  private LocalDate birthDate;
 
-  public Courier(String userId, String fullName,
-                Gender gender, String profilPicPath, LocalDate birthDate) {
-    super(userId, fullName, UserRole.COURIER);
-    this.gender = gender;
-    this.profilPicPath = profilPicPath;
-    this.birthDate = birthDate;
-  }
+    @JsonProperty("gender")
+    private Gender gender;
+    
+    @JsonProperty("birthDate")
+    private LocalDate birthDate;
+    
+    @JsonProperty("profilPicPath")
+    private String profilPicPath;
 
-  public Gender getGender() { return gender; }
-  public void setGender(Gender gender) { this.gender = gender; }
+    // Constructors
+    public Courier() {
+        super();
+        setRole(UserRole.COURIER);
+    }
 
-  public String getProfilPicPath() { return profilPicPath; }
-  public void setProfilPicPath(String profilPicPath) { this.profilPicPath = profilPicPath; }
+    public Courier(String userID, String fullname, Gender gender, LocalDate birthDate) {
+        super(userID, fullname, UserRole.COURIER);
+        this.gender = gender;
+        this.birthDate = birthDate;
+    }
 
-  public LocalDate getBirthDate() { return birthDate; }
-  public void setBirthDate(LocalDate birthDate) { this.birthDate = birthDate; }
+    // Getters and setters with @JsonProperty
+    @JsonProperty("gender")
+    public Gender getGender() {
+        return gender;
+    }
+
+    @JsonProperty("gender")
+    public void setGender(Gender gender) {
+        this.gender = gender;
+    }
+
+    @JsonProperty("birthDate")
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
+
+    @JsonProperty("birthDate")
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
+    }
+
+    @JsonProperty("profilPicPath")
+    public String getProfilPicPath() {
+        return profilPicPath;
+    }
+
+    @JsonProperty("profilPicPath")
+    public void setProfilPicPath(String profilPicPath) {
+        this.profilPicPath = profilPicPath;
+    }
 }

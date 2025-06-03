@@ -4,36 +4,45 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<StackPane xmlns="http://javafx.com/javafx/11.0.1" 
-           xmlns:fx="http://javafx.com/fxml/1" 
-           fx:controller="com.owca.logistics.controller.LoginController"
-           styleClass="login-container">
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.owca.logistics.controller.LoginController"
+            styleClass="login-container">
     
-    <!-- Main login form centered -->
-    <VBox styleClass="login-form" spacing="15" alignment="CENTER">
-        <Label styleClass="login-title" text="OWCA Logistics Login"/>
-        
-        <!-- Username Section -->
-        <VBox spacing="5" alignment="CENTER_LEFT">
-            <Label styleClass="login-label" text="Username"/>
-            <TextField fx:id="usernameField" 
-                      promptText="Masukkan username..." 
-                      styleClass="login-input"/>
+    <center>
+        <VBox styleClass="login-form" spacing="15" alignment="CENTER">
+            <Label styleClass="login-title" text="OWCA Logistics Login"/>
+            
+            <!-- Username Section -->
+            <VBox spacing="5" alignment="CENTER_LEFT">
+                <Label styleClass="login-label" text="Username/Full Name"/>
+                <TextField fx:id="usernameField" 
+                          promptText="Masukkan username atau nama lengkap..." 
+                          styleClass="login-input"/>
+            </VBox>
+            
+            <!-- Password Section (for admin) -->
+            <VBox spacing="5" alignment="CENTER_LEFT">
+                <Label styleClass="login-label" text="Password (Admin only)"/>
+                <PasswordField fx:id="passwordField" 
+                              promptText="Masukkan password..." 
+                              styleClass="login-input"/>
+            </VBox>
+            
+            <Button fx:id="loginButton" 
+                   onAction="#handleLogin" 
+                   text="Login" 
+                   styleClass="login-button"/>
         </VBox>
-        
-        <Button fx:id="loginButton" 
-               onAction="#handleLogin" 
-               text="Masuk" 
-               styleClass="login-button"/>
-    </VBox>
+    </center>
     
-    <!-- Copyright positioned at bottom -->
-    <Label styleClass="copyright-text" 
-           text="© ZZZ Team"
-           StackPane.alignment="BOTTOM_CENTER">
-        <StackPane.margin>
-            <Insets bottom="30.0"/>
-        </StackPane.margin>
-    </Label>
-    
-</StackPane>
+    <bottom>
+        <VBox alignment="CENTER" spacing="10">
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label styleClass="copyright-text" text="Copyright © ZZZ Team"/>
+            <VBox.margin>
+                <Insets bottom="20.0"/>
+            </VBox.margin>
+        </VBox>
+    </bottom>
+</BorderPane>
