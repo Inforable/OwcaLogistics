@@ -28,6 +28,7 @@ public class CSSLoader {
             "/css/courier-dashboard.css",
             "/css/login.css",
             "/css/dashboard.css",
+            "/css/sidebar.css",
         };
 
         int cachedCount = 0;

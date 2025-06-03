@@ -2,21 +2,27 @@ package com.owca.logistics.controller;
 
 import javafx.fxml.FXML;
 import com.owca.logistics.component.HeaderController;
+import com.owca.logistics.component.SidebarController;
 import com.owca.logistics.config.FXMLSceneManager;
 import com.owca.logistics.App;
 
 public class AdminDashboardController {
     
     @FXML private HeaderController headerController;
+    @FXML private SidebarController sidebarController;
     
     @FXML
     private void initialize() {
-        // Set dashboard-specific title
+        // Set header title
         if (headerController != null) {
             headerController.setDashboardTitle("👑 Admin Dashboard");
         }
         
-        // ✅ Remove automatic navigation - let user choose
+        // Set sidebar title
+        if (sidebarController != null) {
+            sidebarController.setSidebarTitle("Admin Panel");
+        }
+        
         System.out.println("✅ Admin Dashboard initialized successfully");
     }
     
