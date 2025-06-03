@@ -7,9 +7,9 @@
             fx:controller="com.owca.logistics.controller.AdminDashboardController"
             styleClass="dashboard-container">
    
-   <top>
+   <!-- <top>
        <fx:include source="components/HeaderComponent.fxml" fx:id="header"/>
-   </top>
+   </top> -->
    
    <center>
        <!-- Admin dashboard content -->
@@ -18,4 +18,8 @@
            <!-- Add your admin-specific content here -->
        </VBox>
    </center>
+
+    <left>
+         <fx:include source="components/SidebarComponent.fxml" fx:id="sidebar"/>
+    </left>
 </BorderPane>
