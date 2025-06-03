@@ -24,10 +24,19 @@ public class Courier extends User {
         setRole(UserRole.COURIER);
     }
 
+    // 4-parameter constructor (existing)
     public Courier(String userID, String fullname, Gender gender, LocalDate birthDate) {
         super(userID, fullname, UserRole.COURIER);
         this.gender = gender;
         this.birthDate = birthDate;
+    }
+
+    // ✅ ADD THIS: 5-parameter constructor (matches CourierService)
+    public Courier(String userID, String fullname, Gender gender, String profilPicPath, LocalDate birthDate) {
+        super(userID, fullname, UserRole.COURIER);
+        this.gender = gender;
+        this.birthDate = birthDate;
+        this.profilPicPath = profilPicPath;
     }
 
     // Getters and setters with @JsonProperty

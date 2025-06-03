@@ -1,182 +1,134 @@
 package com.owca.logistics.controller;
 
-import javafx.fxml.FXML;
-import javafx.scene.control.TextField;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.Button;
-import javafx.scene.control.Alert;
+import com.owca.logistics.App;
 import com.owca.logistics.config.FXMLSceneManager;
-import com.owca.logistics.service.AuthenticationService;
-import com.owca.logistics.repository.IUserRepository;
-import com.owca.logistics.repository.UserRepository;
 import com.owca.logistics.datastore.IDataStoreAdapter;
-import com.owca.logistics.datastore.JsonDataStoreAdapter; // Assuming you have this
-import com.owca.logistics.enums.UserRole;
-import com.owca.logistics.model.User;
+import com.owca.logistics.datastore.JsonDataStoreAdapter;
 import com.owca.logistics.model.Admin;
 import com.owca.logistics.model.Courier;
-import com.owca.logistics.App;
+import com.owca.logistics.model.User;
+import com.owca.logistics.repository.IUserRepository;
+import com.owca.logistics.repository.UserRepository;
+import com.owca.logistics.service.AuthenticationService;
 import java.time.LocalDateTime;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
 
 public class LoginController {
-    
-    @FXML
-    private TextField usernameField;
-    
-    @FXML
-    private PasswordField passwordField;
-    
-    @FXML
-    private Button loginButton;
-    
-    // Service layer - handles authentication logic
+    @FXML private VBox selectionPane;
+    @FXML private VBox courierPane, adminPane;
+    @FXML private TextField fullNameField, userField;
+    @FXML private PasswordField passField;
+
     private AuthenticationService authService;
-    
-    /**
-     * Initialize controller - set up services
-     */
+
     @FXML
     private void initialize() {
-        // Create data store adapter for User entities
-        IDataStoreAdapter<User> dataStoreAdapter = new JsonDataStoreAdapter<>();
-        
-        // Initialize user repository with the adapter
-        IUserRepository userRepository = new UserRepository(dataStoreAdapter);
-        
-        // Initialize authentication service
-        authService = AuthenticationService.getInstance(userRepository);
+        // setup service
+        IDataStoreAdapter<User> adapter = new JsonDataStoreAdapter<>();
+        IUserRepository repo = new UserRepository(adapter);
+        authService = AuthenticationService.getInstance(repo);
+
+        // initial view state
+        selectionPane.setVisible(true);
+        courierPane.setVisible(false);
+        adminPane.setVisible(false);
     }
-    
+
     @FXML
-    private void handleLogin() {
-        String usernameInput = usernameField.getText().trim();
-        String passwordInput = passwordField.getText();
+    private void onCourierSelect() {
+        selectionPane.setVisible(false);
+        courierPane.setVisible(true);
+    }
+
+    @FXML
+    private void onAdminSelect() {
+        selectionPane.setVisible(false);
+        adminPane.setVisible(true);
+    }
+
+    @FXML
+    private void onBackToSelection() {
+        // Hide both forms and show selection
+        courierPane.setVisible(false);
+        adminPane.setVisible(false);
+        selectionPane.setVisible(true);
         
-        // UI validation
-        if (usernameInput.isEmpty()) {
-            showAlert("Error", "Please enter a username or full name");
+        // Clear any entered data
+        fullNameField.clear();
+        userField.clear();
+        passField.clear();
+    }
+
+    @FXML
+    private void onCourierLogin() {
+        String fullname = fullNameField.getText().trim();
+        if (fullname.isEmpty()) {
+            showAlert("Error", "Please enter full name");
             return;
         }
-        
-        try {
-            User authenticatedUser = null;
-            
-            // Try admin login first (if password is provided)
-            if (!passwordInput.isEmpty()) {
-                authenticatedUser = attemptAdminLogin(usernameInput, passwordInput);
-            }
-            
-            // If admin login failed or no password provided, try courier login by fullname
-            if (authenticatedUser == null) {
-                authenticatedUser = attemptCourierLogin(usernameInput);
-            }
-            
-            if (authenticatedUser != null) {
-                handleSuccessfulLogin(authenticatedUser);
-            } else {
-                showAlert("Login Failed", 
-                    "Invalid credentials. Please check your username/password or full name.");
-            }
-            
-        } catch (Exception e) {
-            showAlert("Error", "Login failed: " + e.getMessage());
-            e.printStackTrace();
+        boolean ok = authService.loginCourier(fullname);
+        if (ok) {
+            navigateToDashboard(authService.getCurrentUser());
+        } else {
+            showAlert("Login Failed", "Courier not found");
         }
     }
-    
-    /**
-     * Attempt admin login using username and password
-     */
-    private User attemptAdminLogin(String username, String password) {
-        try {
-            boolean loginSuccess = authService.loginAdmin(username, password);
-            if (loginSuccess) {
-                User currentUser = authService.getCurrentUser();
-                if (currentUser instanceof Admin) {
-                    // Update last login time
-                    currentUser.setLastLogin(LocalDateTime.now());
-                    return currentUser;
-                }
-            }
-        } catch (Exception e) {
-            System.err.println("Admin login failed: " + e.getMessage());
+
+    @FXML
+    private void onAdminLogin() {
+        String username = userField.getText().trim();
+        String password = passField.getText();
+        if (username.isEmpty() || password.isEmpty()) {
+            showAlert("Error", "Username and password are required");
+            return;
         }
-        return null;
-    }
-    
-    /**
-     * Attempt courier login using full name
-     */
-    private User attemptCourierLogin(String fullname) {
-        try {
-            boolean loginSuccess = authService.loginCourier(fullname);
-            if (loginSuccess) {
-                User currentUser = authService.getCurrentUser();
-                if (currentUser instanceof Courier) {
-                    // Update last login time
-                    currentUser.setLastLogin(LocalDateTime.now());
-                    return currentUser;
-                }
-            }
-        } catch (Exception e) {
-            System.err.println("Courier login failed: " + e.getMessage());
+        boolean ok = authService.loginAdmin(username, password);
+        if (ok) {
+            navigateToDashboard(authService.getCurrentUser());
+        } else {
+            showAlert("Login Failed", "Invalid admin credentials");
         }
-        return null;
     }
-    
-    /**
-     * Handle successful login - navigate to appropriate dashboard
-     */
-    private void handleSuccessfulLogin(User user) {
-        System.out.println("👤 User logged in successfully:");
-        System.out.println("  User ID: " + user.getUserId());
-        System.out.println("  Full Name: " + user.getFullname());
-        System.out.println("  Role: " + user.getRole());
-        System.out.println("  Last Login: " + user.getLastLogin());
-        
-        FXMLSceneManager sceneManager = new FXMLSceneManager(App.getPrimaryStage());
-        
-        // Navigate based on user role
-        switch (user.getRole()) {
-            case ADMIN:
-                Admin admin = (Admin) user;
-                System.out.println("  Admin Username: " + admin.getUsername());
-                sceneManager.showAdminDashboard();
-                break;
-                
-            case COURIER:
-                Courier courier = (Courier) user;
-                System.out.println("  Courier Gender: " + courier.getGender());
-                System.out.println("  Courier Birth Date: " + courier.getBirthDate());
-                System.out.println("  Profile Pic: " + courier.getProfilPicPath());
-                sceneManager.showCourierDashboard();
-                break;
-                
-            default:
-                showAlert("Error", "Unknown user role: " + user.getRole());
-                return;
+
+    private void navigateToDashboard(User user) {
+        // Debug info
+        System.out.println("\n👤 User logged in successfully:");
+        System.out.println("  userConcreteType: " + user.getUserConcreteType());
+        System.out.println("  User ID         : " + user.getUserId());
+        System.out.println("  Full Name       : " + user.getFullname());
+        System.out.println("  Role            : " + user.getRole());
+        System.out.println("  Last Login (pre): " + user.getLastLogin());
+
+        // update lastLogin timestamp
+        user.setLastLogin(LocalDateTime.now());
+        System.out.println("  Last Login (now):  " + user.getLastLogin());
+
+        // Navigate
+        FXMLSceneManager mgr = new FXMLSceneManager(App.getPrimaryStage());
+        if (user instanceof Admin) {
+            Admin admin = (Admin) user;
+            System.out.println("  Admin Username:    " + admin.getUsername());
+            mgr.showAdminDashboard();
+        } else {
+            Courier c = (Courier) user;
+            System.out.println("  Courier Gender   : " + c.getGender());
+            System.out.println("  Courier BirthDate: " + c.getBirthDate());
+            System.out.println("  Profile Pic Path : " + c.getProfilPicPath());
+            mgr.showCourierDashboard();
         }
-        
-        // Clear form after successful login
-        clearForm();
+
+        // Clear form
+        fullNameField.clear();
+        userField.clear();
+        passField.clear();
     }
-    
-    /**
-     * Clear login form
-     */
-    private void clearForm() {
-        usernameField.clear();
-        passwordField.clear();
-    }
-    
-    /**
-     * Show alert dialog
-     */
-    private void showAlert(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+
+    private void showAlert(String title, String msg) {
+        Alert a = new Alert(Alert.AlertType.ERROR, msg);
+        a.setTitle(title);
+        a.setHeaderText(null);
+        a.showAndWait();
     }
 }

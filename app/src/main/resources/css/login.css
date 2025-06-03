@@ -8,12 +8,13 @@
   -fx-background-radius: 25px;
   -fx-padding: 30px;
   -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.3), 10, 0, 0, 5);
-  -fx-pref-width: 30%;
-  -fx-pref-height: 25%;
-  -fx-max-width: 500px; /* 50% of 1080px */
-  -fx-max-height: 300px; /* 50% of 720px */
-  -fx-min-width: 400px; /* Minimum for usability */
-  -fx-min-height: 300px; /* Minimum for usability */
+  -fx-pref-width: 50%; /* Use percentage for responsiveness */
+  -fx-pref-height: 50%;
+  -fx-max-width: 540px; /* 50% of 1080px */
+  -fx-max-height: 360px; /* 50% of 720px */
+  -fx-min-width: 400px;
+  -fx-min-height: 300px;
+  -fx-alignment: CENTER; /* ✅ Add this for internal centering */
 }
 
 .login-title {
@@ -42,8 +43,7 @@
 }
 
 .login-button {
-  -fx-pref-width: -1; /* Use parent's width */
-  -fx-max-width: Infinity; /* Allow unlimited expansion */
+  -fx-pref-width: 150px; /* Fixed width for consistency */
   -fx-pref-height: 35px;
   -fx-background-color: #2196f3;
   -fx-text-fill: white;
@@ -54,6 +54,20 @@
 
 .login-button:hover {
   -fx-background-color: #1976d2;
+}
+
+.back-button {
+  -fx-pref-width: 80px;
+  -fx-pref-height: 35px;
+  -fx-background-color: #6c757d;
+  -fx-text-fill: white;
+  -fx-background-radius: 5px;
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+}
+
+.back-button:hover {
+  -fx-background-color: #5a6268;
 }
 
 .copyright-text {

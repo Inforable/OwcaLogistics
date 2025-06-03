@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns="http://javafx.com/javafx/11.0.1" 
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.owca.logistics.component.HeaderController"
+      styleClass="dashboard-header"
+      spacing="20"
+      alignment="CENTER_LEFT">
+    
+    <!-- No stylesheets section - handle in controller -->
+    
+    <!-- Left side: Dashboard title -->
+    <Label fx:id="dashboardTitle" 
+           styleClass="dashboard-title" 
+           text="Dashboard"/>
+    
+    <!-- Spacer to push profile to right -->
+    <Region HBox.hgrow="ALWAYS"/>
+    
+    <!-- Right side: User profile -->
+    <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="profile-section">
+        <!-- Profile picture -->
+        <ImageView fx:id="profileImage" 
+                   fitWidth="40" 
+                   fitHeight="40" 
+                   styleClass="profile-image">
+            <image>
+                <Image url="@/images/default-avatar.png"/>
+            </image>
+        </ImageView>
+        
+        <!-- User info -->
+        <VBox spacing="2" alignment="CENTER_LEFT">
+            <Label fx:id="usernameLabel" 
+                   styleClass="username-label" 
+                   text="Username"/>
+            <Label fx:id="roleLabel" 
+                   styleClass="role-label" 
+                   text="Role"/>
+        </VBox>
+        
+        <!-- Logout button -->
+        <Button fx:id="logoutButton" 
+                text="Logout" 
+                onAction="#handleLogout"
+                styleClass="logout-button"/>
+    </HBox>
+</HBox>

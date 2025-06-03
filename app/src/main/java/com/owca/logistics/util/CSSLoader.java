@@ -18,7 +18,7 @@ public class CSSLoader {
      * Preloads and caches all CSS files at application startup
      */
     private static void preloadAllCSS() {
-        System.out.println("🔍 Preloading CSS files...");
+        System.out.println("\n🔍 Preloading CSS files...");
         
         // Define all possible CSS files to cache
         String[] cssFiles = {
@@ -27,6 +27,7 @@ public class CSSLoader {
             "/css/admin-dashboard.css",
             "/css/courier-dashboard.css",
             "/css/login.css",
+            "/css/dashboard.css",
         };
 
         int cachedCount = 0;
@@ -35,7 +36,7 @@ public class CSSLoader {
             if (cssUrl != null) {
                 CSS_CACHE.put(cssPath, cssUrl.toExternalForm());
                 cachedCount++;
-                System.out.println("  ✅ Cached: " + cssPath);
+                System.out.println("   ✅ Cached: " + cssPath);
             } else {
                 System.out.println("  ⚠️  Not found: " + cssPath);
             }

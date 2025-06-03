@@ -1,8 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.owca.logistics.controller.CourierDashboardController">
-   <!-- Courier dashboard view implementation -->
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.owca.logistics.controller.CourierDashboardController"
+            styleClass="dashboard-container">
+   
+   <top>
+       <fx:include source="components/HeaderComponent.fxml" fx:id="header"/>
+   </top>
+   
+   <center>
+       <!-- Courier dashboard content -->
+       <VBox spacing="20" alignment="CENTER">
+           <Label text="Courier Dashboard Content" styleClass="content-title"/>
+           <!-- Add your courier-specific content here -->
+       </VBox>
+   </center>
 </BorderPane>

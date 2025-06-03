@@ -52,12 +52,13 @@ public class CourierService implements ICourierService {
 
         // Menggunakan model User dan Courier yang sudah direfactor (username & password hanya di Admin)
         // Konstruktor Courier: userId, fullName, gender, profilPicPath, birthDate
-        Courier newCourier = new Courier(userId, fullName, gender, profilPicPath, birthDate);
+        Courier courier = new Courier(userId, fullName, gender, birthDate);
+        courier.setProfilPicPath(profilPicPath);
         // newCourier.setRole(UserRole.COURIER); // Seharusnya sudah di-set di konstruktor Courier
         // newCourier.setActive(true); // Seharusnya sudah di-set di konstruktor User/Courier
         // newCourier.setLastLogin(null); // Default untuk user baru
 
-        User savedUser = userRepository.save(newCourier);
+        User savedUser = userRepository.save(courier);
         return (Courier) savedUser; // Casting karena save di IUserRepository mengembalikan User
     }
 

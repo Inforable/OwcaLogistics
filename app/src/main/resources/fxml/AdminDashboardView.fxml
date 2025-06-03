@@ -1,8 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.owca.logistics.controller.AdminDashboardController">
-   <!-- Admin dashboard view implementation -->
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.owca.logistics.controller.AdminDashboardController"
+            styleClass="dashboard-container">
+   
+   <top>
+       <fx:include source="components/HeaderComponent.fxml" fx:id="header"/>
+   </top>
+   
+   <center>
+       <!-- Admin dashboard content -->
+       <VBox spacing="20" alignment="CENTER">
+           <Label text="Admin Dashboard Content" styleClass="content-title"/>
+           <!-- Add your admin-specific content here -->
+       </VBox>
+   </center>
 </BorderPane>

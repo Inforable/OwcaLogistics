@@ -1,48 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<BorderPane xmlns="http://javafx.com/javafx/11.0.1" 
-            xmlns:fx="http://javafx.com/fxml/1" 
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.owca.logistics.controller.LoginController"
             styleClass="login-container">
-    
-    <center>
-        <VBox styleClass="login-form" spacing="15" alignment="CENTER">
-            <Label styleClass="login-title" text="OWCA Logistics Login"/>
-            
-            <!-- Username Section -->
-            <VBox spacing="5" alignment="CENTER_LEFT">
-                <Label styleClass="login-label" text="Username/Full Name"/>
-                <TextField fx:id="usernameField" 
-                          promptText="Masukkan username atau nama lengkap..." 
-                          styleClass="login-input"/>
-            </VBox>
-            
-            <!-- Password Section (for admin) -->
-            <VBox spacing="5" alignment="CENTER_LEFT">
-                <Label styleClass="login-label" text="Password (Admin only)"/>
-                <PasswordField fx:id="passwordField" 
-                              promptText="Masukkan password..." 
-                              styleClass="login-input"/>
-            </VBox>
-            
-            <Button fx:id="loginButton" 
-                   onAction="#handleLogin" 
-                   text="Login" 
-                   styleClass="login-button"/>
+
+  <center>
+    <!-- Use StackPane to center each element individually -->
+    <StackPane>
+      
+      <!-- Step 1: Role selection - centered -->
+      <VBox spacing="20" alignment="CENTER" fx:id="selectionPane">
+        <Label styleClass="login-title" text="OWCA Logistics Login"/>
+        <HBox spacing="15" alignment="CENTER">
+          <Button text="Courier" onAction="#onCourierSelect" styleClass="login-button"/>
+          <Button text="Admin" onAction="#onAdminSelect" styleClass="login-button"/>
+        </HBox>
+      </VBox>
+
+      <!-- Step 2a: Courier form - centered -->
+      <VBox spacing="15" alignment="CENTER" fx:id="courierPane" visible="false" styleClass="login-form">
+        <Label styleClass="login-title" text="Courier Login"/>
+        
+        <VBox spacing="5" alignment="CENTER_LEFT">
+          <Label styleClass="login-label" text="Full Name"/>
+          <TextField fx:id="fullNameField" promptText="Masukkan nama lengkap..." styleClass="login-input"/>
         </VBox>
-    </center>
-    
-    <bottom>
-        <VBox alignment="CENTER" spacing="10">
-            <Region VBox.vgrow="ALWAYS"/>
-            <Label styleClass="copyright-text" text="Copyright © ZZZ Team"/>
-            <VBox.margin>
-                <Insets bottom="20.0"/>
-            </VBox.margin>
+        
+        <HBox spacing="10" alignment="CENTER">
+          <Button text="Back" onAction="#onBackToSelection" styleClass="back-button"/>
+          <Button text="Login" onAction="#onCourierLogin" styleClass="login-button"/>
+        </HBox>
+      </VBox>
+
+      <!-- Step 2b: Admin form - centered -->
+      <VBox spacing="15" alignment="CENTER" fx:id="adminPane" visible="false" styleClass="login-form">
+        <Label styleClass="login-title" text="Admin Login"/>
+        
+        <VBox spacing="5" alignment="CENTER_LEFT">
+          <Label styleClass="login-label" text="Username"/>
+          <TextField fx:id="userField" promptText="Masukkan username..." styleClass="login-input"/>
         </VBox>
-    </bottom>
+        
+        <VBox spacing="5" alignment="CENTER_LEFT">
+          <Label styleClass="login-label" text="Password"/>
+          <PasswordField fx:id="passField" promptText="Masukkan password..." styleClass="login-input"/>
+        </VBox>
+        
+        <HBox spacing="10" alignment="CENTER">
+          <Button text="Back" onAction="#onBackToSelection" styleClass="back-button"/>
+          <Button text="Login" onAction="#onAdminLogin" styleClass="login-button"/>
+        </HBox>
+      </VBox>
+      
+    </StackPane>
+  </center>
+
+  <!-- Copyright at bottom -->
+  <bottom>
+    <VBox alignment="CENTER" spacing="10">
+      <Region VBox.vgrow="ALWAYS"/>
+      <Label styleClass="copyright-text" text="Copyright © ZZZ Team"/>
+      <VBox.margin>
+        <Insets bottom="20.0"/>
+      </VBox.margin>
+    </VBox>
+  </bottom>
+
 </BorderPane>
