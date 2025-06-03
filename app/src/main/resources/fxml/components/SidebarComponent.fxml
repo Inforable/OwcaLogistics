@@ -19,15 +19,17 @@
                 <Image url="@/images/default-avatar.png" />
             </image>
         </ImageView>
-        <Label text="O.W.C.A Logistics" />
-        <Label fx:id="sidebarTitle" text="Role" style="-fx-font-size: 12px; -fx-text-fill: #b0bec5;" HBox.hgrow="ALWAYS" alignment="CENTER_RIGHT"/>
+        <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+            <Label text="O.W.C.A Logistics" />
+            <Label fx:id="sidebarTitle" text="Role" style="-fx-font-size: 12px; -fx-text-fill: #b0bec5;" HBox.hgrow="ALWAYS" alignment="CENTER_RIGHT"/>
+        </VBox>
     </HBox>
 
     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-hbar-policy: never; -fx-vbar-policy: as_needed;">
         <VBox spacing="5">
-            <Label styleClass="sidebar-category-label" text="Management">
+            <Label styleClass="sidebar-category-label" text="Management" alignment="CENTER_LEFT">
                 <VBox.margin>
-                    <Insets top="10.0" />
+                    <Insets top="5.0" bottom="5.0" />
                 </VBox.margin>
             </Label>
             <Button fx:id="dashboardButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Dashboard">
