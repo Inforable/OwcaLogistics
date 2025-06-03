@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.owca.logistics.controller.NewShipmentController"
+            styleClass="dashboard-container">
+   
+   <top>
+       <fx:include source="components/HeaderComponent.fxml" fx:id="header"/>
+   </top>
+   
+   <center>
+       <ScrollPane fitToWidth="true" styleClass="form-scroll">
+           <VBox spacing="20" styleClass="form-container">
+               <padding>
+                   <Insets top="20" right="40" bottom="20" left="40"/>
+               </padding>
+               
+               <!-- Form Header -->
+               <HBox alignment="CENTER_LEFT" spacing="20">
+                   <Button text="← Back" onAction="#handleBack" styleClass="back-button"/>
+                   <Label text="📦 Create New Shipment" styleClass="page-title"/>
+               </HBox>
+               
+               <!-- Basic Information -->
+               <VBox spacing="15" styleClass="form-section">
+                   <Label text="Basic Information" styleClass="section-title"/>
+                   
+                   <HBox spacing="20">
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="Shipment ID*" styleClass="field-label"/>
+                           <TextField fx:id="shipmentIdField" promptText="Auto-generated" disable="true"/>
+                       </VBox>
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="No. Resi*" styleClass="field-label"/>
+                           <TextField fx:id="noResiField" promptText="SPX00001"/>
+                       </VBox>
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="Shipment Type*" styleClass="field-label"/>
+                           <!-- ✅ Fixed ComboBox - populate items in controller -->
+                           <ComboBox fx:id="typeComboBox" promptText="Select type"/>
+                       </VBox>
+                   </HBox>
+               </VBox>
+               
+               <!-- Sender Information -->
+               <VBox spacing="15" styleClass="form-section">
+                   <Label text="Sender Information" styleClass="section-title"/>
+                   
+                   <HBox spacing="20">
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="Sender Name*" styleClass="field-label"/>
+                           <TextField fx:id="senderNameField" promptText="Enter sender name"/>
+                       </VBox>
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="Sender Phone*" styleClass="field-label"/>
+                           <TextField fx:id="senderPhoneField" promptText="081234567890"/>
+                       </VBox>
+                   </HBox>
+               </VBox>
+               
+               <!-- Receiver Information -->
+               <VBox spacing="15" styleClass="form-section">
+                   <Label text="Receiver Information" styleClass="section-title"/>
+                   
+                   <HBox spacing="20">
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="Receiver Name*" styleClass="field-label"/>
+                           <TextField fx:id="receiverNameField" promptText="Enter receiver name"/>
+                       </VBox>
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="Receiver Phone*" styleClass="field-label"/>
+                           <TextField fx:id="receiverPhoneField" promptText="087654321098"/>
+                       </VBox>
+                   </HBox>
+                   
+                   <VBox spacing="5">
+                       <Label text="Destination Address*" styleClass="field-label"/>
+                       <TextArea fx:id="destinationField" promptText="Enter complete destination address" prefRowCount="3"/>
+                   </VBox>
+               </VBox>
+               
+               <!-- Customs Information (for International) -->
+               <VBox spacing="15" styleClass="form-section" fx:id="customsSection" visible="false">
+                   <Label text="Customs Information" styleClass="section-title"/>
+                   
+                   <HBox spacing="20">
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="Tax Code (HS Code)" styleClass="field-label"/>
+                           <TextField fx:id="taxCodeField" promptText="e.g., 6205.20.00"/>
+                       </VBox>
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="Tax Document Path" styleClass="field-label"/>
+                           <TextField fx:id="taxDocPathField" promptText="customs_documents/document.pdf"/>
+                       </VBox>
+                   </HBox>
+               </VBox>
+               
+               <!-- Action Buttons -->
+               <HBox spacing="15" alignment="CENTER">
+                   <Button text="Cancel" onAction="#handleCancel" styleClass="secondary-button"/>
+                   <Button text="Save Draft" onAction="#handleSaveDraft" styleClass="secondary-button"/>
+                   <Button text="Create Shipment" onAction="#handleCreateShipment" styleClass="primary-button"/>
+               </HBox>
+               
+           </VBox>
+       </ScrollPane>
+   </center>
+</BorderPane>

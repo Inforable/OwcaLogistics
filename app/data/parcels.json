@@ -1,0 +1,67 @@
+[
+  {
+    "ID": "PCL001",
+    "description": "Smartphone Samsung Galaxy S23",
+    "weight": 0.5,
+    "status": "SHIPMENT_SHIPPED",
+    "dimension": {
+      "p": 15.5,
+      "l": 7.5,
+      "t": 0.8,
+      "unit": "cm"
+    },
+    "itemType": "Electronics"
+  },
+  {
+    "ID": "PCL002",
+    "description": "Charger dan Kabel USB-C",
+    "weight": 0.2,
+    "status": "SHIPMENT_SHIPPED",
+    "dimension": {
+      "p": 10.0,
+      "l": 5.0,
+      "t": 3.0,
+      "unit": "cm"
+    },
+    "itemType": "Electronics"
+  },
+  {
+    "ID": "PCL003",
+    "description": "Traditional Indonesian Batik Shirt",
+    "weight": 0.3,
+    "status": "SHIPMENT_PROCESSING",
+    "dimension": {
+      "p": 30.0,
+      "l": 25.0,
+      "t": 2.0,
+      "unit": "cm"
+    },
+    "itemType": "Clothing"
+  },
+  {
+    "ID": "PCL004",
+    "description": "Indonesian Coffee Beans (1kg)",
+    "weight": 1.0,
+    "status": "SHIPMENT_PROCESSING",
+    "dimension": {
+      "p": 20.0,
+      "l": 15.0,
+      "t": 10.0,
+      "unit": "cm"
+    },
+    "itemType": "Food"
+  },
+  {
+    "ID": "PCL005",
+    "description": "Laptop ASUS VivoBook 14",
+    "weight": 2.1,
+    "status": "SHIPMENT_ARRIVED",
+    "dimension": {
+      "p": 35.0,
+      "l": 25.0,
+      "t": 3.0,
+      "unit": "cm"
+    },
+    "itemType": "Electronics"
+  }
+]

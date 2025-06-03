@@ -1,84 +1,71 @@
-.dashboard-header {
-  -fx-background-color: linear-gradient(to bottom, #2196f3, #1976d2);
-  -fx-padding: 20px 25px;
-  -fx-border-color: #1976d2;
-  -fx-border-width: 0 0 3px 0;
-  /* ✅ More dramatic shadow */
-  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 12, 0.3, 0, 5);
+.dashboard-content {
+  -fx-background-color: #f8f9fa;
+  -fx-padding: 20px;
 }
 
-.dashboard-title {
-  -fx-font-size: 36px; /* ✅ Even larger */
+.dashboard-card {
+  -fx-background-color: white;
+  -fx-background-radius: 15px;
+  -fx-padding: 30px;
+  -fx-pref-width: 280px;
+  -fx-pref-height: 200px;
+  -fx-effect: dropshadow(one-pass-box, rgba(0, 0, 0, 0.1), 5, 0, 0, 2);
+  -fx-cursor: hand;
+}
+
+.dashboard-card:hover {
+  -fx-effect: dropshadow(one-pass-box, rgba(0, 0, 0, 0.2), 8, 0, 0, 4);
+  -fx-scale-x: 1.02;
+  -fx-scale-y: 1.02;
+}
+
+.card-icon {
+  -fx-font-size: 48px;
+}
+
+.card-title {
+  -fx-font-size: 18px;
   -fx-font-weight: bold;
-  -fx-text-fill: #ffffff;
-  /* ✅ More pronounced text shadow */
-  -fx-effect: dropshadow(one-pass-box, rgba(0, 0, 0, 0.7), 3, 0, 2, 2);
+  -fx-text-fill: #333;
 }
 
-.profile-section {
-  -fx-background-color: rgba(255, 255, 255, 0.15);
-  -fx-background-radius: 25px;
-  -fx-padding: 12px 18px;
-  /* ✅ Add subtle shadow to profile section */
-  -fx-effect: dropshadow(one-pass-box, rgba(0, 0, 0, 0.2), 4, 0, 0, 2);
+.card-description {
+  -fx-font-size: 12px;
+  -fx-text-fill: #666;
+  -fx-text-alignment: center;
+  -fx-wrap-text: true;
 }
 
-.profile-image {
-  -fx-background-radius: 20px;
-  -fx-border-radius: 20px;
-  -fx-border-color: white;
-  -fx-border-width: 2px;
-  /* ✅ Add glow effect to profile image */
-  -fx-effect: dropshadow(one-pass-box, rgba(255, 255, 255, 0.3), 3, 0, 0, 0);
-}
-
-.username-label {
-  -fx-font-size: 16px; /* ✅ Increased from 14px */
-  -fx-font-weight: bold;
-  -fx-text-fill: #ffffff;
-  /* ✅ Add text shadow */
-  -fx-effect: dropshadow(one-pass-box, rgba(0, 0, 0, 0.3), 1, 0, 1, 1);
-}
-
-.role-label {
-  -fx-font-size: 13px; /* ✅ Slightly increased from 12px */
-  -fx-font-weight: normal;
-  -fx-text-fill: #e3f2fd;
-  /* ✅ Subtle text shadow */
-  -fx-effect: dropshadow(one-pass-box, rgba(0, 0, 0, 0.2), 1, 0, 1, 1);
-}
-
-.logout-button {
-  -fx-background-color: #f44336;
+.card-button {
+  -fx-background-color: #2196f3;
   -fx-text-fill: white;
   -fx-background-radius: 8px;
-  -fx-padding: 10px 18px;
+  -fx-padding: 10px 20px;
+  -fx-font-weight: bold;
+}
+
+.quick-stats {
+  -fx-background-color: rgba(33, 150, 243, 0.1);
+  -fx-background-radius: 10px;
+  -fx-padding: 20px;
+}
+
+.stat-item {
+  -fx-spacing: 5px;
+}
+
+.page-subtitle {
   -fx-font-size: 14px;
-  -fx-font-weight: bold;
-  /* ✅ Add button shadow */
-  -fx-effect: dropshadow(one-pass-box, rgba(0, 0, 0, 0.3), 4, 0, 0, 2);
+  -fx-text-fill: #666;
 }
 
-.logout-button:hover {
-  -fx-background-color: #d32f2f;
-  /* ✅ Enhanced shadow on hover */
-  -fx-effect: dropshadow(one-pass-box, rgba(0, 0, 0, 0.4), 6, 0, 0, 3);
+.edit-button {
+    -fx-background-color: transparent;
+    -fx-padding: 2px 8px;
+    -fx-cursor: hand;
 }
 
-.logout-button:pressed {
-  -fx-background-color: #c62828;
-  /* ✅ Reduced shadow when pressed */
-  -fx-effect: dropshadow(one-pass-box, rgba(0, 0, 0, 0.2), 2, 0, 0, 1);
-}
-
-/* ✅ Add general container styling */
-.dashboard-container {
-  -fx-background-color: #fbfbfb;
-}
-
-.content-title {
-  -fx-font-size: 28px;
-  -fx-font-weight: bold;
-  -fx-text-fill: #333333;
-  -fx-padding: 20px 0;
+.edit-button:hover {
+    -fx-background-color: rgba(0,0,0,0.1);
+    -fx-background-radius: 4px;
 }

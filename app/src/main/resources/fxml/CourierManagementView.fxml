@@ -1,8 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.owca.logistics.controller.CourierManagementController">
-   <!-- Courier management view implementation -->
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.owca.logistics.controller.CourierManagementController"
+            styleClass="content-container">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <center>
+        <VBox spacing="20">
+            <!-- Header Section -->
+            <HBox alignment="CENTER_LEFT">
+                <VBox>
+                    <Label text="Courier Management" styleClass="page-title"/>
+                    <Label text="Manage your courier personnel" styleClass="page-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="addCourierButton" text="+ Add Courier" onAction="#showAddCourierDialog" styleClass="primary-button"/>
+            </HBox>
+            
+            <!-- Courier List Section -->
+            <VBox styleClass="panel">
+                <Label text="Couriers" styleClass="section-title"/>
+                <Label text="A list of all couriers in your organization." styleClass="section-subtitle"/>
+                
+                <TableView fx:id="courierTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="photoColumn" text="Photo" prefWidth="80"/>
+                        <TableColumn fx:id="nameColumn" text="Name" prefWidth="200"/>
+                        <TableColumn fx:id="genderColumn" text="Gender" prefWidth="100"/>
+                        <TableColumn fx:id="dobColumn" text="Date of Birth" prefWidth="150"/>
+                        <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
 </BorderPane>
