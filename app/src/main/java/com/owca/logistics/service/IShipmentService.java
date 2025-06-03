@@ -5,7 +5,7 @@ import java.util.Optional;
 
 import com.owca.logistics.enums.ShipmentStatus; // Digunakan untuk membuat pengiriman internasional
 import com.owca.logistics.enums.ShipmentType; // Untuk pencarian
-import com.owca.logistics.model.CustomsInformation;
+import com.owca.logistics.model.CustomsData;
 import com.owca.logistics.model.SearchCriteria;
 import com.owca.logistics.model.Shipment;
 
@@ -28,7 +28,7 @@ public interface IShipmentService {
    */
   Shipment createNewShipment(String shipmentID, String destAddress, ShipmentType type,
                               String senderName, String senderPhone, String receiverName, String receiverPhone,
-                              List<String> parcelIds, CustomsInformation customsData);
+                              List<String> parcelIds, CustomsData customsData);
 
   /**
    * Mengambil data pengiriman berdasarkan ID-nya.
@@ -120,7 +120,7 @@ public interface IShipmentService {
   Optional<Shipment> editShipmentDetails(String shipmentId, String destAddress,
                                           String senderName, String senderPhone,
                                           String receiverName, String receiverPhone,
-                                          CustomsInformation customsData);
+                                          CustomsData customsData);
 
   /**
    * Menghapus pengiriman.

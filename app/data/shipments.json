@@ -1,0 +1,274 @@
+[
+  {
+    "shipmentConcreteType": "domestic",
+    "shipmentID": "SHP001",
+    "noResi": "SPX00001",
+    "destAddress": "Jl. Sudirman No. 123, Jakarta Pusat, DKI Jakarta 10270",
+    "type": "DOMESTIC",
+    "status": "SHIPMENT_SHIPPED",
+    "createdDate": "2025-01-15T09:30:00",
+    "latestUpdatedDate": "2025-01-16T14:20:00",
+    "log": [
+      {
+        "timestamp": "2025-01-15T09:30:00",
+        "status": "SHIPMENT_PENDING",
+        "message": "Pengiriman dibuat dan menunggu konfirmasi."
+      },
+      {
+        "timestamp": "2025-01-15T11:45:00",
+        "status": "SHIPMENT_PROCESSING",
+        "message": "Pengiriman sedang diproses di gudang."
+      },
+      {
+        "timestamp": "2025-01-16T08:15:00",
+        "status": "SHIPMENT_AWAITING_COURIER",
+        "message": "Paket siap untuk diambil kurir."
+      },
+      {
+        "timestamp": "2025-01-16T14:20:00",
+        "status": "SHIPMENT_SHIPPED",
+        "message": "Paket telah dikirim oleh kurir."
+      }
+    ],
+    "sender": "Ahmad Wijaya",
+    "senderTelephone": "081234567890",
+    "receiver": "Siti Nurhaliza",
+    "receiverTelephone": "087654321098",
+    "itemList": [
+      {
+        "ID": "PCL001",
+        "description": "Smartphone Samsung Galaxy S23",
+        "weight": 0.5,
+        "status": "SHIPMENT_SHIPPED"
+      },
+      {
+        "ID": "PCL002",
+        "description": "Charger dan Kabel USB-C",
+        "weight": 0.2,
+        "status": "SHIPMENT_SHIPPED"
+      }
+    ],
+    "assignedCourierId": "courier001"
+  },
+  {
+    "shipmentConcreteType": "international",
+    "shipmentID": "SHP002",
+    "noResi": "SPX00002",
+    "destAddress": "123 Main Street, New York, NY 10001, United States",
+    "type": "INTERNATIONAL",
+    "status": "SHIPMENT_PROCESSING",
+    "createdDate": "2025-01-14T16:20:00",
+    "latestUpdatedDate": "2025-01-15T10:30:00",
+    "log": [
+      {
+        "timestamp": "2025-01-14T16:20:00",
+        "status": "SHIPMENT_PENDING",
+        "message": "Pengiriman dibuat dan menunggu konfirmasi."
+      },
+      {
+        "timestamp": "2025-01-15T10:30:00",
+        "status": "SHIPMENT_PROCESSING",
+        "message": "Dokumen bea cukai sedang diproses."
+      }
+    ],
+    "sender": "Budi Santoso",
+    "senderTelephone": "082123456789",
+    "receiver": "John Smith",
+    "receiverTelephone": "+1-555-0123",
+    "itemList": [
+      {
+        "ID": "PCL003",
+        "description": "Traditional Indonesian Batik Shirt",
+        "weight": 0.3,
+        "status": "SHIPMENT_PROCESSING"
+      },
+      {
+        "ID": "PCL004",
+        "description": "Indonesian Coffee Beans (1kg)",
+        "weight": 1.0,
+        "status": "SHIPMENT_PROCESSING"
+      }
+    ],
+    "assignedCourierId": null,
+    "customsData": {
+      "taxCode": "6205.20.00",
+      "taxDocPath": "customs_documents/SHP002_customs.pdf"
+    }
+  },
+  {
+    "shipmentConcreteType": "domestic",
+    "shipmentID": "SHP003",
+    "noResi": "SPX00003",
+    "destAddress": "Jl. Gatot Subroto No. 456, Bandung, Jawa Barat 40261",
+    "type": "DOMESTIC",
+    "status": "SHIPMENT_ARRIVED",
+    "createdDate": "2025-01-12T13:15:00",
+    "latestUpdatedDate": "2025-01-14T16:45:00",
+    "log": [
+      {
+        "timestamp": "2025-01-12T13:15:00",
+        "status": "SHIPMENT_PENDING",
+        "message": "Pengiriman dibuat dan menunggu konfirmasi."
+      },
+      {
+        "timestamp": "2025-01-12T15:30:00",
+        "status": "SHIPMENT_PROCESSING",
+        "message": "Pengiriman sedang diproses di gudang."
+      },
+      {
+        "timestamp": "2025-01-13T09:00:00",
+        "status": "SHIPMENT_AWAITING_COURIER",
+        "message": "Paket siap untuk diambil kurir."
+      },
+      {
+        "timestamp": "2025-01-13T11:30:00",
+        "status": "SHIPMENT_SHIPPED",
+        "message": "Paket telah dikirim oleh kurir."
+      },
+      {
+        "timestamp": "2025-01-14T16:45:00",
+        "status": "SHIPMENT_ARRIVED",
+        "message": "Paket telah sampai di tujuan dan diterima oleh penerima."
+      }
+    ],
+    "sender": "Toko Elektronik Jaya",
+    "senderTelephone": "022-87654321",
+    "receiver": "Indira Sari",
+    "receiverTelephone": "085987654321",
+    "itemList": [
+      {
+        "ID": "PCL005",
+        "description": "Laptop ASUS VivoBook 14",
+        "weight": 2.1,
+        "status": "SHIPMENT_ARRIVED"
+      }
+    ],
+    "assignedCourierId": "courier002"
+  },
+  {
+    "shipmentConcreteType": "domestic",
+    "shipmentID": "SHP004",
+    "noResi": "SPX00004",
+    "destAddress": "Jl. Ahmad Yani No. 789, Surabaya, Jawa Timur 60231",
+    "type": "DOMESTIC",
+    "status": "SHIPMENT_AWAITING_COURIER",
+    "createdDate": "2025-01-16T08:45:00",
+    "latestUpdatedDate": "2025-01-16T12:20:00",
+    "log": [
+      {
+        "timestamp": "2025-01-16T08:45:00",
+        "status": "SHIPMENT_PENDING",
+        "message": "Pengiriman dibuat dan menunggu konfirmasi."
+      },
+      {
+        "timestamp": "2025-01-16T10:15:00",
+        "status": "SHIPMENT_PROCESSING",
+        "message": "Pengiriman sedang diproses di gudang."
+      },
+      {
+        "timestamp": "2025-01-16T12:20:00",
+        "status": "SHIPMENT_AWAITING_COURIER",
+        "message": "Paket siap untuk diambil kurir."
+      }
+    ],
+    "sender": "Fashion Store ABC",
+    "senderTelephone": "031-12345678",
+    "receiver": "Rina Melati",
+    "receiverTelephone": "081555666777",
+    "itemList": [
+      {
+        "ID": "PCL006",
+        "description": "Dress Formal Wanita",
+        "weight": 0.4,
+        "status": "SHIPMENT_AWAITING_COURIER"
+      },
+      {
+        "ID": "PCL007",
+        "description": "Sepatu High Heels",
+        "weight": 0.8,
+        "status": "SHIPMENT_AWAITING_COURIER"
+      }
+    ],
+    "assignedCourierId": null
+  },
+  {
+    "shipmentConcreteType": "international",
+    "shipmentID": "SHP005",
+    "noResi": "SPX00005",
+    "destAddress": "456 Oxford Street, London W1C 1AP, United Kingdom",
+    "type": "INTERNATIONAL",
+    "status": "SHIPMENT_FAILED",
+    "createdDate": "2025-01-10T14:30:00",
+    "latestUpdatedDate": "2025-01-13T09:15:00",
+    "log": [
+      {
+        "timestamp": "2025-01-10T14:30:00",
+        "status": "SHIPMENT_PENDING",
+        "message": "Pengiriman dibuat dan menunggu konfirmasi."
+      },
+      {
+        "timestamp": "2025-01-11T08:00:00",
+        "status": "SHIPMENT_PROCESSING",
+        "message": "Dokumen bea cukai sedang diproses."
+      },
+      {
+        "timestamp": "2025-01-13T09:15:00",
+        "status": "SHIPMENT_FAILED",
+        "message": "Pengiriman gagal karena dokumen bea cukai tidak lengkap."
+      }
+    ],
+    "sender": "CV Kerajinan Nusantara",
+    "senderTelephone": "0274-123456",
+    "receiver": "Emma Wilson",
+    "receiverTelephone": "+44-20-7946-0958",
+    "itemList": [
+      {
+        "ID": "PCL008",
+        "description": "Wooden Handicraft Set",
+        "weight": 1.5,
+        "status": "SHIPMENT_FAILED"
+      }
+    ],
+    "assignedCourierId": null,
+    "customsData": {
+      "taxCode": "4421.90.00",
+      "taxDocPath": "customs_documents/SHP005_customs.pdf"
+    }
+  },
+  {
+    "shipmentConcreteType": "domestic",
+    "shipmentID": "SHP006",
+    "noResi": "SPX00006",
+    "destAddress": "Jl. Malioboro No. 321, Yogyakarta, DI Yogyakarta 55213",
+    "type": "DOMESTIC",
+    "status": "SHIPMENT_PENDING",
+    "createdDate": "2025-01-16T15:30:00",
+    "latestUpdatedDate": "2025-01-16T15:30:00",
+    "log": [
+      {
+        "timestamp": "2025-01-16T15:30:00",
+        "status": "SHIPMENT_PENDING",
+        "message": "Pengiriman dibuat dan menunggu konfirmasi."
+      }
+    ],
+    "sender": "Syafiq Ganteng",
+    "senderTelephone": "0274-987654",
+    "receiver": "Dewi Kartika",
+    "receiverTelephone": "081333222111",
+    "itemList": [
+      {
+        "ID": "PCL009",
+        "description": "Buku Koleksi Sejarah Indonesia",
+        "weight": 1.2,
+        "status": "SHIPMENT_PENDING"
+      },
+      {
+        "ID": "PCL010",
+        "description": "Souvenir Gantungan Kunci Yogya",
+        "weight": 0.1,
+        "status": "SHIPMENT_PENDING"
+      }
+    ],
+    "assignedCourierId": null
+  }
+]

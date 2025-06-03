@@ -3,16 +3,16 @@ package com.owca.logistics.model;
 import jakarta.xml.bind.annotation.XmlRootElement;
 
 @XmlRootElement
-public class CustomsInformation {
+public class CustomsData {
     final private String taxCode;
     final private String taxDocPath;
 
-    public CustomsInformation(){
+    public CustomsData(){
         taxCode = "Default";
         taxDocPath = null;
     }
 
-    public CustomsInformation(String taxCode, String taxDocPath){
+    public CustomsData(String taxCode, String taxDocPath){
         this.taxCode = taxCode;
         this.taxDocPath = taxDocPath;
     }

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
 <BorderPane xmlns="http://javafx.com/javafx/11.0.1" 
             xmlns:fx="http://javafx.com/fxml/1" 
@@ -12,10 +13,62 @@
    </top>
    
    <center>
-       <!-- Admin dashboard content -->
-       <VBox spacing="20" alignment="CENTER">
-           <Label text="Admin Dashboard Content" styleClass="content-title"/>
-           <!-- Add your admin-specific content here -->
+       <VBox spacing="30" alignment="CENTER" styleClass="dashboard-content">
+           <padding>
+               <Insets top="40" right="40" bottom="40" left="40"/>
+           </padding>
+           
+           <!-- Welcome Section -->
+           <VBox spacing="10" alignment="CENTER">
+               <Label text="Welcome to Admin Dashboard" styleClass="page-title"/>
+               <Label text="Choose a management option below" styleClass="page-subtitle"/>
+           </VBox>
+           
+           <!-- Management Options -->
+           <HBox spacing="30" alignment="CENTER">
+               
+               <!-- Shipment Management Card -->
+               <VBox spacing="15" alignment="CENTER" styleClass="dashboard-card" onMouseClicked="#navigateToShipmentManagement">
+                   <Label text="📦" styleClass="card-icon"/>
+                   <Label text="Shipment Management" styleClass="card-title"/>
+                   <Label text="Manage shipments, track packages, and update delivery status" styleClass="card-description" wrapText="true"/>
+                   <Button text="Open" styleClass="card-button" onAction="#navigateToShipmentManagement"/>
+               </VBox>
+               
+               <!-- Courier Management Card -->
+               <VBox spacing="15" alignment="CENTER" styleClass="dashboard-card" onMouseClicked="#navigateToCourierManagement">
+                   <Label text="🚚" styleClass="card-icon"/>
+                   <Label text="Courier Management" styleClass="card-title"/>
+                   <Label text="Manage couriers, assign deliveries, and track performance" styleClass="card-description" wrapText="true"/>
+                   <Button text="Open" styleClass="card-button" onAction="#navigateToCourierManagement"/>
+               </VBox>
+               
+               <!-- Reports Card -->
+               <VBox spacing="15" alignment="CENTER" styleClass="dashboard-card" onMouseClicked="#navigateToReports">
+                   <Label text="📊" styleClass="card-icon"/>
+                   <Label text="Reports and Analytics" styleClass="card-title"/>
+                   <Label text="View performance reports and business analytics" styleClass="card-description" wrapText="true"/>
+                   <Button text="Open" styleClass="card-button" onAction="#navigateToReports"/>
+               </VBox>
+               
+           </HBox>
+           
+           <!-- Quick Stats Section -->
+           <HBox spacing="20" alignment="CENTER" styleClass="quick-stats">
+               <VBox alignment="CENTER" styleClass="stat-item">
+                   <Label text="42" styleClass="stat-number"/>
+                   <Label text="Active Shipments" styleClass="stat-label"/>
+               </VBox>
+               <VBox alignment="CENTER" styleClass="stat-item">
+                   <Label text="8" styleClass="stat-number"/>
+                   <Label text="Available Couriers" styleClass="stat-label"/>
+               </VBox>
+               <VBox alignment="CENTER" styleClass="stat-item">
+                   <Label text="156" styleClass="stat-number"/>
+                   <Label text="Completed Today" styleClass="stat-label"/>
+               </VBox>
+           </HBox>
+           
        </VBox>
    </center>
 </BorderPane>

@@ -11,7 +11,7 @@ import com.owca.logistics.enums.ShipmentStatus;
 import com.owca.logistics.enums.ShipmentType; // Untuk mengambil info Kurir
 import com.owca.logistics.enums.UserRole; // Jika diperlukan
 import com.owca.logistics.exception.OperationNotAllowedException;
-import com.owca.logistics.model.CustomsInformation;
+import com.owca.logistics.model.CustomsData;
 import com.owca.logistics.model.InternationalShipment;
 import com.owca.logistics.model.Parcel;
 import com.owca.logistics.model.SearchCriteria;
@@ -40,7 +40,7 @@ public class ShipmentService implements IShipmentService {
     @Override
     public Shipment createNewShipment(String shipmentID, String destAddress, ShipmentType type,
                                       String senderName, String senderPhone, String receiverName, String receiverPhone,
-                                      List<String> parcelIds, CustomsInformation customsData) {
+                                      List<String> parcelIds, CustomsData customsData) {
         // ensureAdminPrivileges("membuat pengiriman baru"); // Sebaiknya diaktifkan
 
         if (shipmentID == null || shipmentID.trim().isEmpty()) {
@@ -75,7 +75,7 @@ public class ShipmentService implements IShipmentService {
                 // .withAssignedCourierId(null); // Builder perlu metode ini
 
         if (type == ShipmentType.INTERNATIONAL) {
-            builder.withCustomsInformation(customsData);
+            builder.withCustomsData(customsData);
         }
 
         List<Parcel> resolvedParcels = new ArrayList<>();
@@ -250,7 +250,7 @@ public class ShipmentService implements IShipmentService {
     }
 
     @Override
-    public Optional<Shipment> editShipmentDetails(String shipmentId, String destAddress, String senderName, String senderPhone, String receiverName, String receiverPhone, CustomsInformation customsData) {
+    public Optional<Shipment> editShipmentDetails(String shipmentId, String destAddress, String senderName, String senderPhone, String receiverName, String receiverPhone, CustomsData customsData) {
         ensureAdminPrivileges("mengedit detail pengiriman");
         Optional<Shipment> shipmentOpt = shipmentRepository.findById(shipmentId);
         if (!shipmentOpt.isPresent()) {

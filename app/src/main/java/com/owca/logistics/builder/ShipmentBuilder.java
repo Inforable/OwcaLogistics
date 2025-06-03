@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.owca.logistics.enums.ShipmentType;
-import com.owca.logistics.model.CustomsInformation;
+import com.owca.logistics.model.CustomsData;
 import com.owca.logistics.model.DomesticShipment;
 import com.owca.logistics.model.InternationalShipment;
 import com.owca.logistics.model.Parcel;
@@ -13,6 +13,7 @@ import com.owca.logistics.model.Shipment;
 public class ShipmentBuilder {
     // Atribut wajib untuk konstruktor Shipment dasar
     private final String shipmentID;
+    private String noResi;  // ✅ Add noResi field
     private String destAddress;
     private ShipmentType type;
     private String sender;
@@ -23,7 +24,7 @@ public class ShipmentBuilder {
 
     // Atribut tambahan atau koleksi
     private List<Parcel> itemList;
-    private CustomsInformation customsData;
+    private CustomsData customsData;  // ✅ Changed from CustomsInformation to CustomsData
 
     public ShipmentBuilder(String shipmentID) {
         if (shipmentID == null || shipmentID.trim().isEmpty()) {
@@ -35,60 +36,70 @@ public class ShipmentBuilder {
         this.assignedCourierId = null; // Default
     }
 
+    // ✅ Add noResi builder method
+    public ShipmentBuilder withNoResi(String noResi) {
+        this.noResi = noResi;
+        return this;
+    }
+
     public ShipmentBuilder withDestinationAddress(String destAddress) {
         this.destAddress = destAddress;
         return this;
     }
 
     public ShipmentBuilder withType(ShipmentType type) {
-      if (type == null) {
-          throw new IllegalArgumentException("Shipment type tidak boleh null.");
-      }
-      this.type = type;
-      return this;
+        if (type == null) {
+            throw new IllegalArgumentException("Shipment type tidak boleh null.");
+        }
+        this.type = type;
+        return this;
     }
 
     public ShipmentBuilder withSender(String senderName, String senderPhone) {
-      this.sender = senderName;
-      this.senderTelephone = senderPhone;
-      return this;
+        this.sender = senderName;
+        this.senderTelephone = senderPhone;
+        return this;
     }
 
     public ShipmentBuilder withReceiver(String receiverName, String receiverPhone) {
-      this.receiver = receiverName;
-      this.receiverTelephone = receiverPhone;
-      return this;
+        this.receiver = receiverName;
+        this.receiverTelephone = receiverPhone;
+        return this;
     }
 
     public ShipmentBuilder addParcel(Parcel parcel) {
-      if (parcel != null) {
-        this.itemList.add(parcel);
-      }
-      return this;
+        if (parcel != null) {
+            this.itemList.add(parcel);
+        }
+        return this;
     }
 
     public ShipmentBuilder withParcels(List<Parcel> parcels) {
-      if (parcels != null) {
-        this.itemList = new ArrayList<>(parcels);
-      }
-      return this;
+        if (parcels != null) {
+            this.itemList = new ArrayList<>(parcels);
+        }
+        return this;
     }
 
-    public ShipmentBuilder withCustomsInformation(CustomsInformation customsData) {
+    // ✅ Updated method name to match CustomsData
+    public ShipmentBuilder withCustomsData(CustomsData customsData) {
         this.customsData = customsData;
         if (customsData != null && this.type != ShipmentType.INTERNATIONAL) {
-            // System.out.println("Informasi bea cukai ditambahkan, tipe pengiriman diubah menjadi INTERNASIONAL.");
             this.type = ShipmentType.INTERNATIONAL; // Otomatis set tipe jika ada customs data
         }
         return this;
     }
 
-    public ShipmentBuilder withAssignedCourierId(String courierId) { // GAP DITAMBAHKAN
+    public ShipmentBuilder withAssignedCourierId(String courierId) {
         this.assignedCourierId = courierId;
         return this;
     }
 
     public Shipment build() {
+        // ✅ Validation - include noResi
+        if (noResi == null || noResi.trim().isEmpty()) {
+            throw new IllegalStateException("Nomor resi tidak boleh kosong.");
+        }
         if (destAddress == null || destAddress.trim().isEmpty()) {
             throw new IllegalStateException("Alamat tujuan tidak boleh kosong.");
         }
@@ -103,14 +114,12 @@ public class ShipmentBuilder {
 
         if (this.type == ShipmentType.INTERNATIONAL) {
             if (this.customsData == null) {
-                throw new IllegalStateException("Pengiriman Internasional memerlukan informasi bea cukai (CustomsInformation).");
+                throw new IllegalStateException("Pengiriman Internasional memerlukan informasi bea cukai (CustomsData).");
             }
-            // Menggunakan konstruktor dasar Shipment untuk InternationalShipment
-            // Atribut spesifik (customsData) akan di-set setelahnya atau melalui konstruktor InternationalShipment
-            // yang memanggil super dengan parameter dasar.
-            // Konstruktor InternationalShipment yang ada sudah menerima parameter dasar.
+            
+            // ✅ Updated constructor call to include noResi
             InternationalShipment international = new InternationalShipment(
-                    this.shipmentID, this.destAddress,
+                    this.shipmentID, this.noResi, this.destAddress,
                     this.sender, this.senderTelephone, this.receiver, this.receiverTelephone,
                     this.customsData
             );
@@ -120,9 +129,10 @@ public class ShipmentBuilder {
             if (this.customsData != null) {
                 System.err.println("Peringatan: Informasi bea cukai diberikan untuk pengiriman non-internasional dan akan diabaikan.");
             }
-            // Konstruktor DomesticShipment yang ada sudah menerima parameter dasar.
+            
+            // ✅ Updated constructor call to include noResi
             DomesticShipment domestic = new DomesticShipment(
-                    this.shipmentID, this.destAddress,
+                    this.shipmentID, this.noResi, this.destAddress,
                     this.sender, this.senderTelephone, this.receiver, this.receiverTelephone
             );
             shipment = domestic;
@@ -136,14 +146,13 @@ public class ShipmentBuilder {
             shipment.setAssignedCourierId(this.assignedCourierId);
         }
 
-        // Konstruktor dasar Shipment sudah menginisialisasi log, createdDate, latestUpdatedDate, dan status awal.
         // Tambahkan parsel menggunakan metode addParcel dari objek Shipment yang sudah dibuat
-        // agar logika update status parsel berjalan.
         if (!this.itemList.isEmpty()) {
             for (Parcel p : this.itemList) {
                 shipment.addParcel(p);
             }
         }
+        
         return shipment;
     }
 }

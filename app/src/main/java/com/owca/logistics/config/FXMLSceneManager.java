@@ -31,6 +31,18 @@ public class FXMLSceneManager {
                  AppProperties.CSS_PATH_COURIER);
     }
 
+    public void showShipmentManagement() {
+        loadScene(AppProperties.FXML_SHIPMENT_MANAGEMENT, 
+                 "OWCA Logistics - Shipment Management", 
+                 AppProperties.CSS_PATH_ADMIN);
+    }
+
+    public void showNewShipment() {
+        loadScene(AppProperties.FXML_NEW_SHIPMENT, 
+                 "OWCA Logistics - New Shipment", 
+                 AppProperties.CSS_PATH_ADMIN);
+    }
+
     private void loadScene(String fxmlPath, String title, String cssPath) {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(fxmlPath));
