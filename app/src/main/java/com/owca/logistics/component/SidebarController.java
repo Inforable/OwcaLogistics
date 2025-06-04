@@ -20,6 +20,7 @@ import com.owca.logistics.model.Admin;
 import com.owca.logistics.model.Courier;
 import com.owca.logistics.service.AuthenticationService;
 import com.owca.logistics.config.FXMLSceneManager;
+import com.owca.logistics.enums.UserRole;
 import com.owca.logistics.App;
 
 public class SidebarController {
@@ -27,11 +28,21 @@ public class SidebarController {
     @FXML private VBox sidebarRoot;
     @FXML private Label sidebarTitle;
     @FXML private Label usernameLabel;
-    @FXML private Label roleLabel;
     @FXML private Label fullnameLabel;
     @FXML private ImageView profileImage;
     @FXML private Button logoutButton;
+
+    @FXML private Button dashboardButton;
+    @FXML private Button couriersButton;
+    @FXML private Button deliveriesButton;
+    @FXML private Button routesButton;
+    @FXML private Button vehiclesButton;
+    @FXML private Button scheduleButton;
+    @FXML private Button notificationsButton;
+    @FXML private Button settingsButton;
     
+    private UserRole role;
+    private boolean isCourier = true; //failsafe so can't access admin
     private AuthenticationService authService;
 
     // List to keep track of navigation buttons for selection management
@@ -66,8 +77,33 @@ public class SidebarController {
         }
         authService = AuthenticationService.getInstance(null);
         updateUserInfo();
+        applyAccess();
     }
 
+    private void applyAccess() {
+        isCourier = role == UserRole.COURIER;
+
+        couriersButton.setVisible(!isCourier);
+        couriersButton.setManaged(!isCourier);
+        
+        deliveriesButton.setVisible(!isCourier);
+        deliveriesButton.setManaged(!isCourier);
+        
+        routesButton.setVisible(!isCourier);
+        routesButton.setManaged(!isCourier);
+        
+        vehiclesButton.setVisible(!isCourier);
+        vehiclesButton.setManaged(!isCourier);
+        
+        scheduleButton.setVisible(!isCourier);
+        scheduleButton.setManaged(!isCourier);
+        
+        notificationsButton.setVisible(!isCourier);
+        notificationsButton.setManaged(!isCourier);
+        
+        settingsButton.setVisible(!isCourier);
+        settingsButton.setManaged(!isCourier);
+    }
     public void setSidebarTitle(String title) {
         // Add defensive programming
         Platform.runLater(() -> {
@@ -150,12 +186,13 @@ public class SidebarController {
             if (currentUser instanceof Admin) {
                 Admin admin = (Admin) currentUser;
                 usernameLabel.setText(admin.getUsername());
-                // roleLabel.setText("Administrator");
+                role = admin.getRole();
                 fullnameLabel.setText(admin.getFullname());
             } else if (currentUser instanceof Courier) {
                 Courier courier = (Courier) currentUser;
-                usernameLabel.setText(courier.getFullname());
-                // roleLabel.setText("Courier");
+                fullnameLabel.setText(courier.getFullname());
+                usernameLabel.setText(courier.getUserId());
+                role = courier.getRole();
                 
                 // Load courier profile picture if available
                 if (courier.getProfilPicPath() != null) {
