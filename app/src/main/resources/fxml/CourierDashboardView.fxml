@@ -1,20 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx/11.0.1" 
             xmlns:fx="http://javafx.com/fxml/1" 
+            fx:id = "root"
             fx:controller="com.owca.logistics.controller.CourierDashboardController"
             styleClass="dashboard-container">
    
-   <top>
-       <fx:include source="components/HeaderComponent.fxml" fx:id="header"/>
-   </top>
+   <left>
+        <HBox>
+           <children>
+               <fx:include source="components/SidebarComponent.fxml" fx:id="sidebar"/>
+               <Region prefWidth="20" /> <!-- This creates the space -->
+           </children>
+       </HBox>
+    </left>
    
    <center>
        <!-- Courier dashboard content -->
-       <VBox spacing="20" alignment="CENTER">
-           <Label text="Courier Dashboard Content" styleClass="content-title"/>
+       <VBox spacing="20" alignment="CENTER" styleClass="dashboard-content">
+            <HBox styleClass="dashboard-header">
+                <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@/images/package.png" />
+                    </image>
+                </ImageView>
+                <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                    <Label text="Courier Dashboard" />
+                </VBox>
+                <Button onAction"#refreshData" text="Refresh" styleClass="refresh-button">
+                    <graphic>
+                        <ImageView fitHeight="12.0" fitWidth="12.0">
+                            <image>
+                                <Image url="@/images/trash.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+
+            </HBox>
+            <VBox VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+                <Label text="My Assigned Shipments" styleClass="content-title"/>
+                <TableView fx:id="shipmentTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="trackingNumberColumn" text="Tracking Number" prefWidth="150"/>
+                        <TableColumn fx:id="receiverColumn" text="Recipient" prefWidth="150"/>
+                        <TableColumn fx:id="addressColumn" text="Address" prefWidth="200"/>
+                        <TableColumn fx:id="statusColumn" text="Status" prefWidth="120"/>
+                        <TableColumn fx:id="actionColumn" text="Action" prefWidth="180"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No shipments assigned to you" />
+                    </placeholder>
+                </TableView>
+            </VBox>
+           
            <!-- Add your courier-specific content here -->
        </VBox>
    </center>

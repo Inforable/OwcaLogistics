@@ -1,6 +1,19 @@
 .dashboard-content {
-  -fx-background-color: #f8f9fa;
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 10px;
   -fx-padding: 20px;
+  -fx-alightment: center;
+  -fx-effect: dropshadow(one-pass-box, rgba(0, 0, 0, 0.1), 10, 0, 0, 5);
+}
+.dashboard-container {
+  -fx-padding: 20px;
+}
+
+.dashboard-header {
+  -fx-border-width: 0 0 1 0;
+  -fx-font-size: 24px;
+  -fx-font-weight: bold;
+  -fx-border-color: transparent transparent #cccccc transparent;
 }
 
 .dashboard-card {
@@ -68,4 +81,45 @@
 .edit-button:hover {
     -fx-background-color: rgba(0,0,0,0.1);
     -fx-background-radius: 4px;
+}
+
+/* Table styles */
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 5px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 5);
+}
+
+.table-view .column-header {
+    -fx-background-color: #f5f5f5;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: rgba(33, 150, 243, 0.1);
+}
+
+/* Button styles */
+.save-button {
+    -fx-background-color: #4caf50;
+    -fx-text-fill: white;
+    -fx-background-radius: 4px;
+}
+
+.save-button:hover {
+    -fx-background-color: #43a047;
+}
+
+.save-button:pressed {
+    -fx-background-color: #388e3c;
+}
+
+.refresh-button {
+    -fx-background-color: #2196f3;
+    -fx-text-fill: white;
+    -fx-background-radius: 4px;
+}
+
+.refresh-button:hover {
+    -fx-background-color: #1e88e5;
 }
