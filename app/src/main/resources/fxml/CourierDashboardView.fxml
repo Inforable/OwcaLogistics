@@ -33,11 +33,11 @@
                 <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
                     <Label text="Courier Dashboard" />
                 </VBox>
-                <Button onAction"#refreshData" text="Refresh" styleClass="refresh-button">
+                <Button onAction="#refreshData" text="Refresh" styleClass="refresh-button">
                     <graphic>
                         <ImageView fitHeight="12.0" fitWidth="12.0">
                             <image>
-                                <Image url="@/images/trash.png" />
+                                <Image url="@/images/delete-button.png" />
                             </image>
                         </ImageView>
                     </graphic>

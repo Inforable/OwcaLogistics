@@ -6,7 +6,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -22,14 +21,8 @@ import java.util.Optional;
 import java.util.List;
 
 import com.owca.logistics.model.Courier;
-import com.owca.logistics.datastore.IDataStoreAdapter;
-import com.owca.logistics.datastore.JsonDataStoreAdapter;
-import com.owca.logistics.model.User;
-import com.owca.logistics.repository.UserRepository;
-import com.owca.logistics.service.CourierService;
+import com.owca.logistics.config.ServiceRegistry;
 import com.owca.logistics.service.ICourierService;
-import com.owca.logistics.repository.IUserRepository;
-import com.owca.logistics.enums.Gender;
 
 public class CourierManagementController {
     
@@ -41,14 +34,13 @@ public class CourierManagementController {
     @FXML private TableColumn<Courier, Void> actionsColumn;
 
     private ICourierService courierService;
-    private IUserRepository userRepository;
-    
+
     private ObservableList<Courier> courierList = FXCollections.observableArrayList();
     
     @FXML
     private void initialize() {
-        // Initialize services first!
-        initializeServices();
+        // Get services from registry
+        courierService = ServiceRegistry.getCourierService();
         
         // Use a custom cell factory for photo column instead of PropertyValueFactory
         photoColumn.setCellFactory(col -> new TableCell<Courier, ImageView>() {
@@ -86,33 +78,13 @@ public class CourierManagementController {
         // Setup action buttons column
         setupActionsColumn();
         
-        // Load data from repository instead of sample data
+        // Load data from repository
         loadCouriersFromRepository();
         
         // Set table items
         courierTable.setItems(courierList);
         
         System.out.println("✅ CourierManagementController initialized successfully");
-    }
-    
-    private void initializeServices() {
-        try {
-            // Initialize data adapters
-            IDataStoreAdapter<Courier> courierAdapter = new JsonDataStoreAdapter<>();
-            IDataStoreAdapter<User> userAdapter = new JsonDataStoreAdapter<>();
-            
-            // Initialize repositories
-            userRepository = new UserRepository(userAdapter);
-            
-            // Initialize courier service with necessary dependencies
-            courierService = new CourierService(userRepository);
-            
-            System.out.println("✅ Services initialized successfully");
-        } catch (Exception e) {
-            System.err.println("❌ Failed to initialize services: " + e.getMessage());
-            e.printStackTrace();
-            showAlert("Error", "Failed to initialize services: " + e.getMessage());
-        }
     }
     
     private void setupActionsColumn() {

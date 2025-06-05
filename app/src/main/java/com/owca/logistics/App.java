@@ -2,7 +2,13 @@ package com.owca.logistics;
 
 import com.owca.logistics.config.AppProperties;
 import com.owca.logistics.config.FXMLSceneManager;
+import com.owca.logistics.config.ServiceRegistry;
+import com.owca.logistics.datastore.IDataStoreAdapter;
+import com.owca.logistics.datastore.JsonDataStoreAdapter;
+import com.owca.logistics.model.*;
 import com.owca.logistics.plugin.core.PluginManager;
+import com.owca.logistics.repository.*;
+import com.owca.logistics.service.*;
 import com.owca.logistics.util.CSSLoader;
 
 import javafx.application.Application;
@@ -27,6 +33,9 @@ public class App extends Application {
         stage.setMinHeight(AppProperties.MIN_WINDOW_HEIGHT);
         stage.setResizable(AppProperties.WINDOW_RESIZABLE);
         stage.centerOnScreen();
+        
+        // Initialize services before anything else
+        initializeServices();
             
         // Initialize plugin manager
         pluginManager = new PluginManager();
@@ -40,6 +49,51 @@ public class App extends Application {
         
         stage.setTitle("OWCA Logistics Management System");
         stage.show();
+    }
+    
+    /**
+     * Initialize all application services centrally
+     */
+    private void initializeServices() {
+        try {
+            System.out.println("Initializing application services...");
+            
+            // Create data adapters
+            IDataStoreAdapter<User> userAdapter = new JsonDataStoreAdapter<>();
+            IDataStoreAdapter<Shipment> shipmentAdapter = new JsonDataStoreAdapter<>();
+            IDataStoreAdapter<Parcel> parcelAdapter = new JsonDataStoreAdapter<>();
+            IDataStoreAdapter<AppSettings> settingsAdapter = new JsonDataStoreAdapter<>();
+            
+            // Initialize repositories
+            IUserRepository userRepository = new UserRepository(userAdapter);
+            IShipmentRepository shipmentRepository = new ShipmentRepository(shipmentAdapter);
+            IParcelRepository parcelRepository = new ParcelRepository(parcelAdapter);
+            ISettingsRepository settingsRepository = new SettingsRepository(settingsAdapter);
+            
+            // Set repositories in registry
+            ServiceRegistry.setUserRepository(userRepository);
+            ServiceRegistry.setShipmentRepository(shipmentRepository);
+            ServiceRegistry.setParcelRepository(parcelRepository);
+            ServiceRegistry.setSettingsRepository(settingsRepository);
+            
+            // Initialize services
+            AuthenticationService authService = AuthenticationService.getInstance(userRepository);
+            IParcelService parcelService = new ParcelService(parcelRepository);
+            IShipmentService shipmentService = new ShipmentService(
+                shipmentRepository, parcelService, userRepository, authService);
+            ICourierService courierService = new CourierService(userRepository);
+            
+            // Set services in registry
+            ServiceRegistry.setAuthService(authService);
+            ServiceRegistry.setParcelService(parcelService);
+            ServiceRegistry.setShipmentService(shipmentService);
+            ServiceRegistry.setCourierService(courierService);
+            
+            System.out.println("✅ All application services initialized successfully");
+        } catch (Exception e) {
+            System.err.println("❌ Failed to initialize services: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     public static Stage getPrimaryStage() {

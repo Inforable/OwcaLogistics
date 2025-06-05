@@ -2,21 +2,38 @@ package com.owca.logistics.config;
 
 import com.owca.logistics.util.CSSLoader;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.IOException;
 
 public class FXMLSceneManager {
-    private final Stage primaryStage;
-
-    public FXMLSceneManager(Stage primaryStage) {
-        this.primaryStage = primaryStage;
+    private Stage stage;
+    
+    public FXMLSceneManager(Stage stage) {
+        this.stage = stage;
     }
-
+    
     public void showLoginView() {
-        loadScene(AppProperties.FXML_LOGIN, 
-                 AppProperties.LOGIN_TITLE, 
-                 AppProperties.CSS_PATH_LOGIN);
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/LoginView.fxml"));
+            Parent root = loader.load();
+            Scene scene = new Scene(root);
+            
+            // Add login CSS stylesheet
+            String loginCssPath = getClass().getResource("/css/login.css").toExternalForm();
+            scene.getStylesheets().add(loginCssPath);
+            
+            // Make sure we add any global styles if needed
+            String baseStylesPath = getClass().getResource("/css/styles.css").toExternalForm();
+            scene.getStylesheets().add(baseStylesPath);
+            
+            stage.setScene(scene);
+            System.out.println("✅ Showing Login View with styles applied");
+        } catch (Exception e) {
+            System.err.println("❌ Failed to load scene: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     public void showAdminDashboard() {
@@ -65,8 +82,8 @@ public class FXMLSceneManager {
                 scene.getStylesheets().add(sceneCss);
             }
 
-            primaryStage.setTitle(title);
-            primaryStage.setScene(scene);
+            stage.setTitle(title);
+            stage.setScene(scene);
 
         } catch (IOException e) {
             System.err.println("Failed to load scene: " + fxmlPath);

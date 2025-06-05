@@ -2,13 +2,10 @@ package com.owca.logistics.controller;
 
 import com.owca.logistics.App;
 import com.owca.logistics.config.FXMLSceneManager;
-import com.owca.logistics.datastore.IDataStoreAdapter;
-import com.owca.logistics.datastore.JsonDataStoreAdapter;
+import com.owca.logistics.config.ServiceRegistry;
 import com.owca.logistics.model.Admin;
 import com.owca.logistics.model.Courier;
 import com.owca.logistics.model.User;
-import com.owca.logistics.repository.IUserRepository;
-import com.owca.logistics.repository.UserRepository;
 import com.owca.logistics.service.AuthenticationService;
 import java.time.LocalDateTime;
 import javafx.fxml.FXML;
@@ -25,10 +22,8 @@ public class LoginController {
 
     @FXML
     private void initialize() {
-        // setup service
-        IDataStoreAdapter<User> adapter = new JsonDataStoreAdapter<>();
-        IUserRepository repo = new UserRepository(adapter);
-        authService = AuthenticationService.getInstance(repo);
+        // Get authentication service from registry instead of creating new one
+        authService = ServiceRegistry.getAuthService();
 
         // initial view state
         selectionPane.setVisible(true);
