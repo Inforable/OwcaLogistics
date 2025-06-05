@@ -2,6 +2,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.image.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx/11.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
@@ -12,33 +13,34 @@
     <StackPane styleClass="login-wrapper">
       
       <!-- Step 1: Role selection with cards -->
-      <VBox spacing="32" alignment="CENTER" fx:id="selectionPane" styleClass="selection-container">
+      <VBox spacing="40" alignment="CENTER" fx:id="selectionPane" styleClass="selection-container">
         
         <!-- Header Section -->
-        <VBox spacing="12" alignment="CENTER" styleClass="header-section">
-          <HBox spacing="12" alignment="CENTER" styleClass="logo-section">
-            <Label text="📦" styleClass="logo-icon"/>
+        <VBox spacing="16" alignment="CENTER" styleClass="header-section">
+          <HBox spacing="16" alignment="CENTER" styleClass="logo-section">
+            <ImageView fitHeight="36" fitWidth="36" styleClass="brand-logo">
+              <Image url="@../images/logo.png"/>
+            </ImageView>
             <Label text="OWCA Logistics" styleClass="brand-title"/>
           </HBox>
-          <Label text="Streamline your logistics operations with our comprehensive management system" 
-                 styleClass="brand-subtitle" wrapText="true"/>
         </VBox>
         
         <!-- Login Cards -->
-        <HBox spacing="24" alignment="CENTER" styleClass="cards-container">
+        <HBox spacing="32" alignment="CENTER" styleClass="cards-container">
           
           <!-- Admin Card -->
-          <VBox spacing="16" alignment="CENTER" styleClass="login-card admin-card" onMouseClicked="#onAdminSelect">
-            <VBox spacing="16" alignment="CENTER" styleClass="card-header">
-              <Label text="👑" styleClass="card-icon"/>
+          <VBox spacing="20" alignment="CENTER" styleClass="form-card" onMouseClicked="#onAdminSelect">
+            <VBox spacing="20" alignment="CENTER" styleClass="card-header">
+              <ImageView fitHeight="24" fitWidth="24" styleClass="card-icon">
+                <Image url="@../images/users-round.png"/>
+              </ImageView>
               <Label text="Admin Dashboard" styleClass="card-title"/>
-              <Label text="Manage couriers, track deliveries, and oversee operations" 
-                     styleClass="card-description" wrapText="true"/>
             </VBox>
             
-            <VBox spacing="8" styleClass="card-features">
+            <VBox spacing="10" styleClass="card-features">
+              <Label text="• Shipment management and tracking" styleClass="feature-item"/>
               <Label text="• Courier management and tracking" styleClass="feature-item"/>
-              <Label text="• Performance analytics" styleClass="feature-item"/>
+              <Label text="• Performance analytics and reports" styleClass="feature-item"/>
             </VBox>
             
             <Button text="Access Admin Panel" onAction="#onAdminSelect" 
@@ -46,15 +48,15 @@
           </VBox>
           
           <!-- Courier Card -->
-          <VBox spacing="16" alignment="CENTER" styleClass="login-card courier-card" onMouseClicked="#onCourierSelect">
-            <VBox spacing="16" alignment="CENTER" styleClass="card-header">
-              <Label text="🚚" styleClass="card-icon"/>
+          <VBox spacing="20" alignment="CENTER" styleClass="form-card" onMouseClicked="#onCourierSelect">
+            <VBox spacing="20" alignment="CENTER" styleClass="card-header">
+              <ImageView fitHeight="24" fitWidth="24" styleClass="card-icon">
+                <Image url="@../images/truck.png"/>
+              </ImageView>
               <Label text="Courier Dashboard" styleClass="card-title"/>
-              <Label text="View assignments, navigate routes, and update delivery status" 
-                     styleClass="card-description" wrapText="true"/>
             </VBox>
             
-            <VBox spacing="8" styleClass="card-features">
+            <VBox spacing="10" styleClass="card-features">
               <Label text="• Active delivery assignments" styleClass="feature-item"/>
               <Label text="• Real-time status updates" styleClass="feature-item"/>
               <Label text="• Performance tracking" styleClass="feature-item"/>
@@ -67,17 +69,19 @@
         </HBox>
         
         <!-- Footer -->
-        <Label text="Need help getting started? Contact our support team for assistance." 
+        <Label text="© 2025 Tubes 2 OOP - ZZZ" 
                styleClass="footer-text"/>
         
       </VBox>
 
       <!-- Step 2a: Courier Login Form -->
       <VBox spacing="24" alignment="CENTER" fx:id="courierPane" visible="false" styleClass="login-form-container">
-        <VBox spacing="16" alignment="CENTER" styleClass="form-card">
+        <VBox spacing="20" alignment="CENTER" styleClass="form-card">
           
-          <VBox spacing="8" alignment="CENTER" styleClass="form-header">
-            <Label text="🚚" styleClass="form-icon"/>
+          <VBox spacing="12" alignment="CENTER" styleClass="form-header">
+            <ImageView fitHeight="24" fitWidth="24" styleClass="form-icon">
+              <Image url="@../images/truck.png"/>
+            </ImageView>
             <Label text="Courier Login" styleClass="form-title"/>
             <Label text="Enter your details to access the courier dashboard" styleClass="form-subtitle"/>
           </VBox>
@@ -100,10 +104,12 @@
 
       <!-- Step 2b: Admin Login Form -->
       <VBox spacing="24" alignment="CENTER" fx:id="adminPane" visible="false" styleClass="login-form-container">
-        <VBox spacing="16" alignment="CENTER" styleClass="form-card">
+        <VBox spacing="20" alignment="CENTER" styleClass="form-card">
           
-          <VBox spacing="8" alignment="CENTER" styleClass="form-header">
-            <Label text="👑" styleClass="form-icon"/>
+          <VBox spacing="12" alignment="CENTER" styleClass="form-header">
+            <ImageView fitHeight="24" fitWidth="24" styleClass="form-icon">
+              <Image url="@../images/users.png"/>
+            </ImageView>
             <Label text="Admin Login" styleClass="form-title"/>
             <Label text="Enter your credentials to access the admin dashboard" styleClass="form-subtitle"/>
           </VBox>

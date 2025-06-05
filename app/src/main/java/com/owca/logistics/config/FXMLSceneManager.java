@@ -15,25 +15,9 @@ public class FXMLSceneManager {
     }
     
     public void showLoginView() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/LoginView.fxml"));
-            Parent root = loader.load();
-            Scene scene = new Scene(root);
-            
-            // Add login CSS stylesheet
-            String loginCssPath = getClass().getResource("/css/login.css").toExternalForm();
-            scene.getStylesheets().add(loginCssPath);
-            
-            // Make sure we add any global styles if needed
-            String baseStylesPath = getClass().getResource("/css/styles.css").toExternalForm();
-            scene.getStylesheets().add(baseStylesPath);
-            
-            stage.setScene(scene);
-            System.out.println("✅ Showing Login View with styles applied");
-        } catch (Exception e) {
-            System.err.println("❌ Failed to load scene: " + e.getMessage());
-            e.printStackTrace();
-        }
+        loadScene(AppProperties.FXML_LOGIN, 
+                 AppProperties.LOGIN_TITLE, 
+                 AppProperties.CSS_PATH_LOGIN);
     }
 
     public void showAdminDashboard() {

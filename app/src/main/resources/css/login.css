@@ -1,271 +1,309 @@
-/* Modern Login Styles - JavaFX Compatible */
+/* Modern Login Styles - Enhanced Card Theme */
 .login-container {
-  /* JavaFX doesn't support CSS gradients or vh units */
-  -fx-background-color: rgb(219, 234, 254); /* Darker blue for better contrast */
+  -fx-background-color: #f8f9fa; /* Light gray background */
   -fx-min-height: 600;
   -fx-pref-height: 800;
 }
 
 .login-wrapper {
-  -fx-padding: 24;
+  -fx-padding: 32;
 }
 
 .selection-container {
-  -fx-max-width: 1000;
+  -fx-max-width: 1200;
 }
 
 /* Header Section */
 .header-section {
-  -fx-spacing: 12;
+  -fx-spacing: 16;
 }
 
 .logo-section {
   -fx-alignment: center;
 }
 
-.logo-icon {
-  -fx-font-size: 48;
+.brand-logo {
+  -fx-fit-width: 48;
+  -fx-fit-height: 48;
 }
 
 .brand-title {
-  -fx-font-size: 48;
+  -fx-font-size: 56;
   -fx-font-weight: bold;
-  -fx-text-fill: #1e293b; /* Darker text for better readability */
+  -fx-text-fill: #1a1a1a;
 }
 
 .brand-subtitle {
-  -fx-font-size: 20;
-  -fx-text-fill: #475569; /* Darker subtitle */
+  -fx-font-size: 18;
+  -fx-text-fill: #6c757d;
   -fx-text-alignment: center;
-  -fx-max-width: 600;
+  -fx-max-width: 700;
+  -fx-wrap-text: true;
 }
 
-/* Login Cards - Enhanced Contrast */
+/* ✅ Enhanced Login Cards with Better Card Styling */
 .cards-container {
-  -fx-spacing: 24;
+  -fx-spacing: 32;
 }
 
 .login-card {
-  -fx-background-color: #ffffff; /* Explicit white instead of 'white' */
-  -fx-background-radius: 16;
-  -fx-padding: 32 24 32 24;
-  -fx-spacing: 16;
-  -fx-pref-width: 360;
-  -fx-min-height: 400;
-  -fx-effect: dropshadow(gaussian, #000000, 15, 0.15, 0, 4); /* More visible shadow */
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 16; /* ✅ Larger radius for more modern look */
+  -fx-padding: 40 32 40 32;
+  -fx-spacing: 20;
+  -fx-pref-width: 400;
+  -fx-min-height: 450;
+  /* ✅ Enhanced shadow for better card depth */
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 20, 0, 0, 4);
   -fx-cursor: hand;
-  /* Add border for better definition */
-  -fx-border-color: rgba(0, 0, 0, 0.1);
+  /* ✅ More prominent border */
+  -fx-border-color: #e1e5e9;
   -fx-border-width: 1;
   -fx-border-radius: 16;
 }
 
 .login-card:hover {
-  -fx-effect: dropshadow(gaussian, #000000, 25, 0.2, 0, 8); /* Stronger hover shadow */
-  -fx-scale-x: 1.02;
+  /* ✅ Much stronger hover effect for card elevation */
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 30, 0, 0, 8);
+  -fx-scale-x: 1.02; /* ✅ Slightly more scale */
   -fx-scale-y: 1.02;
-  -fx-background-color: #fafafa; /* Slight tint on hover */
+  -fx-border-color: #cbd0d5;
+  /* ✅ Add slight background tint on hover */
+  -fx-background-color: #fdfdfd;
 }
 
 .card-header {
-  -fx-spacing: 16;
+  -fx-spacing: 20;
   -fx-alignment: center;
 }
 
 .card-icon {
-  -fx-font-size: 48;
+  -fx-fit-width: 48;
+  -fx-fit-height: 48;
+  /* ✅ Add subtle shadow to icons */
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 1);
 }
 
 .card-title {
-  -fx-font-size: 24;
+  -fx-font-size: 28;
   -fx-font-weight: bold;
-  -fx-text-fill: #1a202c;
+  -fx-text-fill: #2c3e50; /* ✅ Slightly darker for better contrast */
 }
 
 .card-description {
-  -fx-font-size: 14;
-  -fx-text-fill: #718096;
+  -fx-font-size: 15;
+  -fx-text-fill: #6c757d;
   -fx-text-alignment: center;
   -fx-wrap-text: true;
+  -fx-max-width: 320;
 }
 
 .card-features {
-  -fx-spacing: 8;
+  -fx-spacing: 12; /* ✅ More spacing between features */
   -fx-alignment: center-left;
+  /* ✅ Add subtle background for features section */
+  -fx-background-radius: 8;
+  -fx-padding: 16 20 16 20;
 }
 
 .feature-item {
-  -fx-font-size: 12;
-  -fx-text-fill: #4a5568;
+  -fx-font-size: 13;
+  -fx-text-fill: #495057;
 }
 
 .card-button {
   -fx-font-size: 16;
   -fx-font-weight: bold;
-  -fx-padding: 12 24 12 24;
-  -fx-background-radius: 8;
+  -fx-padding: 16 32 16 32; /* ✅ Larger padding for better button presence */
+  -fx-background-radius: 10; /* ✅ Slightly larger radius */
   -fx-cursor: hand;
+  /* ✅ Add shadow to buttons */
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 1);
 }
 
-.admin-button {
-  -fx-background-color: #3182ce;
-  -fx-text-fill: white;
-}
-
-.admin-button:hover {
-  -fx-background-color: #2c5aa0;
-}
-
-.courier-button {
-  -fx-background-color: #38a169;
-  -fx-text-fill: white;
-}
-
-.courier-button:hover {
-  -fx-background-color: #2f855a;
-}
-
-/* Additional Card Variants for Better Contrast */
+/* ✅ Enhanced Admin Card with Better Accent */
 .admin-card {
   -fx-background-color: #ffffff;
-  -fx-border-color: #3182ce;
-  -fx-border-width: 0 0 4 0; /* Bottom border accent */
+  -fx-border-color: #007bff;
+  -fx-border-width: 0 0 4 0; /* ✅ Thicker bottom border */
   -fx-border-radius: 16;
 }
 
 .admin-card:hover {
-  -fx-background-color: #f8faff; /* Light blue tint */
+  -fx-background-color: #f8fbff;
+  -fx-border-color: #0056b3;
+  /* ✅ Add subtle blue glow on hover */
+  -fx-effect: dropshadow(gaussian, rgba(0, 123, 255, 0.2), 30, 0, 0, 8);
 }
 
+.admin-button {
+  -fx-background-color: #007bff;
+  -fx-text-fill: white;
+}
+
+.admin-button:hover {
+  -fx-background-color: #0056b3;
+  /* ✅ Enhanced button shadow on hover */
+  -fx-effect: dropshadow(gaussian, rgba(0, 123, 255, 0.4), 8, 0, 0, 2);
+}
+
+/* ✅ Enhanced Courier Card with Better Accent */
 .courier-card {
   -fx-background-color: #ffffff;
-  -fx-border-color: #38a169;
-  -fx-border-width: 0 0 4 0; /* Bottom border accent */
+  -fx-border-color: #28a745;
+  -fx-border-width: 0 0 4 0; /* ✅ Thicker bottom border */
   -fx-border-radius: 16;
 }
 
 .courier-card:hover {
-  -fx-background-color: #f7fdf9; /* Light green tint */
+  -fx-background-color: #f8fff9;
+  -fx-border-color: #1e7e34;
+  /* ✅ Add subtle green glow on hover */
+  -fx-effect: dropshadow(gaussian, rgba(40, 167, 69, 0.2), 30, 0, 0, 8);
 }
 
-/* Login Forms */
+.courier-button {
+  -fx-background-color: #28a745;
+  -fx-text-fill: white;
+}
+
+.courier-button:hover {
+  -fx-background-color: #1e7e34;
+  /* ✅ Enhanced button shadow on hover */
+  -fx-effect: dropshadow(gaussian, rgba(40, 167, 69, 0.4), 8, 0, 0, 2);
+}
+
+/* Login Forms - Keep existing enhanced styling */
 .login-form-container {
   -fx-alignment: center;
 }
 
 .form-card {
-  -fx-background-color: #ffffff; /* Explicit white */
-  -fx-background-radius: 16;
-  -fx-padding: 40;
-  -fx-spacing: 16;
-  -fx-max-width: 400;
-  -fx-effect: dropshadow(gaussian, #000000, 20, 0.2, 0, 8); /* Stronger shadow */
-  -fx-border-color: rgba(0, 0, 0, 0.1);
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 16; /* ✅ Match card radius */
+  -fx-padding: 48;
+  -fx-spacing: 20;
+  -fx-max-width: 450;
+  /* ✅ Same enhanced shadow as selection cards */
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 20, 0, 0, 4);
+  -fx-border-color: #e1e5e9;
   -fx-border-width: 1;
   -fx-border-radius: 16;
 }
 
 .form-header {
-  -fx-spacing: 8;
+  -fx-spacing: 12;
   -fx-alignment: center;
 }
 
 .form-icon {
-  -fx-font-size: 48;
+  -fx-fit-width: 40;
+  -fx-fit-height: 40;
+  /* ✅ Add shadow to form icons too */
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 1);
 }
 
 .form-title {
-  -fx-font-size: 28;
+  -fx-font-size: 32;
   -fx-font-weight: bold;
-  -fx-text-fill: #1a202c;
+  -fx-text-fill: #2c3e50; /* ✅ Match card title color */
 }
 
 .form-subtitle {
-  -fx-font-size: 14;
-  -fx-text-fill: #718096;
+  -fx-font-size: 15;
+  -fx-text-fill: #6c757d;
   -fx-text-alignment: center;
+  -fx-wrap-text: true;
+  -fx-max-width: 350;
 }
 
 .form-fields {
-  -fx-spacing: 16;
+  -fx-spacing: 20;
 }
 
 .field-label {
   -fx-font-size: 14;
   -fx-font-weight: bold;
-  -fx-text-fill: #2d3748;
+  -fx-text-fill: #495057;
 }
 
 .form-input {
   -fx-font-size: 16;
-  -fx-padding: 12 16 12 16;
+  -fx-padding: 14 16 14 16;
   -fx-background-radius: 8;
-  -fx-border-color: #e2e8f0;
+  -fx-border-color: #ced4da;
   -fx-border-radius: 8;
-  -fx-border-width: 2;
-  -fx-background-color: #ffffff; /* Explicit white background */
+  -fx-border-width: 1;
+  -fx-background-color: #ffffff;
 }
 
 .form-input:focused {
-  -fx-border-color: #3182ce;
-  -fx-effect: dropshadow(gaussian, rgba(49, 130, 206, 0.2), 4, 0, 0, 0);
+  -fx-border-color: #007bff;
+  -fx-effect: dropshadow(gaussian, rgba(0, 123, 255, 0.15), 4, 0, 0, 0);
 }
 
 .form-actions {
-  -fx-spacing: 12;
+  -fx-spacing: 16;
 }
 
 .primary-button {
-  -fx-background-color: #3182ce;
+  -fx-background-color: #007bff;
   -fx-text-fill: white;
   -fx-font-size: 16;
   -fx-font-weight: bold;
-  -fx-padding: 12 24 12 24;
+  -fx-padding: 14 28 14 28;
   -fx-background-radius: 8;
   -fx-cursor: hand;
+  /* ✅ Add shadow to form buttons */
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 1);
 }
 
 .primary-button:hover {
-  -fx-background-color: #2c5aa0;
+  -fx-background-color: #0056b3;
+  -fx-effect: dropshadow(gaussian, rgba(0, 123, 255, 0.3), 6, 0, 0, 2);
 }
 
 .secondary-button {
-  -fx-background-color: #f8fafc;
-  -fx-text-fill: #718096;
+  -fx-background-color: #f8f9fa;
+  -fx-text-fill: #6c757d;
   -fx-font-size: 16;
-  -fx-padding: 12 24 12 24;
+  -fx-padding: 14 28 14 28;
   -fx-background-radius: 8;
-  -fx-border-color: #e2e8f0;
+  -fx-border-color: #ced4da;
   -fx-border-radius: 8;
-  -fx-border-width: 2;
+  -fx-border-width: 1;
   -fx-cursor: hand;
+  /* ✅ Add shadow to secondary buttons */
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 2, 0, 0, 1);
 }
 
 .secondary-button:hover {
-  -fx-background-color: #f1f5f9;
-  -fx-border-color: #cbd5e0;
+  -fx-background-color: #e9ecef;
+  -fx-border-color: #adb5bd;
+  -fx-text-fill: #495057;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 1);
 }
 
 .footer-text {
-  -fx-font-size: 12;
-  -fx-text-fill: #64748b; /* Darker footer text */
+  -fx-font-size: 13;
+  -fx-text-fill: #6c757d;
   -fx-text-alignment: center;
 }
 
 /* Selection buttons */
 .role-select-button {
   -fx-background-color: #ffffff;
-  -fx-text-fill: #4a5568;
+  -fx-text-fill: #495057;
   -fx-font-size: 14;
-  -fx-padding: 8 16 8 16;
+  -fx-padding: 10 20 10 20;
   -fx-background-radius: 6;
-  -fx-border-color: #e2e8f0;
+  -fx-border-color: #ced4da;
   -fx-border-radius: 6;
   -fx-border-width: 1;
   -fx-cursor: hand;
 }
 
 .role-select-button:hover {
-  -fx-background-color: #f7fafc;
-  -fx-border-color: #cbd5e0;
+  -fx-background-color: #f8f9fa;
+  -fx-border-color: #adb5bd;
 }
