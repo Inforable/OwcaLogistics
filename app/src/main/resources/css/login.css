@@ -23,18 +23,22 @@
 }
 
 .brand-logo {
-  -fx-fit-width: 48;
-  -fx-fit-height: 48;
+  -fx-background-color: #000000;
+  -fx-background-radius: 25%;
+  -fx-min-width: 32px;
+  -fx-min-height: 32px;
+  -fx-max-width: 32px;
+  -fx-max-height: 32px;
+  -fx-alignment: center;
 }
 
 .brand-title {
-  -fx-font-size: 56;
+  -fx-font-size: 28px;
   -fx-font-weight: bold;
-  -fx-text-fill: #1a1a1a;
 }
 
 .brand-subtitle {
-  -fx-font-size: 18;
+  -fx-font-size: 18px;
   -fx-text-fill: #6c757d;
   -fx-text-alignment: center;
   -fx-max-width: 700;

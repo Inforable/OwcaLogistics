@@ -3,6 +3,8 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.image.*?>
+<?import com.owca.logistics.util.ImageUtil?>
+<?import javafx.scene.text.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx/11.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
@@ -18,10 +20,14 @@
         <!-- Header Section -->
         <VBox spacing="16" alignment="CENTER" styleClass="header-section">
           <HBox spacing="16" alignment="CENTER" styleClass="logo-section">
-            <ImageView fitHeight="36" fitWidth="36" styleClass="brand-logo">
-              <Image url="@../images/logo.png"/>
-            </ImageView>
-            <Label text="OWCA Logistics" styleClass="brand-title"/>
+            <StackPane styleClass="brand-logo">
+              <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                  <image>
+                      <Image url="@/images/logo.png" />
+                  </image>
+              </ImageView>
+            </StackPane>
+            <Label text="O.W.C.A Logistics" styleClass="brand-title"/>
           </HBox>
         </VBox>
         
@@ -95,7 +101,7 @@
           </VBox>
           
           <HBox spacing="12" alignment="CENTER" styleClass="form-actions">
-            <Button text="← Back" onAction="#onBackToSelection" styleClass="secondary-button"/>
+            <Button text="Back" onAction="#onBackToSelection" styleClass="primary-button"/>
             <Button text="Login" onAction="#onCourierLogin" styleClass="primary-button"/>
           </HBox>
           
@@ -129,7 +135,7 @@
           </VBox>
           
           <HBox spacing="12" alignment="CENTER" styleClass="form-actions">
-            <Button text="← Back" onAction="#onBackToSelection" styleClass="secondary-button"/>
+            <Button text="Back" onAction="#onBackToSelection" styleClass="primary-button"/>
             <Button text="Login" onAction="#onAdminLogin" styleClass="primary-button"/>
           </HBox>
           
