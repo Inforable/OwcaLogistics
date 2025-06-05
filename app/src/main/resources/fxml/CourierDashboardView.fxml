@@ -27,7 +27,7 @@
             <HBox styleClass="dashboard-header">
                 <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@/images/package.png" />
+                        <Image url="@/images/panel-left.png" />
                     </image>
                 </ImageView>
                 <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
@@ -37,7 +37,7 @@
                     <graphic>
                         <ImageView fitHeight="12.0" fitWidth="12.0">
                             <image>
-                                <Image url="@/images/delete-button.png" />
+                                <Image url="@/images/refresh-white.png" />
                             </image>
                         </ImageView>
                     </graphic>
