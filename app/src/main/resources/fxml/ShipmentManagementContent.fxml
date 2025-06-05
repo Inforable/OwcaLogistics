@@ -14,10 +14,10 @@
    
    <!-- Page Header -->
    <HBox alignment="CENTER_LEFT" spacing="20">
-       <Label text="📦 Shipment Management" styleClass="page-title"/>
+       <Label text="▣ Shipment Management" styleClass="page-title"/>
        <Region HBox.hgrow="ALWAYS"/>
        <Button text="+ New Shipment" onAction="#handleNewShipment" styleClass="primary-button"/>
-       <Button text="🔄 Refresh" onAction="#handleRefresh" styleClass="secondary-button"/>
+       <Button text="↻ Refresh" onAction="#handleRefresh" styleClass="secondary-button"/>
    </HBox>
    
    <!-- Filter and Search Section -->
@@ -26,7 +26,7 @@
        <ComboBox fx:id="statusFilter" promptText="All Status" prefWidth="150"/>
        <ComboBox fx:id="typeFilter" promptText="All Types" prefWidth="150"/>
        <TextField fx:id="searchField" promptText="Search by ID, Resi, or Name..." prefWidth="250"/>
-       <Button text="🔍 Search" onAction="#handleSearch" styleClass="search-button"/>
+       <Button text="Search" onAction="#handleSearch" styleClass="search-button"/>
        <Button text="Clear" onAction="#handleClearFilters" styleClass="clear-button"/>
    </HBox>
    
@@ -50,21 +50,18 @@
        </VBox>
    </HBox>
    
-   <!-- Shipments Table -->
+   <!-- Simplified Shipments Table -->
    <VBox VBox.vgrow="ALWAYS">
        <Label text="Shipments List" styleClass="section-title"/>
        <TableView fx:id="shipmentsTable" VBox.vgrow="ALWAYS" styleClass="shipments-table">
            <columns>
-               <TableColumn fx:id="shipmentIdColumn" text="Shipment ID" prefWidth="100"/>
-               <TableColumn fx:id="noResiColumn" text="No. Resi" prefWidth="120"/>
-               <TableColumn fx:id="typeColumn" text="Type" prefWidth="80"/>
+               <TableColumn fx:id="shipmentIdColumn" text="Shipment ID" prefWidth="120"/>
+               <TableColumn fx:id="destinationColumn" text="Destination" prefWidth="250"/>
+               <TableColumn fx:id="typeColumn" text="Type" prefWidth="100"/>
                <TableColumn fx:id="statusColumn" text="Status" prefWidth="120"/>
-               <TableColumn fx:id="senderColumn" text="Sender" prefWidth="150"/>
-               <TableColumn fx:id="receiverColumn" text="Receiver" prefWidth="150"/>
-               <TableColumn fx:id="destinationColumn" text="Destination" prefWidth="200"/>
-               <TableColumn fx:id="courierColumn" text="Courier" prefWidth="100"/>
                <TableColumn fx:id="createdDateColumn" text="Created" prefWidth="120"/>
-               <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="120"/>
+               <TableColumn fx:id="latestUpdatedDateColumn" text="Last Updated" prefWidth="120"/>
+               <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="100"/>
            </columns>
        </TableView>
    </VBox>

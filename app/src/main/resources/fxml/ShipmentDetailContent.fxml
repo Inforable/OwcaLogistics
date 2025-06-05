@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/11.0.1" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.owca.logistics.controller.ShipmentDetailContentController"
+            fitToWidth="true" styleClass="detail-scroll-pane">
+   
+   <VBox spacing="24" styleClass="detail-container">
+       <padding>
+           <Insets top="20" right="20" bottom="20" left="20"/>
+       </padding>
+       
+       <!-- Header with Back Button -->
+       <HBox alignment="CENTER_LEFT" spacing="20">
+           <Button text="← Back to Shipments" onAction="#handleBackToShipments" styleClass="back-button"/>
+           <Label fx:id="shipmentTitleLabel" text="Shipment Details" styleClass="page-title"/>
+           <Region HBox.hgrow="ALWAYS"/>
+           <Button text="Edit Shipment" onAction="#handleEditShipment" styleClass="primary-button"/>
+       </HBox>
+       
+       <!-- Basic Information Card -->
+       <VBox spacing="16" styleClass="detail-card">
+           <Label text="Basic Information" styleClass="card-title"/>
+           
+           <GridPane hgap="20" vgap="12" styleClass="info-grid">
+               <columnConstraints>
+                   <ColumnConstraints percentWidth="25"/>
+                   <ColumnConstraints percentWidth="25"/>
+                   <ColumnConstraints percentWidth="25"/>
+                   <ColumnConstraints percentWidth="25"/>
+               </columnConstraints>
+               
+               <Label text="Shipment ID:" styleClass="info-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+               <Label fx:id="shipmentIdLabel" text="-" styleClass="info-value" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+               
+               <Label text="No. Resi:" styleClass="info-label" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+               <Label fx:id="noResiLabel" text="-" styleClass="info-value" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+               
+               <Label text="Type:" styleClass="info-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+               <Label fx:id="typeLabel" text="-" styleClass="info-value" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+               
+               <Label text="Status:" styleClass="info-label" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+               <Label fx:id="statusLabel" text="-" styleClass="info-value status-badge" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+               
+               <Label text="Created:" styleClass="info-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+               <Label fx:id="createdDateLabel" text="-" styleClass="info-value" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+               
+               <Label text="Last Updated:" styleClass="info-label" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+               <Label fx:id="latestUpdatedDateLabel" text="-" styleClass="info-value" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+           </GridPane>
+       </VBox>
+       
+       <!-- Sender & Receiver Information -->
+       <HBox spacing="20">
+           
+           <!-- Sender Card -->
+           <VBox spacing="16" styleClass="detail-card" HBox.hgrow="ALWAYS">
+               <Label text="Sender Information" styleClass="card-title"/>
+               
+               <VBox spacing="8">
+                   <Label text="Name:" styleClass="info-label"/>
+                   <Label fx:id="senderNameLabel" text="-" styleClass="info-value"/>
+                   
+                   <Label text="Phone:" styleClass="info-label"/>
+                   <Label fx:id="senderPhoneLabel" text="-" styleClass="info-value"/>
+               </VBox>
+           </VBox>
+           
+           <!-- Receiver Card -->
+           <VBox spacing="16" styleClass="detail-card" HBox.hgrow="ALWAYS">
+               <Label text="Receiver Information" styleClass="card-title"/>
+               
+               <VBox spacing="8">
+                   <Label text="Name:" styleClass="info-label"/>
+                   <Label fx:id="receiverNameLabel" text="-" styleClass="info-value"/>
+                   
+                   <Label text="Phone:" styleClass="info-label"/>
+                   <Label fx:id="receiverPhoneLabel" text="-" styleClass="info-value"/>
+                   
+                   <Label text="Address:" styleClass="info-label"/>
+                   <Label fx:id="destinationAddressLabel" text="-" styleClass="info-value" wrapText="true"/>
+               </VBox>
+           </VBox>
+           
+       </HBox>
+       
+       <!-- Courier Assignment -->
+       <VBox spacing="16" styleClass="detail-card">
+           <Label text="Courier Assignment" styleClass="card-title"/>
+           
+           <HBox spacing="20" alignment="CENTER_LEFT">
+               <VBox spacing="8" HBox.hgrow="ALWAYS">
+                   <Label text="Assigned Courier:" styleClass="info-label"/>
+                   <Label fx:id="courierNameLabel" text="Unassigned" styleClass="info-value"/>
+               </VBox>
+               
+               <Button text="Assign Courier" onAction="#handleAssignCourier" styleClass="secondary-button"/>
+               <Button text="Change Courier" onAction="#handleChangeCourier" styleClass="secondary-button"/>
+           </HBox>
+       </VBox>
+       
+       <!-- Parcel Information -->
+       <VBox spacing="16" styleClass="detail-card">
+           <Label text="Parcel Information" styleClass="card-title"/>
+           
+           <TableView fx:id="parcelsTable" styleClass="parcels-table" prefHeight="200">
+               <columns>
+                   <TableColumn fx:id="parcelIdColumn" text="Parcel ID" prefWidth="100"/>
+                   <TableColumn fx:id="parcelDescriptionColumn" text="Description" prefWidth="200"/>
+                   <TableColumn fx:id="parcelWeightColumn" text="Weight" prefWidth="80"/>
+                   <TableColumn fx:id="parcelStatusColumn" text="Status" prefWidth="120"/>
+               </columns>
+           </TableView>
+       </VBox>
+       
+       <!-- Customs Information (for International) -->
+       <VBox spacing="16" styleClass="detail-card" fx:id="customsCard" visible="false" managed="false">
+           <Label text="Customs Information" styleClass="card-title"/>
+           
+           <GridPane hgap="20" vgap="12" styleClass="info-grid">
+               <columnConstraints>
+                   <ColumnConstraints percentWidth="50"/>
+                   <ColumnConstraints percentWidth="50"/>
+               </columnConstraints>
+               
+               <Label text="Tax Code:" styleClass="info-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+               <Label fx:id="taxCodeLabel" text="-" styleClass="info-value" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+               
+               <Label text="Tax Document:" styleClass="info-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+               <Label fx:id="taxDocPathLabel" text="-" styleClass="info-value" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+           </GridPane>
+       </VBox>
+       
+       <!-- Shipping Log -->
+       <VBox spacing="16" styleClass="detail-card">
+           <Label text="Shipping Log" styleClass="card-title"/>
+           
+           <ListView fx:id="shipmentLogList" styleClass="log-list" prefHeight="200">
+               <!-- Log items will be populated programmatically -->
+           </ListView>
+       </VBox>
+       
+   </VBox>
+</ScrollPane>

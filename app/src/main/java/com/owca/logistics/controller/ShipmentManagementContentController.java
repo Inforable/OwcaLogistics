@@ -62,6 +62,7 @@ public class ShipmentManagementContentController {
     @FXML private TableColumn<Shipment, String> destinationColumn;
     @FXML private TableColumn<Shipment, String> courierColumn;
     @FXML private TableColumn<Shipment, String> createdDateColumn;
+    @FXML private TableColumn<Shipment, String> latestUpdatedDateColumn;
     @FXML private TableColumn<Shipment, Void> actionsColumn;
     
     // Services
@@ -71,6 +72,8 @@ public class ShipmentManagementContentController {
     // Data
     private ObservableList<Shipment> allShipments;
     private FilteredList<Shipment> filteredShipments;
+
+    private NavigationController navigationController;
 
     @FXML
     private void initialize() {
@@ -134,30 +137,27 @@ public class ShipmentManagementContentController {
     }
     
     private void setupTable() {
-        // Setup column cell value factories
+        // Setup simplified column cell value factories
         shipmentIdColumn.setCellValueFactory(new PropertyValueFactory<>("shipmentID"));
-        noResiColumn.setCellValueFactory(new PropertyValueFactory<>("noResi"));
         
-        // Custom cell factories for enums and formatting
+        destinationColumn.setCellValueFactory(cellData -> 
+            new javafx.beans.property.SimpleStringProperty(truncateText(cellData.getValue().getDestAddress(), 35)));
+        
         typeColumn.setCellValueFactory(cellData -> 
             new javafx.beans.property.SimpleStringProperty(cellData.getValue().getType().toString()));
             
         statusColumn.setCellValueFactory(cellData -> 
             new javafx.beans.property.SimpleStringProperty(formatStatus(cellData.getValue().getStatus())));
             
-        senderColumn.setCellValueFactory(new PropertyValueFactory<>("sender"));
-        receiverColumn.setCellValueFactory(new PropertyValueFactory<>("receiver"));
-        destinationColumn.setCellValueFactory(cellData -> 
-            new javafx.beans.property.SimpleStringProperty(truncateText(cellData.getValue().getDestAddress(), 30)));
-        
-        courierColumn.setCellValueFactory(cellData -> 
-            new javafx.beans.property.SimpleStringProperty(getCourierName(cellData.getValue().getAssignedCourierId())));
-            
         createdDateColumn.setCellValueFactory(cellData -> 
             new javafx.beans.property.SimpleStringProperty(
                 cellData.getValue().getCreatedDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))));
         
-        // Setup actions column
+        latestUpdatedDateColumn.setCellValueFactory(cellData -> 
+            new javafx.beans.property.SimpleStringProperty(
+                cellData.getValue().getLatestUpdatedDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))));
+        
+        // Setup actions column (simplified)
         setupActionsColumn();
         
         // Style status column
@@ -169,17 +169,17 @@ public class ShipmentManagementContentController {
             @Override
             public TableCell<Shipment, Void> call(final TableColumn<Shipment, Void> param) {
                 return new TableCell<>() {
-                    private final Button viewBtn = new Button("👁");
-                    private final Button editBtn = new Button("✏️");
-                    private final Button deleteBtn = new Button("🗑");
+                    private final Button detailsBtn = new Button("Details");
+                    private final Button editBtn = new Button("Edit");
+                    private final Button deleteBtn = new Button("Delete");
                     
                     {
-                        viewBtn.setOnAction(e -> handleViewShipment(getTableView().getItems().get(getIndex())));
+                        detailsBtn.setOnAction(e -> handleViewShipmentDetails(getTableView().getItems().get(getIndex())));
                         editBtn.setOnAction(e -> handleEditShipment(getTableView().getItems().get(getIndex())));
                         deleteBtn.setOnAction(e -> handleDeleteShipment(getTableView().getItems().get(getIndex())));
                         
-                        viewBtn.getStyleClass().add("action-button");
-                        editBtn.getStyleClass().add("action-button");
+                        detailsBtn.getStyleClass().add("details-button");
+                        editBtn.getStyleClass().add("edit-button");
                         deleteBtn.getStyleClass().add("delete-button");
                     }
                     
@@ -190,7 +190,7 @@ public class ShipmentManagementContentController {
                             setGraphic(null);
                         } else {
                             HBox buttons = new HBox(5);
-                            buttons.getChildren().addAll(viewBtn, editBtn, deleteBtn);
+                            buttons.getChildren().addAll(detailsBtn, editBtn, deleteBtn);
                             setGraphic(buttons);
                         }
                     }
@@ -198,6 +198,30 @@ public class ShipmentManagementContentController {
             }
         };
         actionsColumn.setCellFactory(cellFactory);
+    }
+
+    /**
+     * ✅ Set navigation controller reference
+     */
+    public void setNavigationController(NavigationController navigationController) {
+        this.navigationController = navigationController;
+    }
+
+    private void handleViewShipmentDetails(Shipment shipment) {
+        try {
+            System.out.println("📋 Loading details for shipment: " + shipment.getShipmentID());
+            
+            if (navigationController != null) {
+                navigationController.showShipmentDetails(shipment);
+            } else {
+                System.err.println("❌ NavigationController not set!");
+                showAlert("Error", "Navigation not available");
+            }
+            
+        } catch (Exception e) {
+            System.err.println("❌ Failed to load shipment details: " + e.getMessage());
+            showAlert("Error", "Failed to load shipment details: " + e.getMessage());
+        }
     }
     
     private void setupStatusColumnStyling() {

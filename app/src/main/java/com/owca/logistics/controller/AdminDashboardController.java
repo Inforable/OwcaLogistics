@@ -7,16 +7,18 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import com.owca.logistics.component.HeaderController;
 import com.owca.logistics.component.SidebarController;
-import com.owca.logistics.config.FXMLSceneManager;
-import com.owca.logistics.App;
+import com.owca.logistics.model.Shipment;
 import java.io.IOException;
 
-public class AdminDashboardController {
+public class AdminDashboardController implements NavigationController {
     
     @FXML private HeaderController headerController;
     @FXML private SidebarController sidebarController;
     @FXML private StackPane contentArea;
     @FXML private VBox defaultContent;
+    
+    // Keep reference to current content controller for navigation
+    private ShipmentManagementContentController currentShipmentController;
     
     @FXML
     private void initialize() {
@@ -28,8 +30,6 @@ public class AdminDashboardController {
         // Set sidebar title
         if (sidebarController != null) {
             sidebarController.setSidebarTitle("Admin Panel");
-            
-            // ✅ Set up the navigation callback
             sidebarController.setOnNavigationSelected(this::handleSidebarNavigation);
         }
         
@@ -48,7 +48,7 @@ public class AdminDashboardController {
                 showDefaultContent();
                 break;
             case "Deliveries":
-                showShipmentManagement();
+                showShipmentManagementContent();
                 break;
             case "Couriers":
                 showCourierManagement();
@@ -75,16 +75,21 @@ public class AdminDashboardController {
         // Show the default dashboard content
         contentArea.getChildren().clear();
         contentArea.getChildren().add(defaultContent);
+        currentShipmentController = null;
     }
     
     /**
      * ✅ Load Shipment Management content into the content area
      */
-    private void showShipmentManagement() {
+    private void showShipmentManagementContent() {
         try {
             // Load the shipment management content
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ShipmentManagementContent.fxml"));
             Node shipmentContent = loader.load();
+            
+            // ✅ Get controller and set navigation reference
+            currentShipmentController = loader.getController();
+            currentShipmentController.setNavigationController(this);
             
             // Replace content area
             contentArea.getChildren().clear();
@@ -98,22 +103,43 @@ public class AdminDashboardController {
         }
     }
     
-    private void showCourierManagement() {
+    /**
+     * ✅ Navigate to shipment details (implements NavigationController)
+     */
+    @Override
+    public void showShipmentDetails(Shipment shipment) {
         try {
-            // Load the courier management content
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CourierManagementView.fxml"));
-            Node courierContent = loader.load();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ShipmentDetailContent.fxml"));
+            Node detailContent = loader.load();
+            
+            // ✅ Get controller and set shipment data
+            ShipmentDetailContentController detailController = loader.getController();
+            detailController.setShipment(shipment);
+            detailController.setNavigationController(this);
             
             // Replace content area
             contentArea.getChildren().clear();
-            contentArea.getChildren().add(courierContent);
+            contentArea.getChildren().add(detailContent);
             
-            System.out.println("Courier Management content loaded");
+            System.out.println("✅ Shipment Detail content loaded for: " + shipment.getShipmentID());
         } catch (IOException e) {
-            System.err.println("Failed to load Courier Management content: " + e.getMessage());
+            System.err.println("❌ Failed to load Shipment Detail content: " + e.getMessage());
             e.printStackTrace();
-            showAlert("Error", "Failed to load Courier Management");
+            showAlert("Error", "Failed to load Shipment Details");
         }
+    }
+    
+    /**
+     * ✅ Navigate back to shipment management (implements NavigationController)
+     */
+    @Override
+    public void showShipmentManagement() {
+        showShipmentManagementContent();
+    }
+    
+    private void showCourierManagement() {
+        // TODO: Implement courier management content loading
+        showAlert("Coming Soon", "Courier Management will be available soon!");
     }
     
     private void showRouteManagement() {
