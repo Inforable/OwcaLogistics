@@ -1,19 +1,17 @@
 /* Sidebar Styling */
 .sidebar-container {
-    -fx-background-color: #2c3e50; /* Dark blue/grey */
-    -fx-pref-width: 250px; /* Width of the sidebar */
+    -fx-pref-width: 250px;
     -fx-padding: 0;
 }
 
 .sidebar-header {
-    -fx-background-color: #34495e; /* Slightly darker header */
     -fx-padding: 15px 20px;
     -fx-alignment: center-left;
-    -fx-spacing: 10px; /* Space between logo and text */
+    -fx-spacing: 10px;
 }
 
 .sidebar-header .label {
-    -fx-text-fill: #ecf0f1; /* Light text color */
+    -fx-text-fill: #333333; /* Dark text color */
     -fx-font-size: 15px;
     -fx-font-weight: bold;
 }
@@ -25,18 +23,18 @@
 
 /* Navigation Category Label (e.g., "Management") */
 .sidebar-category-label {
-    -fx-text-fill: #95a5a6; /* Muted grey for category */
+    -fx-text-fill: #6c757d; /* Gray for category headers */
     -fx-font-size: 13px;
-    -fx-padding: 20px 20px 10px 20px; /* More padding top */
+    -fx-padding: 10px 20px 10px 20px; /* More padding top */
     -fx-font-weight: bold;
 }
 
 /* Sidebar Navigation Buttons */
 .sidebar-nav-button {
     -fx-background-color: transparent;
-    -fx-text-fill: #000000;
-    -fx-font-size: 15px;
-    -fx-padding: 12px 20px;
+    -fx-text-fill: #333333; /* Dark gray text */
+    -fx-font-size: 14px;
+    -fx-padding: 8px 20px;
     -fx-alignment: center-left;
     -fx-cursor: hand;
     -fx-pref-width: 250px; /* Ensure full width */
@@ -44,29 +42,38 @@
 }
 
 .sidebar-nav-button:hover {
-    -fx-background-color: #34495e; /* Darker on hover */
-    -fx-text-fill: #ffffff; /* Slightly brighter text on hover */
-}
-
-.sidebar-nav-button:selected { /* For selected state, if you implement it */
-    -fx-background-color: #3498db; /* A distinct blue for selected */
-    -fx-text-fill: #ffffff;
+    -fx-background-color: #e4e4e4; /* Light gray on hover */
+    -fx-padding: 8px 20px;
 }
 
 /* User Info Section */
 .user-info-pane {
-    -fx-background-color: #34495e; /* Same as header, or slightly different */
     -fx-padding: 15px 20px;
     -fx-spacing: 10px;
     -fx-alignment: center-left;
+    -fx-cursor: hand;
+}
+
+.user-info-pane:hover {
+    -fx-background-color: #e4e4e4; /* Light gray on hover */
 }
 
 .user-info-pane .label {
-    -fx-text-fill: #ecf0f1;
+    -fx-text-fill: #333333; /* Dark text */
     -fx-font-size: 14px;
 }
 
 .user-info-pane .label.email {
     -fx-font-size: 12px;
-    -fx-text-fill: #95a5a6; /* Muted for email */
+    -fx-text-fill: #6c757d; /* Muted gray for email */
+}
+
+.sidebar-logo-container {
+    -fx-background-color: #000000;
+    -fx-background-radius: 25%;
+    -fx-min-width: 32px;
+    -fx-min-height: 32px;
+    -fx-max-width: 32px;
+    -fx-max-height: 32px;
+    -fx-alignment: center;
 }

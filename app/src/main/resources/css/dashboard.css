@@ -58,3 +58,14 @@
   -fx-font-size: 14px;
   -fx-text-fill: #666;
 }
+
+.edit-button {
+    -fx-background-color: transparent;
+    -fx-padding: 2px 8px;
+    -fx-cursor: hand;
+}
+
+.edit-button:hover {
+    -fx-background-color: rgba(0,0,0,0.1);
+    -fx-background-radius: 4px;
+}

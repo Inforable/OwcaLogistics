@@ -1,0 +1,74 @@
+/* Dialog styling */
+.dialog-container {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);
+}
+
+.dialog-header {
+    -fx-padding: 20px;
+    -fx-border-color: transparent transparent #eee transparent;
+    -fx-border-width: 1px;
+}
+
+.dialog-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.dialog-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #666;
+}
+
+.dialog-content {
+    -fx-padding: 20px;
+}
+
+.dialog-footer {
+    -fx-padding: 15px 20px;
+    -fx-border-color: #eee transparent transparent transparent;
+    -fx-border-width: 1px;
+}
+
+.close-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #888;
+    -fx-font-weight: bold;
+    -fx-padding: 5px 10px;
+}
+
+.close-button:hover {
+    -fx-background-color: #f5f5f5;
+    -fx-text-fill: #333;
+}
+
+.form-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #555;
+}
+
+.avatar-container {
+    -fx-background-color: #f5f5f5;
+    -fx-background-radius: 50%;
+    -fx-min-width: 100px;
+    -fx-min-height: 100px;
+    -fx-max-width: 100px;
+    -fx-max-height: 100px;
+    -fx-alignment: center;
+}
+
+/* Buttons */
+.delete-button {
+    -fx-background-color: #ff5252;
+    -fx-text-fill: white;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px 16px;
+}
+
+.cancel-button {
+    -fx-background-color: #f5f5f5;
+    -fx-text-fill: #333;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px 16px;
+}

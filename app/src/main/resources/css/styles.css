@@ -1,5 +1,5 @@
 body {
-  -fx-background-color: #f5f5f5;
+  -fx-background-color: #fbfbfb;
 }
 
 .button {
@@ -31,3 +31,5 @@ body {
   -fx-background-color: white;
   -fx-border-color: #e0e0e0;
 }
+
+

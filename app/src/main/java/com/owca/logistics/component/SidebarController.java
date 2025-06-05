@@ -9,6 +9,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -74,7 +75,7 @@ public class SidebarController {
                 if (sidebarTitle != null) {
                     sidebarTitle.setText(title);
                 } else {
-                    System.err.println("⚠️ sidebarTitle is null in setSidebarTitle");
+                    System.err.println("sidebarTitle is null in setSidebarTitle");
                     // Find the label by traversing the scene graph
                     for (javafx.scene.Node child : sidebarRoot.getChildren()) {
                         if (child instanceof VBox) {
@@ -84,7 +85,7 @@ public class SidebarController {
                                     Label label = (Label) VBoxChild;
                                     if ("sidebarTitle".equals(label.getId())) {
                                         label.setText(title);
-                                        System.out.println("✅ Found and set sidebarTitle manually");
+                                        System.out.println("Found and set sidebarTitle manually");
                                         break;
                                     }
                                 }
@@ -93,7 +94,7 @@ public class SidebarController {
                     }
                 }
             } catch (Exception e) {
-                System.err.println("❌ Error setting sidebar title: " + e.getMessage());
+                System.err.println("Error setting sidebar title: " + e.getMessage());
             }
         });
     }
@@ -120,6 +121,11 @@ public class SidebarController {
             button.pseudoClassStateChanged(javafx.css.PseudoClass.getPseudoClass("selected"), false);
         }
         selectedButton.pseudoClassStateChanged(javafx.css.PseudoClass.getPseudoClass("selected"), true);
+    }
+
+    @FXML
+    private void handleUserInfoClick(MouseEvent event) {
+        System.out.println("User info clicked!");
     }
 
     // Public method to allow parent controller to set a callback
@@ -181,12 +187,12 @@ public class SidebarController {
             if (sidebarRoot != null && sidebarRoot.getScene() != null) {
                 String sidebarCss = getClass().getResource("/css/sidebar.css").toExternalForm();
                 sidebarRoot.getScene().getStylesheets().add(sidebarCss);
-                System.out.println("✅ Sidebar CSS loaded successfully");
+                System.out.println("Sidebar CSS loaded successfully");
             } else {
                 Platform.runLater(this::loadSidebarCSS);
             }
         } catch (Exception e) {
-            System.err.println("❌ Failed to load sidebar CSS: " + e.getMessage());
+            System.err.println("Failed to load sidebar CSS: " + e.getMessage());
         }
     }
 }

@@ -99,8 +99,21 @@ public class AdminDashboardController {
     }
     
     private void showCourierManagement() {
-        // TODO: Implement courier management content loading
-        showAlert("Coming Soon", "Courier Management will be available soon!");
+        try {
+            // Load the courier management content
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CourierManagementView.fxml"));
+            Node courierContent = loader.load();
+            
+            // Replace content area
+            contentArea.getChildren().clear();
+            contentArea.getChildren().add(courierContent);
+            
+            System.out.println("Courier Management content loaded");
+        } catch (IOException e) {
+            System.err.println("Failed to load Courier Management content: " + e.getMessage());
+            e.printStackTrace();
+            showAlert("Error", "Failed to load Courier Management");
+        }
     }
     
     private void showRouteManagement() {
