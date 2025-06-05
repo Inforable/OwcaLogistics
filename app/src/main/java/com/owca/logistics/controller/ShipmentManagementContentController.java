@@ -11,6 +11,8 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.util.Callback;
+import javafx.scene.image.ImageView; // ✅ Add this import
+import javafx.scene.image.Image;     // ✅ Add this import
 
 import com.owca.logistics.component.HeaderController;
 import com.owca.logistics.datastore.IDataStoreAdapter;
@@ -79,6 +81,7 @@ public class ShipmentManagementContentController {
     private void initialize() {
         // Initialize services
         initializeServices();
+        shipmentsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         
         // Setup UI components
         setupFilters();
@@ -169,18 +172,19 @@ public class ShipmentManagementContentController {
             @Override
             public TableCell<Shipment, Void> call(final TableColumn<Shipment, Void> param) {
                 return new TableCell<>() {
-                    private final Button detailsBtn = new Button("Details");
-                    private final Button editBtn = new Button("Edit");
-                    private final Button deleteBtn = new Button("Delete");
+                    // ✅ Create buttons with ImageView icons instead of text
+                    private final Button detailsBtn = createIconButton("/images/eye.png");
+                    private final Button editBtn = createIconButton("/images/edit-button.png");
+                    private final Button deleteBtn = createIconButton("/images/delete-button.png");
                     
                     {
                         detailsBtn.setOnAction(e -> handleViewShipmentDetails(getTableView().getItems().get(getIndex())));
                         editBtn.setOnAction(e -> handleEditShipment(getTableView().getItems().get(getIndex())));
                         deleteBtn.setOnAction(e -> handleDeleteShipment(getTableView().getItems().get(getIndex())));
                         
-                        detailsBtn.getStyleClass().add("details-button");
-                        editBtn.getStyleClass().add("edit-button");
-                        deleteBtn.getStyleClass().add("delete-button");
+                        // detailsBtn.getStyleClass().add("details-button");
+                        // editBtn.getStyleClass().add("edit-button");
+                        // deleteBtn.getStyleClass().add("delete-button");
                     }
                     
                     @Override
@@ -198,6 +202,44 @@ public class ShipmentManagementContentController {
             }
         };
         actionsColumn.setCellFactory(cellFactory);
+    }
+    
+    /**
+     * ✅ Helper method to create button with icon
+     */
+    private Button createIconButton(String iconPath) {
+        Button button = new Button();
+        try {
+            ImageView icon = new ImageView(new Image(getClass().getResourceAsStream(iconPath)));
+            icon.setFitWidth(16);  // Default size - adjust if needed
+            icon.setFitHeight(16);
+            icon.setPreserveRatio(true);
+            button.setGraphic(icon);
+        } catch (Exception e) {
+            System.err.println("❌ Failed to load icon: " + iconPath);
+            // Fallback to text if icon fails to load
+            switch (iconPath) {
+                case "/images/eye.png":
+                    button.setText("👁");
+                    break;
+                case "/images/edit-button.png":
+                    button.setText("✏");
+                    break;
+                case "/images/delete-button.png":
+                    button.setText("🗑");
+                    break;
+            }
+        }
+        
+        // ✅ Remove default button styling
+        button.setStyle(
+            "-fx-background-color: transparent; " +
+            "-fx-border-color: transparent; " +
+            "-fx-padding: 4px; " +
+            "-fx-cursor: hand;"
+        );
+        
+        return button;
     }
 
     /**
@@ -329,8 +371,20 @@ public class ShipmentManagementContentController {
     // Event handlers
     @FXML
     private void handleNewShipment() {
-        FXMLSceneManager sceneManager = new FXMLSceneManager(App.getPrimaryStage());
-        sceneManager.showNewShipment(); // Add this method to FXMLSceneManager
+        try {
+            System.out.println("📋 Loading new shipment form");
+            
+            if (navigationController != null) {
+                navigationController.showNewShipment();
+            } else {
+                System.err.println("❌ NavigationController not set!");
+                showAlert("Error", "Navigation not available");
+            }
+            
+        } catch (Exception e) {
+            System.err.println("❌ Failed to navigate to new shipment: " + e.getMessage());
+            showAlert("Error", "Failed to load new shipment form: " + e.getMessage());
+        }
     }
     
     @FXML
@@ -363,18 +417,51 @@ public class ShipmentManagementContentController {
     }
     
     private void handleDeleteShipment(Shipment shipment) {
+        // ✅ Check if shipment can be deleted
+        if (shipment.getStatus() != ShipmentStatus.SHIPMENT_PENDING) {
+            showAlert("Cannot Delete", 
+                "Only pending shipments can be deleted.\n" +
+                "Current status: " + formatStatus(shipment.getStatus()) + "\n\n" +
+                "Once a shipment is being processed, it cannot be deleted to maintain data integrity.");
+            return;
+        }
+        
         Alert confirmAlert = new Alert(Alert.AlertType.CONFIRMATION);
         confirmAlert.setTitle("Confirm Delete");
-        confirmAlert.setHeaderText("Delete Shipment");
-        confirmAlert.setContentText("Are you sure you want to delete shipment " + shipment.getShipmentID() + "?");
+        confirmAlert.setHeaderText("Delete Pending Shipment");
+        confirmAlert.setContentText(
+            "Are you sure you want to delete shipment " + shipment.getShipmentID() + "?\n\n" +
+            "This action will:\n" +
+            "• Remove the shipment from the system\n" +
+            "• Reset all associated parcels to registered status\n" +
+            "• Cannot be undone\n\n" +
+            "Status: " + formatStatus(shipment.getStatus()));
         
         confirmAlert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
                 try {
-                    // TODO: Implement delete functionality
-                    showAlert("Success", "Shipment deleted successfully!");
-                    loadShipments(); // Refresh
+                    // ✅ Implement actual delete functionality
+                    boolean deleteSuccess = shipmentService.deleteShipment(shipment.getShipmentID());
+                    
+                    if (deleteSuccess) {
+                        // Remove from local collections
+                        allShipments.remove(shipment);
+                        
+                        // Update statistics
+                        updateStatistics();
+                        
+                        showAlert("Success", "Shipment " + shipment.getShipmentID() + " deleted successfully!");
+                        System.out.println("✅ Deleted shipment: " + shipment.getShipmentID());
+                    } else {
+                        showAlert("Error", "Failed to delete shipment. Please try again.");
+                    }
+                    
+                } catch (IllegalStateException e) {
+                    // Handle business rule violations
+                    showAlert("Cannot Delete", e.getMessage());
                 } catch (Exception e) {
+                    System.err.println("❌ Failed to delete shipment: " + e.getMessage());
+                    e.printStackTrace();
                     showAlert("Error", "Failed to delete shipment: " + e.getMessage());
                 }
             }

@@ -7,6 +7,8 @@ import com.owca.logistics.model.Parcel;
 import com.owca.logistics.service.IParcelService;
 import com.owca.logistics.util.AlertUtil;
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -22,6 +24,9 @@ import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Callback;
+import javafx.util.Duration;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 import java.io.IOException;
 import java.util.List;
@@ -67,12 +72,16 @@ public class ParcelManagementController {
         }
     }
     
+    // Use a timeline for debouncing searches
+    private Timeline searchDebouncer = new Timeline();
+
     @FXML
     private void initialize() {
         // Initialize service
         parcelService = ServiceRegistry.getParcelService();
         
         // Setup table columns
+        parcelsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         idColumn.setCellValueFactory(new PropertyValueFactory<>("ID"));
         
         dimensionsColumn.setCellValueFactory(cellData -> {
@@ -105,62 +114,108 @@ public class ParcelManagementController {
         // Setup CSS after scene is fully initialized
         Platform.runLater(this::loadCSS);
         
+        // Setup search debouncer
+        searchDebouncer.getKeyFrames().add(
+            new KeyFrame(Duration.millis(300), e -> searchParcels())
+        );
+        searchDebouncer.setCycleCount(1);
+        
+        // Add listener with debouncing
+        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
+            searchDebouncer.stop();
+            searchDebouncer.playFromStart();
+        });
+        
         System.out.println("Parcel Management view initialized");
     }
     
     private void setupActionsColumn() {
-        Callback<TableColumn<Parcel, Void>, TableCell<Parcel, Void>> cellFactory = 
-            new Callback<>() {
-                @Override
-                public TableCell<Parcel, Void> call(final TableColumn<Parcel, Void> param) {
-                    return new TableCell<>() {
-                        private final Button viewBtn = new Button("View");
-                        private final Button editBtn = new Button("Edit");
-                        private final Button deleteBtn = new Button("Delete");
-                        private final HBox pane = new HBox(5, viewBtn, editBtn, deleteBtn);
+        Callback<TableColumn<Parcel, Void>, TableCell<Parcel, Void>> cellFactory = new Callback<>() {
+            @Override
+            public TableCell<Parcel, Void> call(final TableColumn<Parcel, Void> param) {
+                return new TableCell<>() {
+                    // Create buttons with ImageView icons instead of text
+                    private final Button viewBtn = createIconButton("/images/eye.png");
+                    private final Button editBtn = createIconButton("/images/edit-button.png");
+                    private final Button deleteBtn = createIconButton("/images/delete-button.png");
+                    
+                    {
+                        viewBtn.setOnAction(e -> showParcelDetails(getTableView().getItems().get(getIndex())));
+                        editBtn.setOnAction(e -> showEditParcelDialog(getTableView().getItems().get(getIndex())));
+                        deleteBtn.setOnAction(e -> confirmDelete(getTableView().getItems().get(getIndex())));
                         
-                        {
-                            viewBtn.getStyleClass().addAll("btn-small", "action-button");
-                            editBtn.getStyleClass().addAll("btn-small", "action-button");
-                            deleteBtn.getStyleClass().addAll("btn-small", "danger-button");
+                        // Add tooltips for accessibility
+                        viewBtn.setTooltip(new Tooltip("View Details"));
+                        editBtn.setTooltip(new Tooltip("Edit Parcel"));
+                        deleteBtn.setTooltip(new Tooltip("Delete Parcel"));
+                    }
+                    
+                    @Override
+                    public void updateItem(Void item, boolean empty) {
+                        super.updateItem(item, empty);
+                        if (empty) {
+                            setGraphic(null);
+                        } else {
+                            HBox buttons = new HBox(5);
                             
-                            viewBtn.setOnAction(event -> {
-                                Parcel parcel = getTableView().getItems().get(getIndex());
-                                showParcelDetails(parcel);
-                            });
+                            // Add all buttons
+                            buttons.getChildren().addAll(viewBtn, editBtn, deleteBtn);
                             
-                            editBtn.setOnAction(event -> {
-                                Parcel parcel = getTableView().getItems().get(getIndex());
-                                showEditParcelDialog(parcel);
-                            });
+                            // Disable edit/delete based on status
+                            Parcel parcel = getTableView().getItems().get(getIndex());
+                            boolean canModify = parcel.getStatus() == ParcelSystemStatus.REGISTERED;
+                            editBtn.setDisable(!canModify);
+                            deleteBtn.setDisable(!canModify);
                             
-                            deleteBtn.setOnAction(event -> {
-                                Parcel parcel = getTableView().getItems().get(getIndex());
-                                confirmDelete(parcel);
-                            });
+                            // Make disabled buttons appear grayed out
+                            editBtn.setOpacity(canModify ? 1.0 : 0.4);
+                            deleteBtn.setOpacity(canModify ? 1.0 : 0.4);
+                            
+                            setGraphic(buttons);
                         }
-                        
-                        @Override
-                        protected void updateItem(Void item, boolean empty) {
-                            super.updateItem(item, empty);
-                            
-                            if (empty) {
-                                setGraphic(null);
-                            } else {
-                                Parcel parcel = getTableView().getItems().get(getIndex());
-                                
-                                // Only allow edit/delete for REGISTERED parcels
-                                editBtn.setDisable(parcel.getStatus() != ParcelSystemStatus.REGISTERED);
-                                deleteBtn.setDisable(parcel.getStatus() != ParcelSystemStatus.REGISTERED);
-                                
-                                setGraphic(pane);
-                            }
-                        }
-                    };
-                }
-            };
-        
+                    }
+                };
+            }
+        };
         actionsColumn.setCellFactory(cellFactory);
+    }
+    
+    /**
+     * Helper method to create button with icon
+     */
+    private Button createIconButton(String iconPath) {
+        Button button = new Button();
+        try {
+            ImageView icon = new ImageView(new Image(getClass().getResourceAsStream(iconPath)));
+            icon.setFitWidth(16);  // Default size - adjust if needed
+            icon.setFitHeight(16);
+            icon.setPreserveRatio(true);
+            button.setGraphic(icon);
+        } catch (Exception e) {
+            System.err.println("Failed to load icon: " + iconPath);
+            // Fallback to text if icon fails to load
+            switch (iconPath) {
+                case "/images/eye.png":
+                    button.setText("View");
+                    break;
+                case "/images/edit-button.png":
+                    button.setText("Edit");
+                    break;
+                case "/images/delete-button.png":
+                    button.setText("Delete");
+                    break;
+            }
+        }
+        
+        // Remove default button styling
+        button.setStyle(
+            "-fx-background-color: transparent; " +
+            "-fx-border-color: transparent; " +
+            "-fx-padding: 4px; " +
+            "-fx-cursor: hand;"
+        );
+        
+        return button;
     }
     
     private void loadParcels() {

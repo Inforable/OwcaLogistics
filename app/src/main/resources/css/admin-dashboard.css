@@ -1,0 +1,5 @@
+.page-title {
+  -fx-text-fill: #333333; /* Dark text color */
+  -fx-font-size: 15px;
+  -fx-font-weight: bold;
+}

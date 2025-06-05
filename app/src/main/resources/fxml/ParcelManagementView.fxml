@@ -20,6 +20,26 @@
                <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
                    <Label text="Parcel Management" styleClass="heading-2"/>
                </VBox>
+               
+           </HBox>
+           
+           <!-- Search & Filter Bar -->
+           <HBox spacing="15" alignment="CENTER_LEFT" styleClass="dashboard-subcontent">
+               <ComboBox fx:id="statusFilter" onAction="#filterByStatus" prefWidth="150" />
+               <TextField fx:id="searchField" promptText="Search by ID or item type..." prefWidth="250" />
+
+               <Region HBox.hgrow="ALWAYS" />
+
+               <Button onAction="#showAddParcelDialog" text="Parcel" styleClass="action-button, btn-medium">
+                   <graphic>
+                       <ImageView fitHeight="12.0" fitWidth="12.0">
+                           <image>
+                               <Image url="@/images/plus.png" />
+                           </image>
+                       </ImageView>
+                   </graphic>
+               </Button>
+
                <Button onAction="#refreshParcels" text="Refresh" styleClass="refresh-button, btn-medium">
                    <graphic>
                        <ImageView fitHeight="12.0" fitWidth="12.0">
@@ -29,31 +49,7 @@
                        </ImageView>
                    </graphic>
                </Button>
-               <Button onAction="#showAddParcelDialog" text="Add New Parcel" styleClass="action-button, btn-medium">
-                   <graphic>
-                       <ImageView fitHeight="12.0" fitWidth="12.0">
-                           <image>
-                               <Image url="@/images/plus.png" />
-                           </image>
-                       </ImageView>
-                   </graphic>
-               </Button>
-           </HBox>
-           
-           <!-- Search & Filter Bar -->
-           <HBox spacing="10" styleClass="dashboard-subcontent">
-               <VBox spacing="5" HBox.hgrow="ALWAYS">
-                   <Label text="Search" styleClass="text-sm"/>
-                   <HBox spacing="5" alignment="CENTER_LEFT">
-                       <TextField fx:id="searchField" promptText="Search by parcel ID or item type..." HBox.hgrow="ALWAYS" />
-                       <Button onAction="#searchParcels" text="Search" styleClass="action-button, btn-small"/>
-                   </HBox>
-               </VBox>
                
-               <VBox spacing="5">
-                   <Label text="Filter by Status" styleClass="text-sm"/>
-                   <ComboBox fx:id="statusFilter" onAction="#filterByStatus" prefWidth="180" />
-               </VBox>
            </HBox>
            
            <!-- Parcels Table -->
@@ -64,7 +60,7 @@
                    <TableColumn fx:id="weightColumn" text="Weight (kg)" prefWidth="100" />
                    <TableColumn fx:id="itemTypeColumn" text="Item Type" prefWidth="150" />
                    <TableColumn fx:id="statusColumn" text="Status" prefWidth="150" />
-                   <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="200" />
+                   <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="150" />
                </columns>
            </TableView>
            

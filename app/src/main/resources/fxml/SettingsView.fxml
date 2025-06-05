@@ -23,15 +23,6 @@
                 <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
                     <Label text="Settings" styleClass="heading-2"/>
                 </VBox>
-                <Button fx:id="refreshButton" onAction="#refreshSettings" text="Refresh" styleClass="refresh-button">
-                    <graphic>
-                        <ImageView fitHeight="12.0" fitWidth="12.0">
-                            <image>
-                                <Image url="@/images/refresh-white.png" />
-                            </image>
-                        </ImageView>
-                    </graphic>
-                </Button>
             </HBox>
             
             <!-- Settings Content -->
@@ -39,7 +30,21 @@
                 <VBox spacing="20">
                     <!-- Data Storage Settings Section -->
                     <VBox spacing="15" styleClass="dashboard-subcontent">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
                         <Label text="Data Storage Settings" styleClass="section-header"/>
+
+                        <Region HBox.hgrow="ALWAYS" />
+                        
+                        <Button fx:id="refreshButton" onAction="#refreshSettings" text="Refresh" styleClass="refresh-button, btn-medium">
+                           <graphic>
+                                 <ImageView fitHeight="12.0" fitWidth="12.0">
+                                    <image>
+                                       <Image url="@/images/refresh-white.png" />
+                                    </image>
+                                 </ImageView>
+                           </graphic>
+                        </Button>
+                     </HBox>
                         
                         <GridPane vgap="15" hgap="15">
                             <columnConstraints>

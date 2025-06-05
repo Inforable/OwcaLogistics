@@ -57,6 +57,7 @@ public class CourierDashboardController {
         }
         
         // Setup table columns
+        shipmentTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         setupTableColumns();
         
         // Load data
@@ -190,10 +191,6 @@ public class CourierDashboardController {
     @FXML
     private void refreshData() {
         loadShipments();
-    }
-    
-    private void showAlert(String title, String message) {
-        showAlert(Alert.AlertType.ERROR, title, message);
     }
     
     private void showAlert(Alert.AlertType type, String title, String message) {

@@ -5,6 +5,16 @@
   -fx-pref-height: 800;
 }
 
+.sidebar-logo-container {
+  -fx-background-color: #000000;
+  -fx-background-radius: 25%;
+  -fx-min-width: 48px;
+  -fx-min-height: 48px;
+  -fx-max-width: 48px;
+  -fx-max-height: 48px;
+  -fx-alignment: center;
+}
+
 .login-wrapper {
   -fx-padding: 32;
 }
