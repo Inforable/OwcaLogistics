@@ -2,7 +2,40 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
-<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.owca.logistics.controller.ParcelSelectionDialogController">
-   <!-- Parcel selection dialog implementation -->
-</BorderPane>
+<VBox xmlns="http://javafx.com/javafx/11.0.1" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.owca.logistics.controller.ParcelSelectionDialogController"
+      spacing="15" prefWidth="600" prefHeight="400">
+      
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <Label text="Select Parcels for Shipment" styleClass="heading-3"/>
+    
+    <!-- Search Bar -->
+    <HBox spacing="10">
+        <TextField fx:id="searchField" promptText="Search parcel ID or type..." HBox.hgrow="ALWAYS" />
+        <Button text="Search" onAction="#handleSearch" styleClass="action-button, btn-small"/>
+    </HBox>
+    
+    <!-- Available Parcels Table -->
+    <TableView fx:id="availableParcelsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="selectColumn" text="Select" prefWidth="60" />
+            <TableColumn fx:id="idColumn" text="Parcel ID" prefWidth="120" />
+            <TableColumn fx:id="dimensionsColumn" text="Dimensions" prefWidth="120" />
+            <TableColumn fx:id="weightColumn" text="Weight" prefWidth="100" />
+            <TableColumn fx:id="itemTypeColumn" text="Item Type" prefWidth="150" />
+        </columns>
+    </TableView>
+    
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Label fx:id="selectionCountLabel" text="0 parcels selected" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="Cancel" onAction="#handleCancel" styleClass="danger-button, btn-medium"/>
+        <Button text="Add Selected" onAction="#handleAddSelected" styleClass="action-button, btn-medium"/>
+    </HBox>
+</VBox>

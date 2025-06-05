@@ -2,7 +2,89 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
 
-<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.owca.logistics.controller.ParcelManagementController">
-   <!-- Parcel management view implementation -->
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.owca.logistics.controller.ParcelManagementController">
+   <center>
+       <VBox spacing="20">
+           <!-- Header -->
+           <HBox styleClass="dashboard-header">
+               <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                   <image>
+                       <Image url="@/images/package.png" />
+                   </image>
+               </ImageView>
+               <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                   <Label text="Parcel Management" styleClass="heading-2"/>
+               </VBox>
+               <Button onAction="#refreshParcels" text="Refresh" styleClass="refresh-button, btn-medium">
+                   <graphic>
+                       <ImageView fitHeight="12.0" fitWidth="12.0">
+                           <image>
+                               <Image url="@/images/refresh-white.png" />
+                           </image>
+                       </ImageView>
+                   </graphic>
+               </Button>
+               <Button onAction="#showAddParcelDialog" text="Add New Parcel" styleClass="action-button, btn-medium">
+                   <graphic>
+                       <ImageView fitHeight="12.0" fitWidth="12.0">
+                           <image>
+                               <Image url="@/images/plus.png" />
+                           </image>
+                       </ImageView>
+                   </graphic>
+               </Button>
+           </HBox>
+           
+           <!-- Search & Filter Bar -->
+           <HBox spacing="10" styleClass="dashboard-subcontent">
+               <VBox spacing="5" HBox.hgrow="ALWAYS">
+                   <Label text="Search" styleClass="text-sm"/>
+                   <HBox spacing="5" alignment="CENTER_LEFT">
+                       <TextField fx:id="searchField" promptText="Search by parcel ID or item type..." HBox.hgrow="ALWAYS" />
+                       <Button onAction="#searchParcels" text="Search" styleClass="action-button, btn-small"/>
+                   </HBox>
+               </VBox>
+               
+               <VBox spacing="5">
+                   <Label text="Filter by Status" styleClass="text-sm"/>
+                   <ComboBox fx:id="statusFilter" onAction="#filterByStatus" prefWidth="180" />
+               </VBox>
+           </HBox>
+           
+           <!-- Parcels Table -->
+           <TableView fx:id="parcelsTable" VBox.vgrow="ALWAYS">
+               <columns>
+                   <TableColumn fx:id="idColumn" text="Parcel ID" prefWidth="120" />
+                   <TableColumn fx:id="dimensionsColumn" text="Dimensions" prefWidth="190" />
+                   <TableColumn fx:id="weightColumn" text="Weight (kg)" prefWidth="100" />
+                   <TableColumn fx:id="itemTypeColumn" text="Item Type" prefWidth="150" />
+                   <TableColumn fx:id="statusColumn" text="Status" prefWidth="150" />
+                   <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="200" />
+               </columns>
+           </TableView>
+           
+           <!-- Parcel Stats -->
+           <HBox spacing="15" alignment="CENTER_LEFT">
+               <VBox styleClass="stat-box" alignment="CENTER" minWidth="150">
+                   <Label fx:id="totalParcelsLabel" text="0" styleClass="stat-number"/>
+                   <Label text="Total Parcels" styleClass="stat-label"/>
+               </VBox>
+               
+               <VBox styleClass="stat-box" alignment="CENTER" minWidth="150">
+                   <Label fx:id="unassignedParcelsLabel" text="0" styleClass="stat-number"/>
+                   <Label text="Unassigned" styleClass="stat-label"/>
+               </VBox>
+               
+               <VBox styleClass="stat-box" alignment="CENTER" minWidth="150">
+                   <Label fx:id="assignedParcelsLabel" text="0" styleClass="stat-number"/>
+                   <Label text="In Shipment" styleClass="stat-label"/>
+               </VBox>
+           </HBox>
+       </VBox>
+   </center>
 </BorderPane>

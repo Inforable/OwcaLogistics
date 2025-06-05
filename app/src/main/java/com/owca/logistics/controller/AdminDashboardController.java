@@ -85,8 +85,8 @@ public class AdminDashboardController implements NavigationController {
             case "Vehicles":
                 showVehicleManagement();
                 break;
-            case "Schedule":
-                showScheduleManagement();
+            case "Parcels":
+                showParcelsManagement();
                 break;
             case "Notifications":
                 showNotifications();
@@ -181,9 +181,24 @@ public class AdminDashboardController implements NavigationController {
         showAlert("Coming Soon", "Vehicle Management will be available soon!");
     }
     
-    private void showScheduleManagement() {
-        // TODO: Implement schedule management content loading
-        showAlert("Coming Soon", "Schedule Management will be available soon!");
+    private void showParcelsManagement() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ParcelManagementView.fxml"));
+            Node parcelView = loader.load();
+            
+            // Get controller and set navigation reference
+            ParcelManagementController parcelController = loader.getController();
+            
+            // Replace content area
+            contentArea.getChildren().clear();
+            contentArea.getChildren().add(parcelView);
+            
+            System.out.println("Parcels Management view loaded");
+        } catch (IOException e) {
+            System.err.println("Failed to load Parcels Management view: " + e.getMessage());
+            e.printStackTrace();
+            showAlert("Error", "Failed to load Parcels Management");
+        }
     }
     
     private void showNotifications() {

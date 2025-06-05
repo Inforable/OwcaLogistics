@@ -66,9 +66,9 @@
                 </graphic>
                 <userData>Vehicles</userData>
             </Button>
-            <Button fx:id="parcelsButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Schedule">
+            <Button fx:id="parcelsButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Parcels">
                 <graphic>
-                    <ImageView fitHeight="16" fitWidth="16"><Image url="@/images/calendar.png" /></ImageView>
+                    <ImageView fitHeight="16" fitWidth="16"><Image url="@/images/package-2.png" /></ImageView>
                 </graphic>
                 <userData>Parcels</userData>
             </Button>

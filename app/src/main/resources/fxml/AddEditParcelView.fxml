@@ -2,7 +2,56 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
-<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.owca.logistics.controller.AddEditParcelController">
-   <!-- Add/Edit parcel view implementation -->
-</BorderPane>
+<VBox xmlns="http://javafx.com/javafx/11.0.1" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.owca.logistics.controller.AddEditParcelController"
+      spacing="20" styleClass="dialog-content">
+      
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <Label fx:id="dialogTitle" text="Add New Parcel" styleClass="heading-3"/>
+    
+    <GridPane vgap="10" hgap="15">
+        <columnConstraints>
+            <ColumnConstraints minWidth="100" />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
+        
+        <!-- Parcel ID -->
+        <Label text="Parcel ID:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+        <TextField fx:id="parcelIdField" promptText="Enter unique parcel ID" 
+                  GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                  
+        <!-- Dimensions -->
+        <Label text="Dimensions:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+        <HBox spacing="5" GridPane.rowIndex="1" GridPane.columnIndex="1">
+            <TextField fx:id="lengthField" promptText="Length" prefWidth="80" />
+            <Label text="x" alignment="CENTER" prefWidth="20" />
+            <TextField fx:id="widthField" promptText="Width" prefWidth="80" />
+            <Label text="x" alignment="CENTER" prefWidth="20" />
+            <TextField fx:id="heightField" promptText="Height" prefWidth="80" />
+            <ComboBox fx:id="unitComboBox" prefWidth="80" />
+        </HBox>
+        
+        <!-- Weight -->
+        <Label text="Weight:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+        <HBox spacing="5" GridPane.rowIndex="2" GridPane.columnIndex="1">
+            <TextField fx:id="weightField" promptText="Weight" prefWidth="120" />
+            <Label text="kg" alignment="CENTER_LEFT" />
+        </HBox>
+        
+        <!-- Item Type -->
+        <Label text="Item Type:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+        <TextField fx:id="itemTypeField" promptText="Enter item type/description" 
+                  GridPane.rowIndex="3" GridPane.columnIndex="1" />
+    </GridPane>
+    
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancel" styleClass="danger-button, btn-medium"/>
+        <Button fx:id="saveButton" text="Save" onAction="#handleSave" styleClass="action-button, btn-medium"/>
+    </HBox>
+</VBox>
