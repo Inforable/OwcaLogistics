@@ -370,8 +370,20 @@ public class ShipmentManagementContentController {
     // Event handlers
     @FXML
     private void handleNewShipment() {
-        FXMLSceneManager sceneManager = new FXMLSceneManager(App.getPrimaryStage());
-        sceneManager.showNewShipment(); // Add this method to FXMLSceneManager
+        try {
+            System.out.println("📋 Loading new shipment form");
+            
+            if (navigationController != null) {
+                navigationController.showNewShipment();
+            } else {
+                System.err.println("❌ NavigationController not set!");
+                showAlert("Error", "Navigation not available");
+            }
+            
+        } catch (Exception e) {
+            System.err.println("❌ Failed to navigate to new shipment: " + e.getMessage());
+            showAlert("Error", "Failed to load new shipment form: " + e.getMessage());
+        }
     }
     
     @FXML
@@ -404,18 +416,51 @@ public class ShipmentManagementContentController {
     }
     
     private void handleDeleteShipment(Shipment shipment) {
+        // ✅ Check if shipment can be deleted
+        if (shipment.getStatus() != ShipmentStatus.SHIPMENT_PENDING) {
+            showAlert("Cannot Delete", 
+                "Only pending shipments can be deleted.\n" +
+                "Current status: " + formatStatus(shipment.getStatus()) + "\n\n" +
+                "Once a shipment is being processed, it cannot be deleted to maintain data integrity.");
+            return;
+        }
+        
         Alert confirmAlert = new Alert(Alert.AlertType.CONFIRMATION);
         confirmAlert.setTitle("Confirm Delete");
-        confirmAlert.setHeaderText("Delete Shipment");
-        confirmAlert.setContentText("Are you sure you want to delete shipment " + shipment.getShipmentID() + "?");
+        confirmAlert.setHeaderText("Delete Pending Shipment");
+        confirmAlert.setContentText(
+            "Are you sure you want to delete shipment " + shipment.getShipmentID() + "?\n\n" +
+            "This action will:\n" +
+            "• Remove the shipment from the system\n" +
+            "• Reset all associated parcels to registered status\n" +
+            "• Cannot be undone\n\n" +
+            "Status: " + formatStatus(shipment.getStatus()));
         
         confirmAlert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
                 try {
-                    // TODO: Implement delete functionality
-                    showAlert("Success", "Shipment deleted successfully!");
-                    loadShipments(); // Refresh
+                    // ✅ Implement actual delete functionality
+                    boolean deleteSuccess = shipmentService.deleteShipment(shipment.getShipmentID());
+                    
+                    if (deleteSuccess) {
+                        // Remove from local collections
+                        allShipments.remove(shipment);
+                        
+                        // Update statistics
+                        updateStatistics();
+                        
+                        showAlert("Success", "Shipment " + shipment.getShipmentID() + " deleted successfully!");
+                        System.out.println("✅ Deleted shipment: " + shipment.getShipmentID());
+                    } else {
+                        showAlert("Error", "Failed to delete shipment. Please try again.");
+                    }
+                    
+                } catch (IllegalStateException e) {
+                    // Handle business rule violations
+                    showAlert("Cannot Delete", e.getMessage());
                 } catch (Exception e) {
+                    System.err.println("❌ Failed to delete shipment: " + e.getMessage());
+                    e.printStackTrace();
                     showAlert("Error", "Failed to delete shipment: " + e.getMessage());
                 }
             }

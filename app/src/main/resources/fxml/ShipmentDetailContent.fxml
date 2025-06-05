@@ -15,10 +15,10 @@
        
        <!-- Header with Back Button -->
        <HBox alignment="CENTER_LEFT" spacing="20">
-           <Button text="← Back to Shipments" onAction="#handleBackToShipments" styleClass="back-button"/>
+           <Button text="← Back" onAction="#handleBackToShipments" styleClass="back-button"/>
            <Label fx:id="shipmentTitleLabel" text="Shipment Details" styleClass="page-title"/>
            <Region HBox.hgrow="ALWAYS"/>
-           <Button text="Edit Shipment" onAction="#handleEditShipment" styleClass="primary-button"/>
+           <!-- <Button text="Edit Shipment" onAction="#handleEditShipment" styleClass="primary-button"/> -->
        </HBox>
        
        <!-- Basic Information Card -->
@@ -97,8 +97,8 @@
                    <Label fx:id="courierNameLabel" text="Unassigned" styleClass="info-value"/>
                </VBox>
                
-               <Button text="Assign Courier" onAction="#handleAssignCourier" styleClass="secondary-button"/>
-               <Button text="Change Courier" onAction="#handleChangeCourier" styleClass="secondary-button"/>
+               <!-- <Button text="Assign Courier" onAction="#handleAssignCourier" styleClass="secondary-button"/>
+               <Button text="Change Courier" onAction="#handleChangeCourier" styleClass="secondary-button"/> -->
            </HBox>
        </VBox>
        

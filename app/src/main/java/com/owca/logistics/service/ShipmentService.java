@@ -38,9 +38,9 @@ public class ShipmentService implements IShipmentService {
     }
 
     @Override
-    public Shipment createNewShipment(String shipmentID, String destAddress, ShipmentType type,
-                                      String senderName, String senderPhone, String receiverName, String receiverPhone,
-                                      List<String> parcelIds, CustomsData customsData) {
+    public Shipment createNewShipment(String shipmentID, String noResi, String destAddress, ShipmentType type,
+    String senderName, String senderPhone, String receiverName, String receiverPhone,
+    List<String> parcelIds, CustomsData customsData) {
         // ensureAdminPrivileges("membuat pengiriman baru"); // Sebaiknya diaktifkan
 
         if (shipmentID == null || shipmentID.trim().isEmpty()) {
@@ -68,6 +68,7 @@ public class ShipmentService implements IShipmentService {
         // Untuk createNewShipment, assignedCourierId bisa null awalnya,
         // atau di-assign nanti saat status menjadi MENUNGGU_KURIR
         ShipmentBuilder builder = new ShipmentBuilder(shipmentID)
+                .withNoResi(noResi)
                 .withDestinationAddress(destAddress)
                 .withType(type)
                 .withSender(senderName, senderPhone)

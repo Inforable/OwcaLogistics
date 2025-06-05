@@ -26,9 +26,9 @@ public interface IShipmentService {
    * @throws IllegalArgumentException jika input tidak valid, ID sudah ada, atau parsel tidak ditemukan/tidak valid.
    * @throws IllegalStateException jika ada aturan bisnis yang dilanggar.
    */
-  Shipment createNewShipment(String shipmentID, String destAddress, ShipmentType type,
-                              String senderName, String senderPhone, String receiverName, String receiverPhone,
-                              List<String> parcelIds, CustomsData customsData);
+  Shipment createNewShipment(String shipmentID, String noResi, String destAddress, ShipmentType type,
+  String senderName, String senderPhone, String receiverName, String receiverPhone,
+  List<String> parcelIds, CustomsData customsData);
 
   /**
    * Mengambil data pengiriman berdasarkan ID-nya.

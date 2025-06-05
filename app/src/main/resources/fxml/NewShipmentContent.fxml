@@ -5,12 +5,8 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/11.0.1" 
             xmlns:fx="http://javafx.com/fxml/1" 
-            fx:controller="com.owca.logistics.controller.NewShipmentController"
+            fx:controller="com.owca.logistics.controller.NewShipmentContentController"
             styleClass="dashboard-container">
-   
-   <top>
-       <fx:include source="components/HeaderComponent.fxml" fx:id="header"/>
-   </top>
    
    <center>
        <ScrollPane fitToWidth="true" styleClass="form-scroll">
@@ -21,14 +17,11 @@
                
                <!-- Form Header -->
                <HBox alignment="CENTER_LEFT" spacing="20">
-                   <Button text="← Back" onAction="#handleBack" styleClass="back-button"/>
-                   <Label text="📦 Create New Shipment" styleClass="page-title"/>
+                   <Label text="Create New Shipment" styleClass="page-title"/>
                </HBox>
                
                <!-- Basic Information -->
                <VBox spacing="15" styleClass="form-section">
-                   <Label text="Basic Information" styleClass="section-title"/>
-                   
                    <HBox spacing="20">
                        <VBox spacing="5" HBox.hgrow="ALWAYS">
                            <Label text="Shipment ID*" styleClass="field-label"/>
@@ -82,6 +75,45 @@
                        <TextArea fx:id="destinationField" promptText="Enter complete destination address" prefRowCount="3"/>
                    </VBox>
                </VBox>
+
+               <!-- Parcel Selection Section -->
+                <VBox spacing="16" styleClass="form-section">
+                    <Label text="📦 Parcel Selection" styleClass="section-title"/>
+                    <Label text="Select parcels to include in this shipment (optional)" styleClass="section-subtitle"/>
+                    
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <TextField fx:id="parcelSearchField" promptText="Search parcels..." prefWidth="200"/>
+                        <Button text="🔄 Refresh Parcels" onAction="#handleRefreshParcels" styleClass="secondary-button"/>
+                    </HBox>
+                    
+                    <!-- Available Parcels Table -->
+                    <VBox spacing="8">
+                        <Label text="Available Parcels:" styleClass="field-label"/>
+                        <TableView fx:id="availableParcelsTable" prefHeight="200" styleClass="parcels-selection-table">
+                            <columns>
+                                <TableColumn fx:id="selectParcelColumn" text="Select" prefWidth="60"/>
+                                <TableColumn fx:id="parcelIdColumn" text="Parcel ID" prefWidth="100"/>
+                                <TableColumn fx:id="parcelDescriptionColumn" text="Description" prefWidth="150"/>
+                                <TableColumn fx:id="parcelWeightColumn" text="Weight (g)" prefWidth="80"/>
+                                <TableColumn fx:id="parcelTypeColumn" text="Item Type" prefWidth="120"/>
+                                <TableColumn fx:id="parcelStatusColumn" text="Status" prefWidth="100"/>
+                            </columns>
+                            <placeholder>
+                                <Label text="No available parcels found" />
+                            </placeholder>
+                        </TableView>
+                    </VBox>
+                    
+                    <!-- Selected Parcels Summary -->
+                    <VBox spacing="8">
+                        <Label text="Selected Parcels:" styleClass="field-label"/>
+                        <ListView fx:id="selectedParcelsList" prefHeight="100" styleClass="selected-parcels-list">
+                            <placeholder>
+                                <Label text="No parcels selected" />
+                            </placeholder>
+                        </ListView>
+                    </VBox>
+                </VBox>
                
                <!-- Customs Information (for International) -->
                <VBox spacing="15" styleClass="form-section" fx:id="customsSection" visible="false">
@@ -102,7 +134,6 @@
                <!-- Action Buttons -->
                <HBox spacing="15" alignment="CENTER">
                    <Button text="Cancel" onAction="#handleCancel" styleClass="secondary-button"/>
-                   <Button text="Save Draft" onAction="#handleSaveDraft" styleClass="secondary-button"/>
                    <Button text="Create Shipment" onAction="#handleCreateShipment" styleClass="primary-button"/>
                </HBox>
                

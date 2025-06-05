@@ -5,4 +5,5 @@ import com.owca.logistics.model.Shipment;
 public interface NavigationController {
     void showShipmentDetails(Shipment shipment);
     void showShipmentManagement();
+    void showNewShipment();
 }

@@ -128,6 +128,31 @@ public class AdminDashboardController implements NavigationController {
             showAlert("Error", "Failed to load Shipment Details");
         }
     }
+
+    /**
+     * ✅ Navigate to new shipment form (implements NavigationController)
+     */
+    @Override
+    public void showNewShipment() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/NewShipmentContent.fxml"));
+            Node newShipmentContent = loader.load();
+            
+            // ✅ Get controller and set navigation reference
+            NewShipmentContentController newShipmentController = loader.getController();
+            newShipmentController.setNavigationController(this);
+            
+            // Replace content area
+            contentArea.getChildren().clear();
+            contentArea.getChildren().add(newShipmentContent);
+            
+            System.out.println("✅ New Shipment content loaded");
+        } catch (IOException e) {
+            System.err.println("❌ Failed to load New Shipment content: " + e.getMessage());
+            e.printStackTrace();
+            showAlert("Error", "Failed to load New Shipment form");
+        }
+    }
     
     /**
      * ✅ Navigate back to shipment management (implements NavigationController)

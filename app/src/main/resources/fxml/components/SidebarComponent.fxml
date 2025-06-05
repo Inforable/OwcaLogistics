@@ -48,7 +48,7 @@
                 </graphic>
                 <userData>Couriers</userData>
             </Button>
-            <Button fx:id="deliveriesButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Deliveries">
+            <Button fx:id="deliveriesButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Shipments">
                 <graphic>
                     <ImageView fitHeight="16" fitWidth="16"><Image url="@/images/package.png" /></ImageView>
                 </graphic>
