@@ -57,7 +57,7 @@ public class ShipmentDetailContentController {
     @FXML
     private void initialize() {
         setupTable();
-        System.out.println("✅ ShipmentDetailContentController initialized");
+        System.out.println("ShipmentDetailContentController initialized");
     }
     
     private void setupTable() {
@@ -113,7 +113,7 @@ public class ShipmentDetailContentController {
             customsCard.setVisible(true);
             customsCard.setManaged(true);
             
-            // ✅ Cast to InternationalShipment to access getCustomsData()
+            // Cast to InternationalShipment to access getCustomsData()
             if (currentShipment instanceof InternationalShipment) {
                 InternationalShipment intlShipment = (InternationalShipment) currentShipment;
                 CustomsData customs = intlShipment.getCustomsData();
@@ -175,11 +175,11 @@ public class ShipmentDetailContentController {
             if (navigationController != null) {
                 navigationController.showShipmentManagement();
             } else {
-                System.err.println("❌ NavigationController not set!");
+                System.err.println("NavigationController not set!");
             }
             
         } catch (Exception e) {
-            System.err.println("❌ Failed to navigate back: " + e.getMessage());
+            System.err.println("Failed to navigate back: " + e.getMessage());
         }
     }
     

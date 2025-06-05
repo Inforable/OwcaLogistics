@@ -40,7 +40,7 @@
                        </VBox>
                        <VBox spacing="5" HBox.hgrow="ALWAYS">
                            <Label text="Shipment Type*" styleClass="field-label"/>
-                           <!-- ✅ Fixed ComboBox - populate items in controller -->
+                           <!-- Fixed ComboBox - populate items in controller -->
                            <ComboBox fx:id="typeComboBox" promptText="Select type"/>
                        </VBox>
                    </HBox>

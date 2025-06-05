@@ -64,7 +64,7 @@ public abstract class Shipment {
     @JsonProperty("assignedCourierId")
     protected String assignedCourierId;
 
-    // ✅ Default constructor for Jackson/JAXB
+    // Default constructor for Jackson/JAXB
     public Shipment() {
         this.log = new ArrayList<>();
         this.itemList = new ArrayList<>();
@@ -120,7 +120,7 @@ public abstract class Shipment {
     }
 
     /**
-     * ✅ Constructor for reconstituting a Shipment object from a data store.
+     * Constructor for reconstituting a Shipment object from a data store.
      * Includes assignedCourierId and noResi.
      */
     public Shipment(String shipmentID, String noResi, String destAddress, ShipmentType type, ShipmentStatus status,
@@ -144,7 +144,7 @@ public abstract class Shipment {
     }
 
     /**
-     * ✅ Add log entry method
+     * Add log entry method
      */
     public void addLogEntry(ShipmentStatus status, String message) {
         if (this.log == null) {
@@ -160,13 +160,13 @@ public abstract class Shipment {
     }
 
     /**
-     * ✅ Update shipment status with automatic logging
+     * Update shipment status with automatic logging
      */
     public void updateStatus(ShipmentStatus newStatus, String message) {
         addLogEntry(newStatus, message);
     }
 
-    // ✅ Getters and Setters with @JsonProperty annotations
+    // Getters and Setters with @JsonProperty annotations
 
     @JsonProperty("shipmentID")
     public String getShipmentID() {
@@ -308,7 +308,7 @@ public abstract class Shipment {
         this.assignedCourierId = assignedCourierId;
     }
 
-    // ✅ Utility methods
+    // Utility methods
 
     /**
      * Add a parcel to the shipment
@@ -336,7 +336,7 @@ public abstract class Shipment {
     }
 
     /**
-     * ✅ Remove parcel by ID
+     * Remove parcel by ID
      */
     public boolean removeParcelById(String parcelId) {
         if (this.itemList == null || parcelId == null) {
@@ -387,7 +387,7 @@ public abstract class Shipment {
     }
 
     /**
-     * ✅ Clear all parcels from the shipment
+     * Clear all parcels from the shipment
      */
     public void clearParcels() {
         if (this.itemList != null && !this.itemList.isEmpty()) {
@@ -397,7 +397,7 @@ public abstract class Shipment {
     }
 
     /**
-     * ✅ Map ShipmentStatus to ParcelSystemStatus
+     * Map ShipmentStatus to ParcelSystemStatus
      */
     private ParcelSystemStatus mapShipmentStatusToParcelStatus(ShipmentStatus shipmentStatus) {
         if (shipmentStatus == null) return ParcelSystemStatus.REGISTERED; // Default jika status shipment null

@@ -87,7 +87,7 @@ public class ShipmentManagementContentController {
         // Load data
         loadShipments();
         
-        System.out.println("✅ ShipmentManagementController initialized successfully");
+        System.out.println("ShipmentManagementController initialized successfully");
     }
     
     private void initializeServices() {
@@ -102,16 +102,16 @@ public class ShipmentManagementContentController {
             userRepository = new UserRepository(userAdapter);
             IParcelRepository parcelRepository = new ParcelRepository(parcelAdapter);
             
-            // ✅ Initialize services with proper dependencies
+            // Initialize services with proper dependencies
             IParcelService parcelService = new ParcelService(parcelRepository);
             IAuthenticationService authService = AuthenticationService.getInstance(userRepository);
             
-            // ✅ Initialize shipment service with all 4 required parameters
+            // Initialize shipment service with all 4 required parameters
             shipmentService = new ShipmentService(shipmentRepository, parcelService, userRepository, authService);
             
-            System.out.println("✅ Services initialized successfully");
+            System.out.println("Services initialized successfully");
         } catch (Exception e) {
-            System.err.println("❌ Failed to initialize services: " + e.getMessage());
+            System.err.println("Failed to initialize services: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -201,7 +201,7 @@ public class ShipmentManagementContentController {
     }
 
     /**
-     * ✅ Set navigation controller reference
+     * Set navigation controller reference
      */
     public void setNavigationController(NavigationController navigationController) {
         this.navigationController = navigationController;
@@ -214,12 +214,12 @@ public class ShipmentManagementContentController {
             if (navigationController != null) {
                 navigationController.showShipmentDetails(shipment);
             } else {
-                System.err.println("❌ NavigationController not set!");
+                System.err.println("NavigationController not set!");
                 showAlert("Error", "Navigation not available");
             }
             
         } catch (Exception e) {
-            System.err.println("❌ Failed to load shipment details: " + e.getMessage());
+            System.err.println("Failed to load shipment details: " + e.getMessage());
             showAlert("Error", "Failed to load shipment details: " + e.getMessage());
         }
     }
@@ -269,9 +269,9 @@ public class ShipmentManagementContentController {
             // Update statistics
             updateStatistics();
             
-            System.out.println("✅ Loaded " + shipments.size() + " shipments");
+            System.out.println("Loaded " + shipments.size() + " shipments");
         } catch (Exception e) {
-            System.err.println("❌ Failed to load shipments: " + e.getMessage());
+            System.err.println("Failed to load shipments: " + e.getMessage());
             e.printStackTrace();
             showAlert("Error", "Failed to load shipments: " + e.getMessage());
         }

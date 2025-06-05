@@ -84,7 +84,7 @@ public class CourierManagementController {
         // Set table items
         courierTable.setItems(courierList);
         
-        System.out.println("✅ CourierManagementController initialized successfully");
+        System.out.println("CourierManagementController initialized successfully");
     }
     
     private void setupActionsColumn() {
@@ -128,9 +128,9 @@ public class CourierManagementController {
             List<Courier> couriers = courierService.getAllCouriers();
             courierList.addAll(couriers);
             
-            System.out.println("✅ Loaded " + couriers.size() + " couriers from repository");
+            System.out.println("Loaded " + couriers.size() + " couriers from repository");
         } catch (Exception e) {
-            System.err.println("❌ Failed to load couriers: " + e.getMessage());
+            System.err.println("Failed to load couriers: " + e.getMessage());
             e.printStackTrace();
             showAlert("Error", "Failed to load couriers: " + e.getMessage());
         }
@@ -163,10 +163,10 @@ public class CourierManagementController {
                     
                     // Add to observable list
                     courierList.add(addedCourier);
-                    System.out.println("✅ Added new courier: " + addedCourier.getFullname());
+                    System.out.println("Added new courier: " + addedCourier.getFullname());
                     return true;
                 } catch (Exception e) {
-                    System.err.println("❌ Failed to add courier: " + e.getMessage());
+                    System.err.println("Failed to add courier: " + e.getMessage());
                     e.printStackTrace();
                     showAlert("Error", "Failed to add courier: " + e.getMessage());
                     return false;
@@ -176,7 +176,7 @@ public class CourierManagementController {
             dialogStage.showAndWait();
             
         } catch (IOException e) {
-            System.err.println("❌ Failed to open dialog: " + e.getMessage());
+            System.err.println("Failed to open dialog: " + e.getMessage());
             e.printStackTrace();
             showAlert("Error", "Failed to open dialog: " + e.getMessage());
         }
@@ -213,15 +213,15 @@ public class CourierManagementController {
                         int index = courierList.indexOf(courier);
                         courierList.set(index, updated);
                         courierTable.refresh();
-                        System.out.println("✅ Updated courier: " + updated.getFullname());
+                        System.out.println("Updated courier: " + updated.getFullname());
                         return true;
                     } else {
-                        System.err.println("❌ Failed to update courier: Courier not found");
+                        System.err.println("Failed to update courier: Courier not found");
                         showAlert("Error", "Failed to update courier: Courier not found");
                         return false;
                     }
                 } catch (Exception e) {
-                    System.err.println("❌ Failed to update courier: " + e.getMessage());
+                    System.err.println("Failed to update courier: " + e.getMessage());
                     e.printStackTrace();
                     showAlert("Error", "Failed to update courier: " + e.getMessage());
                     return false;
@@ -231,7 +231,7 @@ public class CourierManagementController {
             dialogStage.showAndWait();
             
         } catch (IOException e) {
-            System.err.println("❌ Failed to open dialog: " + e.getMessage());
+            System.err.println("Failed to open dialog: " + e.getMessage());
             e.printStackTrace();
             showAlert("Error", "Failed to open dialog: " + e.getMessage());
         }
@@ -258,13 +258,13 @@ public class CourierManagementController {
                     if (success) {
                         courierList.remove(courier);
                         dialogStage.close();
-                        System.out.println("✅ Deleted courier: " + courier.getFullname());
+                        System.out.println("Deleted courier: " + courier.getFullname());
                     } else {
-                        System.err.println("❌ Failed to delete courier: Operation failed");
+                        System.err.println("Failed to delete courier: Operation failed");
                         showAlert("Error", "Failed to delete courier");
                     }
                 } catch (Exception ex) {
-                    System.err.println("❌ Failed to delete courier: " + ex.getMessage());
+                    System.err.println("Failed to delete courier: " + ex.getMessage());
                     ex.printStackTrace();
                     showAlert("Error", "Failed to delete courier: " + ex.getMessage());
                 }
@@ -273,7 +273,7 @@ public class CourierManagementController {
             dialogStage.showAndWait();
             
         } catch (IOException e) {
-            System.err.println("❌ Failed to open dialog: " + e.getMessage());
+            System.err.println("Failed to open dialog: " + e.getMessage());
             e.printStackTrace();
             showAlert("Error", "Failed to open dialog: " + e.getMessage());
         }
@@ -282,7 +282,7 @@ public class CourierManagementController {
     @FXML
     private void handleRefresh() {
         loadCouriersFromRepository();
-        System.out.println("✅ Refreshed courier list");
+        System.out.println("Refreshed courier list");
     }
 
     private void showAlert(String title, String message) {

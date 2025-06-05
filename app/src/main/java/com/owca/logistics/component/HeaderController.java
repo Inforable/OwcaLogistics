@@ -40,10 +40,10 @@ public class HeaderController {
             if (dashboardTitle.getScene() != null) {
                 String dashboardCss = getClass().getResource("/css/dashboard.css").toExternalForm();
                 dashboardTitle.getScene().getStylesheets().add(dashboardCss);
-                System.out.println("✅ Dashboard CSS loaded successfully");
+                System.out.println("Dashboard CSS loaded successfully");
             }
         } catch (Exception e) {
-            System.err.println("❌ Failed to load dashboard CSS: " + e.getMessage());
+            System.err.println("Failed to load dashboard CSS: " + e.getMessage());
         }
     }
     

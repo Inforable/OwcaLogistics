@@ -82,16 +82,18 @@ public class App extends Application {
             IShipmentService shipmentService = new ShipmentService(
                 shipmentRepository, parcelService, userRepository, authService);
             ICourierService courierService = new CourierService(userRepository);
+            SettingsService settingsService = SettingsService.getInstance(settingsRepository, authService);
             
             // Set services in registry
             ServiceRegistry.setAuthService(authService);
             ServiceRegistry.setParcelService(parcelService);
             ServiceRegistry.setShipmentService(shipmentService);
             ServiceRegistry.setCourierService(courierService);
+            ServiceRegistry.setSettingsService(settingsService);
             
-            System.out.println("✅ All application services initialized successfully");
+            System.out.println("All application services initialized successfully");
         } catch (Exception e) {
-            System.err.println("❌ Failed to initialize services: " + e.getMessage());
+            System.err.println("Failed to initialize services: " + e.getMessage());
             e.printStackTrace();
         }
     }

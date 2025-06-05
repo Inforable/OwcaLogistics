@@ -12,6 +12,7 @@ public class ServiceRegistry {
     private static ICourierService courierService;
     private static IParcelService parcelService;
     private static AuthenticationService authService;
+    private static SettingsService settingsService;
     
     // Repositories
     private static IShipmentRepository shipmentRepository;
@@ -34,6 +35,10 @@ public class ServiceRegistry {
     
     public static AuthenticationService getAuthService() {
         return authService;
+    }
+
+    public static SettingsService getSettingsService() {
+        return settingsService;
     }
     
     public static IShipmentRepository getShipmentRepository() {
@@ -67,6 +72,10 @@ public class ServiceRegistry {
     
     public static void setAuthService(AuthenticationService service) {
         authService = service;
+    }
+
+    public static void setSettingsService(SettingsService service) {
+        settingsService = service;
     }
     
     public static void setShipmentRepository(IShipmentRepository repository) {

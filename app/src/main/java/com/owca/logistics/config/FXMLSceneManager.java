@@ -29,9 +29,9 @@ public class FXMLSceneManager {
             scene.getStylesheets().add(baseStylesPath);
             
             stage.setScene(scene);
-            System.out.println("✅ Showing Login View with styles applied");
+            System.out.println("Showing Login View with styles applied");
         } catch (Exception e) {
-            System.err.println("❌ Failed to load scene: " + e.getMessage());
+            System.err.println("Failed to load scene: " + e.getMessage());
             e.printStackTrace();
         }
     }

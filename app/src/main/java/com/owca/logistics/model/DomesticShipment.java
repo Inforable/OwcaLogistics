@@ -11,19 +11,19 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 @XmlRootElement
 public class DomesticShipment extends Shipment {
 
-    // ✅ Default constructor for Jackson/JAXB
+    // Default constructor for Jackson/JAXB
     public DomesticShipment() {
         super();
     }
 
-    // ✅ Constructor for creating new domestic shipment (includes noResi)
+    // Constructor for creating new domestic shipment (includes noResi)
     public DomesticShipment(String shipmentID, String noResi, String destAddress,
                            String sender, String senderTelephone, String receiver, String receiverTelephone) {
         super(shipmentID, noResi, destAddress, ShipmentType.DOMESTIC, // Tipe otomatis DOMESTIC
               sender, senderTelephone, receiver, receiverTelephone);
     }
 
-    // ✅ Constructor for data store reconstitution (includes noResi)
+    // Constructor for data store reconstitution (includes noResi)
     public DomesticShipment(String shipmentID, String noResi, String destAddress, ShipmentType type, ShipmentStatus status,
                            LocalDateTime createdDate, LocalDateTime latestUpdatedDate, List<ShipmentLog> log,
                            String sender, String senderTelephone, String receiver, String receiverTelephone,

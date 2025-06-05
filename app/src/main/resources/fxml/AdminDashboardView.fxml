@@ -9,15 +9,20 @@
             styleClass="dashboard-container">
    
    <left>
-       <fx:include source="components/SidebarComponent.fxml" fx:id="sidebar"/>
-   </left>
+        <HBox>
+           <children>
+               <fx:include source="components/SidebarComponent.fxml" fx:id="sidebar"/>
+               <Region prefWidth="20" /> <!-- This creates the space -->
+           </children>
+       </HBox>
+    </left>
    
    <center>
-       <!-- ✅ Dynamic content area - will be replaced based on sidebar selection -->
-       <StackPane fx:id="contentArea" styleClass="main-content-area">
+       <!-- Dynamic content area - will be replaced based on sidebar selection -->
+       <StackPane fx:id="contentArea" styleClass="dashboard-content">
            <!-- Default dashboard content -->
            <VBox spacing="30" alignment="CENTER" fx:id="defaultContent">
-               <Label text="👑 Welcome to Admin Dashboard" styleClass="welcome-title"/>
+               <Label text="Welcome to Admin Dashboard" styleClass="welcome-title"/>
                <Label text="Select an option from the sidebar to get started" styleClass="welcome-subtitle"/>
                
                <!-- Quick stats or dashboard overview -->

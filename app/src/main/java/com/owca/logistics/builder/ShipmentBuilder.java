@@ -13,7 +13,7 @@ import com.owca.logistics.model.Shipment;
 public class ShipmentBuilder {
     // Atribut wajib untuk konstruktor Shipment dasar
     private final String shipmentID;
-    private String noResi;  // ✅ Add noResi field
+    private String noResi;  // Add noResi field
     private String destAddress;
     private ShipmentType type;
     private String sender;
@@ -24,7 +24,7 @@ public class ShipmentBuilder {
 
     // Atribut tambahan atau koleksi
     private List<Parcel> itemList;
-    private CustomsData customsData;  // ✅ Changed from CustomsInformation to CustomsData
+    private CustomsData customsData;  // Changed from CustomsInformation to CustomsData
 
     public ShipmentBuilder(String shipmentID) {
         if (shipmentID == null || shipmentID.trim().isEmpty()) {
@@ -36,7 +36,7 @@ public class ShipmentBuilder {
         this.assignedCourierId = null; // Default
     }
 
-    // ✅ Add noResi builder method
+    // Add noResi builder method
     public ShipmentBuilder withNoResi(String noResi) {
         this.noResi = noResi;
         return this;
@@ -81,7 +81,7 @@ public class ShipmentBuilder {
         return this;
     }
 
-    // ✅ Updated method name to match CustomsData
+    // Updated method name to match CustomsData
     public ShipmentBuilder withCustomsData(CustomsData customsData) {
         this.customsData = customsData;
         if (customsData != null && this.type != ShipmentType.INTERNATIONAL) {
@@ -96,7 +96,7 @@ public class ShipmentBuilder {
     }
 
     public Shipment build() {
-        // ✅ Validation - include noResi
+        // Validation - include noResi
         if (noResi == null || noResi.trim().isEmpty()) {
             throw new IllegalStateException("Nomor resi tidak boleh kosong.");
         }
@@ -117,7 +117,7 @@ public class ShipmentBuilder {
                 throw new IllegalStateException("Pengiriman Internasional memerlukan informasi bea cukai (CustomsData).");
             }
             
-            // ✅ Updated constructor call to include noResi
+            // Updated constructor call to include noResi
             InternationalShipment international = new InternationalShipment(
                     this.shipmentID, this.noResi, this.destAddress,
                     this.sender, this.senderTelephone, this.receiver, this.receiverTelephone,
@@ -130,7 +130,7 @@ public class ShipmentBuilder {
                 System.err.println("Peringatan: Informasi bea cukai diberikan untuk pengiriman non-internasional dan akan diabaikan.");
             }
             
-            // ✅ Updated constructor call to include noResi
+            // Updated constructor call to include noResi
             DomesticShipment domestic = new DomesticShipment(
                     this.shipmentID, this.noResi, this.destAddress,
                     this.sender, this.senderTelephone, this.receiver, this.receiverTelephone

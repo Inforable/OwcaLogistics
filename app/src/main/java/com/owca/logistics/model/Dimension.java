@@ -17,7 +17,7 @@ public class Dimension {
     @JsonProperty("unit")
     private final String unit;
 
-    // ✅ Default constructor for Jackson/JAXB deserialization
+    // Default constructor for Jackson/JAXB deserialization
     public Dimension() {
         this.p = 0.0f;
         this.l = 0.0f;
@@ -36,7 +36,7 @@ public class Dimension {
         this(p, l, t, "cm");
     }
 
-    // ✅ Getters with @JsonProperty annotations
+    // Getters with @JsonProperty annotations
     @JsonProperty("p")
     public float getP() {
         return p;
@@ -57,7 +57,7 @@ public class Dimension {
         return unit;
     }
 
-    // ✅ Add the missing getVolume() method
+    // Add the missing getVolume() method
     public float getVolume() {
         return p * l * t;
     }

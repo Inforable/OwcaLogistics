@@ -2,7 +2,129 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
 
-<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.owca.logistics.controller.SettingsController">
-   <!-- Settings view implementation -->
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:id="root"
+            fx:controller="com.owca.logistics.controller.SettingsController"
+            >
+    
+    <center>
+        <VBox spacing="20" alignment="TOP_LEFT">
+            <!-- Header -->
+            <HBox styleClass="dashboard-header">
+                <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@/images/settings.png" />
+                    </image>
+                </ImageView>
+                <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                    <Label text="Settings" styleClass="heading-2"/>
+                </VBox>
+                <Button fx:id="refreshButton" onAction="#refreshSettings" text="Refresh" styleClass="refresh-button">
+                    <graphic>
+                        <ImageView fitHeight="12.0" fitWidth="12.0">
+                            <image>
+                                <Image url="@/images/refresh-white.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+            </HBox>
+            
+            <!-- Settings Content -->
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="transparent-scroll-pane">
+                <VBox spacing="20">
+                    <!-- Data Storage Settings Section -->
+                    <VBox spacing="15" styleClass="dashboard-subcontent">
+                        <Label text="Data Storage Settings" styleClass="section-header"/>
+                        
+                        <GridPane vgap="15" hgap="15">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="150" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                                <ColumnConstraints minWidth="100" />
+                            </columnConstraints>
+                            
+                            <Label text="Data Store Path:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                            <TextField fx:id="dataStorePathField" disable="true" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                            <Button text="Update" onAction="#updateDataStorePath" 
+                                    GridPane.rowIndex="0" GridPane.columnIndex="2" 
+                                    styleClass="action-button, btn-medium" fx:id="pathUpdateButton" />
+                            
+                            <Label text="Data Store Format:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                            <ComboBox fx:id="dataFormatComboBox" disable="true"
+                                      prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                            <Button text="Update" onAction="#updateDataStoreFormat" 
+                                    GridPane.rowIndex="1" GridPane.columnIndex="2" 
+                                    styleClass="action-button, btn-medium" fx:id="formatUpdateButton" />
+                        </GridPane>
+                    </VBox>
+                    
+                    <!-- Plugin Management Section -->
+                    <VBox spacing="15" styleClass="dashboard-subcontent">
+                        <Label text="Plugin Management" styleClass="section-header"/>
+                        
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <TextField fx:id="pluginPathField" promptText="Enter plugin JAR path" HBox.hgrow="ALWAYS"/>
+                            <Button text="Add Plugin" onAction="#addPluginPath" styleClass="action-button, btn-medium" fx:id="addPluginButton" />
+                        </HBox>
+                        
+                        <Label text="Active Plugins:" />
+                        <ListView fx:id="pluginsListView" VBox.vgrow="ALWAYS" prefHeight="150" />
+                        
+                        <HBox alignment="CENTER_RIGHT">
+                            <Button text="Remove Selected" onAction="#removePluginPath" styleClass="danger-button, btn-large, btn-fixed-width-lg" fx:id="removePluginButton" />
+                        </HBox>
+                    </VBox>
+                    
+                    <!-- System Information Section -->
+                    <VBox spacing="15" styleClass="dashboard-subcontent">
+                        <Label text="System Information" styleClass="section-header"/>
+                        
+                        <GridPane vgap="10" hgap="15">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="150" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+                            
+                            <Label text="Java Version:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                            <Label fx:id="javaVersionLabel" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                            
+                            <Label text="User Directory:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                            <Label fx:id="userDirLabel" GridPane.rowIndex="1" GridPane.columnIndex="1" wrapText="true" />
+                            
+                            <Label text="Current User:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                            <Label fx:id="currentUserLabel" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                            
+                            <Label text="User Role:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                            <Label fx:id="userRoleLabel" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+                        </GridPane>
+                    </VBox>
+                    
+                    <!-- About Section -->
+                    <VBox spacing="15" styleClass="dashboard-subcontent">
+                        <Label text="About" styleClass="section-header"/>
+                        
+                        <VBox spacing="10">
+                            <Label text="OWCA Logistics Management System" styleClass="about-title"/>
+                            <Label text="© 2025 OWCA Logistics Inc." styleClass="about-copyright"/>
+                            <Label text="All rights reserved. Unauthorized use is prohibited." styleClass="about-legal"/>
+                            
+                            <HBox spacing="10" styleClass="about-links">
+                                <Hyperlink text="Privacy Policy" />
+                                <Hyperlink text="Terms of Service" />
+                                <Hyperlink text="Help Center" />
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </VBox>
+                <padding>
+                    <Insets top="10" right="10" bottom="25" left="10" />
+                </padding>
+            </ScrollPane>
+        </VBox>
+    </center>
 </BorderPane>

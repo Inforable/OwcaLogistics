@@ -10,14 +10,14 @@ import com.owca.logistics.datastore.JsonDataStoreAdapter;
 import com.owca.logistics.model.*;
 import com.owca.logistics.repository.*;
 import com.owca.logistics.service.*;
-import com.owca.logistics.builder.ShipmentBuilder; // ✅ Add this import
+import com.owca.logistics.builder.ShipmentBuilder; // Add this import
 import com.owca.logistics.enums.ShipmentType;
-import com.owca.logistics.enums.ParcelSystemStatus; // ✅ Add this import
+import com.owca.logistics.enums.ParcelSystemStatus; // Add this import
 import com.owca.logistics.App;
 
-import java.util.Optional; // ✅ Add this import
-import java.util.List; // ✅ Add this import
-import java.util.ArrayList; // ✅ Add this import
+import java.util.Optional; // Add this import
+import java.util.List; // Add this import
+import java.util.ArrayList; // Add this import
 
 public class NewShipmentController {
     
@@ -52,7 +52,7 @@ public class NewShipmentController {
         // Setup form
         setupForm();
         
-        System.out.println("✅ NewShipmentController initialized");
+        System.out.println("NewShipmentController initialized");
     }
     
     private void initializeServices() {
@@ -66,7 +66,7 @@ public class NewShipmentController {
             IUserRepository userRepository = new UserRepository(userAdapter);
             IParcelRepository parcelRepository = new ParcelRepository(parcelAdapter);
             
-            // ✅ Create proper mock parcel service with correct interface implementation
+            // Create proper mock parcel service with correct interface implementation
             IParcelService parcelService = new IParcelService() {
                 @Override
                 public Parcel registerNewParcel(String parcelId, float p, float l, float t, String unit, float weight, String itemType) {
@@ -108,7 +108,7 @@ public class NewShipmentController {
             IAuthenticationService authService = AuthenticationService.getInstance(userRepository);
             shipmentService = new ShipmentService(shipmentRepository, parcelService, userRepository, authService);
         } catch (Exception e) {
-            System.err.println("❌ Failed to initialize services: " + e.getMessage());
+            System.err.println("Failed to initialize services: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -122,7 +122,7 @@ public class NewShipmentController {
         String autoResi = "SPX" + String.format("%05d", (int)(Math.random() * 100000));
         noResiField.setText(autoResi);
         
-        // ✅ Populate ComboBox items in controller instead of FXML
+        // Populate ComboBox items in controller instead of FXML
         typeComboBox.getItems().addAll("DOMESTIC", "INTERNATIONAL");
         
         // Listen to type changes
@@ -156,7 +156,7 @@ public class NewShipmentController {
                 customsData = new CustomsData(taxCode, taxDocPath);
             }
             
-            // ✅ Create shipment using builder with correct imports
+            // Create shipment using builder with correct imports
             ShipmentBuilder builder = new ShipmentBuilder(shipmentId)
                 .withNoResi(noResi)
                 .withDestinationAddress(destination)
@@ -178,7 +178,7 @@ public class NewShipmentController {
             handleBack();
             
         } catch (Exception e) {
-            System.err.println("❌ Failed to create shipment: " + e.getMessage());
+            System.err.println("Failed to create shipment: " + e.getMessage());
             e.printStackTrace();
             showAlert("Error", "Failed to create shipment: " + e.getMessage());
         }

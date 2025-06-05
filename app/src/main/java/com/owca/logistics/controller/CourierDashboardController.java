@@ -47,9 +47,9 @@ public class CourierDashboardController {
         AuthenticationService authService = ServiceRegistry.getAuthService();
         if (authService != null && authService.getCurrentUser() != null) {
             courierId = authService.getCurrentUser().getUserId();
-            System.out.println("✅ CourierDashboardController initialized with courier ID: " + courierId);
+            System.out.println("CourierDashboardController initialized with courier ID: " + courierId);
         } else {
-            System.err.println("❌ No authenticated user found");
+            System.err.println("No authenticated user found");
         }
         
         if (sidebarController != null) {
@@ -179,9 +179,9 @@ public class CourierDashboardController {
             List<Shipment> shipments = shipmentService.getShipmentsForCourierDashboard(courierId);
             shipmentList.addAll(shipments);
             
-            System.out.println("✅ Loaded " + shipments.size() + " shipments for courier");
+            System.out.println("Loaded " + shipments.size() + " shipments for courier");
         } catch (Exception e) {
-            System.err.println("❌ Failed to load shipments: " + e.getMessage());
+            System.err.println("Failed to load shipments: " + e.getMessage());
             e.printStackTrace();
             showAlert(Alert.AlertType.ERROR, "Error", "Failed to load shipments: " + e.getMessage());
         }
@@ -211,15 +211,15 @@ public class CourierDashboardController {
                 String cssPath = getClass().getResource("/css/dashboard.css").toExternalForm();
                 if (!scene.getStylesheets().contains(cssPath)) {
                     scene.getStylesheets().add(cssPath);
-                    System.out.println("✅ Dashboard CSS loaded successfully");
+                    System.out.println("Dashboard CSS loaded successfully");
                 }
             } else {
-                System.err.println("⚠️ Scene not ready yet, CSS will be loaded when scene is set");
+                System.err.println("Scene not ready yet, CSS will be loaded when scene is set");
             }
         } catch (NullPointerException e) {
-            System.err.println("❌ CSS file not found: /css/dashboard.css");
+            System.err.println("CSS file not found: /css/dashboard.css");
         } catch (Exception e) {
-            System.err.println("❌ Error loading CSS: " + e.getMessage());
+            System.err.println("Error loading CSS: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -234,10 +234,10 @@ public class CourierDashboardController {
                 String cssPath = getClass().getResource("/css/dashboard.css").toExternalForm();
                 if (!scene.getStylesheets().contains(cssPath)) {
                     scene.getStylesheets().add(cssPath);
-                    System.out.println("✅ Dashboard CSS applied manually");
+                    System.out.println("Dashboard CSS applied manually");
                 }
             } catch (Exception e) {
-                System.err.println("❌ Error applying CSS: " + e.getMessage());
+                System.err.println("Error applying CSS: " + e.getMessage());
             }
         }
     }

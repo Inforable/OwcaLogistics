@@ -16,7 +16,7 @@ public class ShipmentLog {
     @JsonProperty("message")
     private String message;
 
-    // ✅ Default constructor for Jackson/JAXB deserialization
+    // Default constructor for Jackson/JAXB deserialization
     public ShipmentLog() {
     }
 
@@ -58,7 +58,7 @@ public class ShipmentLog {
         this.message = message;
     }
 
-    // ✅ Getters with @JsonProperty annotations
+    // Getters with @JsonProperty annotations
     @JsonProperty("timestamp")
     public LocalDateTime getTimestamp() {
         return timestamp;
@@ -74,7 +74,7 @@ public class ShipmentLog {
         return message;
     }
 
-    // ✅ Setters with @JsonProperty annotations
+    // Setters with @JsonProperty annotations
     @JsonProperty("timestamp")
     public void setTimestamp(LocalDateTime timestamp) {
         this.timestamp = timestamp;

@@ -22,9 +22,9 @@ public class Parcel {
     private ParcelSystemStatus status;
     
     @JsonProperty("description")
-    private String description; // ✅ Add this field to match JSON
+    private String description; // Add this field to match JSON
 
-    // ✅ Default constructor for Jackson/JAXB deserialization
+    // Default constructor for Jackson/JAXB deserialization
     public Parcel() {
     }
 
@@ -41,7 +41,7 @@ public class Parcel {
         this.status = status;
     }
 
-    // ✅ Constructor with description (for JSON compatibility)
+    // Constructor with description (for JSON compatibility)
     public Parcel(String ID, String description, float weight, String itemType, ParcelSystemStatus status) {
         this.parcelID = ID;
         this.description = description;
@@ -50,7 +50,7 @@ public class Parcel {
         this.status = status;
     }
 
-    // ✅ Getters with @JsonProperty annotations
+    // Getters with @JsonProperty annotations
     @JsonProperty("ID")
     public String getID() {
         return parcelID;
@@ -81,7 +81,7 @@ public class Parcel {
         return description;
     }
 
-    // ✅ Setters with @JsonProperty annotations
+    // Setters with @JsonProperty annotations
     @JsonProperty("ID")
     public void setID(String ID) {
         this.parcelID = ID;
@@ -112,7 +112,7 @@ public class Parcel {
         this.description = description;
     }
 
-    // ✅ Utility methods
+    // Utility methods
     /**
      * Calculate volume if dimension is available
      */

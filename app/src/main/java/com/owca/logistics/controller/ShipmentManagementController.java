@@ -78,7 +78,7 @@ public class ShipmentManagementController {
         // Load data
         loadShipments();
         
-        System.out.println("✅ ShipmentManagementController initialized successfully");
+        System.out.println("ShipmentManagementController initialized successfully");
     }
     
     private void setupFilters() {
@@ -213,9 +213,9 @@ public class ShipmentManagementController {
             // Update statistics
             updateStatistics();
             
-            System.out.println("✅ Loaded " + shipments.size() + " shipments");
+            System.out.println("Loaded " + shipments.size() + " shipments");
         } catch (Exception e) {
-            System.err.println("❌ Failed to load shipments: " + e.getMessage());
+            System.err.println("Failed to load shipments: " + e.getMessage());
             e.printStackTrace();
             showAlert("Error", "Failed to load shipments: " + e.getMessage());
         }

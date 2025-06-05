@@ -15,12 +15,12 @@ public class InternationalShipment extends Shipment {
     @JsonProperty("customsData")
     private CustomsData customsData;
 
-    // ✅ Default constructor for Jackson/JAXB
+    // Default constructor for Jackson/JAXB
     public InternationalShipment() {
         super();
     }
 
-    // ✅ Constructor for creating new international shipment (includes noResi)
+    // Constructor for creating new international shipment (includes noResi)
     public InternationalShipment(String shipmentID, String noResi, String destAddress,
                                 String sender, String senderTelephone, String receiver, String receiverTelephone,
                                 CustomsData customsData) {
@@ -33,7 +33,7 @@ public class InternationalShipment extends Shipment {
         this.customsData = customsData;
     }
 
-    // ✅ Constructor without customs data (will be set later)
+    // Constructor without customs data (will be set later)
     public InternationalShipment(String shipmentID, String noResi, String destAddress,
                                 String sender, String senderTelephone, String receiver, String receiverTelephone) {
         super(shipmentID, noResi, destAddress, ShipmentType.INTERNATIONAL,
@@ -41,7 +41,7 @@ public class InternationalShipment extends Shipment {
         this.customsData = null; // Will be set later
     }
 
-    // ✅ Constructor for data store reconstitution (includes noResi)
+    // Constructor for data store reconstitution (includes noResi)
     public InternationalShipment(String shipmentID, String noResi, String destAddress, ShipmentType type, ShipmentStatus status,
                                 LocalDateTime createdDate, LocalDateTime latestUpdatedDate, List<ShipmentLog> log,
                                 String sender, String senderTelephone, String receiver, String receiverTelephone,
@@ -60,7 +60,7 @@ public class InternationalShipment extends Shipment {
         }
     }
 
-    // ✅ Getter and setter for customs data
+    // Getter and setter for customs data
     @JsonProperty("customsData")
     public CustomsData getCustomsData() {
         return customsData;
@@ -95,7 +95,7 @@ public class InternationalShipment extends Shipment {
     }
 
     /**
-     * ✅ Check if customs data exists (simplified version)
+     * Check if customs data exists (simplified version)
      */
     public boolean hasCompleteCustomsData() {
         return customsData != null;

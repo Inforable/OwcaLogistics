@@ -55,19 +55,19 @@ public class AuthenticationService implements IAuthenticationService {
         Optional<User> userOpt = userRepository.findByFullname(fullname);
         if (userOpt.isPresent()) {
             User user = userOpt.get();
-            System.out.println("✅ Found user: " + user.getFullname() + " (Type: " + user.getClass().getSimpleName() + ")");
+            System.out.println("Found user: " + user.getFullname() + " (Type: " + user.getClass().getSimpleName() + ")");
             
             if (user instanceof Courier && user.isActive()) {
                 this.currentUser = user;
                 user.setLastLogin(LocalDateTime.now());
                 userRepository.save(user);
-                System.out.println("✅ Courier login successful!");
+                System.out.println("Courier login successful!");
                 return true;
             } else {
-                System.out.println("❌ User is not an active courier");
+                System.out.println("User is not an active courier");
             }
         } else {
-            System.out.println("❌ No user found with fullname: '" + fullname + "'");
+            System.out.println("No user found with fullname: '" + fullname + "'");
             
             // Debug: Print all available users
             System.out.println("📋 Available users:");

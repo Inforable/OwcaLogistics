@@ -1,6 +1,8 @@
 package com.owca.logistics.controller;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.fxml.FXMLLoader;
@@ -33,11 +35,35 @@ public class AdminDashboardController implements NavigationController {
             sidebarController.setOnNavigationSelected(this::handleSidebarNavigation);
         }
         
-        System.out.println("✅ Admin Dashboard initialized successfully");
+        // Load CSS after scene is fully initialized
+        Platform.runLater(this::loadDashboardCSS);
+        
+        System.out.println("Admin Dashboard initialized successfully");
     }
     
     /**
-     * ✅ Handle navigation from sidebar
+     * Load dashboard CSS
+     */
+    private void loadDashboardCSS() {
+        try {
+            Scene scene = contentArea.getScene();
+            if (scene != null) {
+                String cssPath = getClass().getResource("/css/dashboard.css").toExternalForm();
+                if (!scene.getStylesheets().contains(cssPath)) {
+                    scene.getStylesheets().add(cssPath);
+                    System.out.println("Dashboard CSS loaded successfully");
+                }
+            } else {
+                System.err.println("Scene not available yet for CSS loading");
+            }
+        } catch (Exception e) {
+            System.err.println("Failed to load dashboard CSS: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+    
+    /**
+     * Handle navigation from sidebar
      * This method is called when a sidebar button is clicked
      */
     private void handleSidebarNavigation(String navItem) {
@@ -65,8 +91,11 @@ public class AdminDashboardController implements NavigationController {
             case "Notifications":
                 showNotifications();
                 break;
+            case "Settings":
+                showSettings();
+                break;
             default:
-                System.err.println("⚠️ Unknown navigation item: " + navItem);
+                System.err.println("Unknown navigation item: " + navItem);
                 showDefaultContent();
         }
     }
@@ -79,7 +108,7 @@ public class AdminDashboardController implements NavigationController {
     }
     
     /**
-     * ✅ Load Shipment Management content into the content area
+     * Load Shipment Management content into the content area
      */
     private void showShipmentManagementContent() {
         try {
@@ -87,7 +116,7 @@ public class AdminDashboardController implements NavigationController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ShipmentManagementContent.fxml"));
             Node shipmentContent = loader.load();
             
-            // ✅ Get controller and set navigation reference
+            // Get controller and set navigation reference
             currentShipmentController = loader.getController();
             currentShipmentController.setNavigationController(this);
             
@@ -95,16 +124,16 @@ public class AdminDashboardController implements NavigationController {
             contentArea.getChildren().clear();
             contentArea.getChildren().add(shipmentContent);
             
-            System.out.println("✅ Shipment Management content loaded");
+            System.out.println("Shipment Management content loaded");
         } catch (IOException e) {
-            System.err.println("❌ Failed to load Shipment Management content: " + e.getMessage());
+            System.err.println("Failed to load Shipment Management content: " + e.getMessage());
             e.printStackTrace();
             showAlert("Error", "Failed to load Shipment Management");
         }
     }
     
     /**
-     * ✅ Navigate to shipment details (implements NavigationController)
+     * Navigate to shipment details (implements NavigationController)
      */
     @Override
     public void showShipmentDetails(Shipment shipment) {
@@ -112,7 +141,7 @@ public class AdminDashboardController implements NavigationController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ShipmentDetailContent.fxml"));
             Node detailContent = loader.load();
             
-            // ✅ Get controller and set shipment data
+            // Get controller and set shipment data
             ShipmentDetailContentController detailController = loader.getController();
             detailController.setShipment(shipment);
             detailController.setNavigationController(this);
@@ -121,16 +150,16 @@ public class AdminDashboardController implements NavigationController {
             contentArea.getChildren().clear();
             contentArea.getChildren().add(detailContent);
             
-            System.out.println("✅ Shipment Detail content loaded for: " + shipment.getShipmentID());
+            System.out.println("Shipment Detail content loaded for: " + shipment.getShipmentID());
         } catch (IOException e) {
-            System.err.println("❌ Failed to load Shipment Detail content: " + e.getMessage());
+            System.err.println("Failed to load Shipment Detail content: " + e.getMessage());
             e.printStackTrace();
             showAlert("Error", "Failed to load Shipment Details");
         }
     }
     
     /**
-     * ✅ Navigate back to shipment management (implements NavigationController)
+     * Navigate back to shipment management (implements NavigationController)
      */
     @Override
     public void showShipmentManagement() {
@@ -160,6 +189,26 @@ public class AdminDashboardController implements NavigationController {
     private void showNotifications() {
         // TODO: Implement notifications content loading
         showAlert("Coming Soon", "Notifications will be available soon!");
+    }
+
+    private void showSettings() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/SettingsView.fxml"));
+            Node settingsView = loader.load();
+            
+            // Get controller and set navigation reference
+            SettingsController settingsController = loader.getController();
+            
+            // Replace content area
+            contentArea.getChildren().clear();
+            contentArea.getChildren().add(settingsView);
+            
+            System.out.println("Settings view loaded");
+        } catch (IOException e) {
+            System.err.println("Failed to load Settings view: " + e.getMessage());
+            e.printStackTrace();
+            showAlert("Error", "Failed to load Settings");
+        }
     }
     
     private void showAlert(String title, String message) {

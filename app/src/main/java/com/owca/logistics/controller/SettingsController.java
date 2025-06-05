@@ -1,7 +1,378 @@
 package com.owca.logistics.controller;
 
+import com.owca.logistics.config.ServiceRegistry;
+import com.owca.logistics.enums.DataStoreFormat;
+import com.owca.logistics.enums.UserRole;
+import com.owca.logistics.exception.OperationNotAllowedException;
+import com.owca.logistics.model.AppSettings;
+import com.owca.logistics.model.User;
+import com.owca.logistics.service.AuthenticationService;
+import com.owca.logistics.service.SettingsService;
+
+import javafx.application.Platform;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.BorderPane;
+import javafx.stage.DirectoryChooser;
+import javafx.stage.FileChooser;
+import javafx.stage.FileChooser.ExtensionFilter;
+import javafx.stage.Stage;
+
+import java.io.File;
+import java.util.List;
 
 public class SettingsController {
-    // Settings controller implementation
+
+    @FXML private BorderPane root;
+    
+    // UI Components
+    @FXML private TextField dataStorePathField;
+    @FXML private ComboBox<DataStoreFormat> dataFormatComboBox;
+    @FXML private TextField pluginPathField;
+    @FXML private ListView<String> pluginsListView;
+    @FXML private Button pathUpdateButton;
+    @FXML private Button formatUpdateButton;
+    @FXML private Button addPluginButton;
+    @FXML private Button removePluginButton;
+    
+    // System info labels
+    @FXML private Label javaVersionLabel;
+    @FXML private Label userDirLabel;
+    @FXML private Label currentUserLabel;
+    @FXML private Label userRoleLabel;
+    
+    // Services
+    private SettingsService settingsService;
+    private AuthenticationService authService;
+    private AppSettings currentSettings;
+    private UserRole currentUserRole;
+    
+    @FXML
+    private void initialize() {
+        // Get services
+        initializeServices();
+        
+        // Setup UI components
+        setupDataFormatComboBox();
+        
+        // Load initial settings
+        loadSettings();
+        
+        // Load system info
+        loadSystemInfo();
+        
+        // Apply role-based access restrictions
+        applyRoleBasedAccess();
+        
+        // Load CSS after scene is fully initialized
+        Platform.runLater(this::loadSettingsCSS);
+        
+        System.out.println("Settings controller initialized");
+    }
+    
+    private void initializeServices() {
+        try {
+            // Get authentication service
+            authService = ServiceRegistry.getAuthService();
+            
+            // Get settings service - we need to check if it's available in the registry
+            // If not available (which is likely since it's not in ServiceRegistry), create one
+            settingsService = ServiceRegistry.getSettingsService();
+            
+        } catch (Exception e) {
+            System.err.println("Failed to initialize services: " + e.getMessage());
+            e.printStackTrace();
+            showAlert(Alert.AlertType.ERROR, "Error", "Failed to initialize services: " + e.getMessage());
+        }
+    }
+    
+    private void setupDataFormatComboBox() {
+        dataFormatComboBox.getItems().setAll(DataStoreFormat.values());
+    }
+    
+    private void loadSettings() {
+        try {
+            // Get current settings
+            currentSettings = settingsService.getAppSettings();
+            
+            // Apply to UI
+            dataStorePathField.setText(currentSettings.getDataStorePath());
+            dataFormatComboBox.setValue(currentSettings.getDataStoreFormat());
+            
+            // Load plugins
+            loadPluginsList();
+            
+        } catch (Exception e) {
+            System.err.println("Failed to load settings: " + e.getMessage());
+            e.printStackTrace();
+            showAlert(Alert.AlertType.ERROR, "Error", "Failed to load settings: " + e.getMessage());
+        }
+    }
+    
+    private void loadPluginsList() {
+        try {
+            List<String> plugins = settingsService.getActivePluginPaths();
+            ObservableList<String> observablePlugins = FXCollections.observableArrayList(plugins);
+            pluginsListView.setItems(observablePlugins);
+        } catch (Exception e) {
+            System.err.println("Failed to load plugins list: " + e.getMessage());
+        }
+    }
+    
+    private void loadSystemInfo() {
+        try {
+            javaVersionLabel.setText(System.getProperty("java.version"));
+            userDirLabel.setText(System.getProperty("user.dir"));
+            
+            // Get current user info
+            if (authService != null && authService.isAuthenticated()) {
+                User currentUser = authService.getCurrentUser();
+                currentUserLabel.setText(currentUser.getFullname());
+                
+                currentUserRole = authService.getCurrentUserRole();
+                userRoleLabel.setText(currentUserRole.toString());
+            } else {
+                currentUserLabel.setText("Not authenticated");
+                userRoleLabel.setText("N/A");
+                currentUserRole = null;
+            }
+        } catch (Exception e) {
+            System.err.println("Failed to load system info: " + e.getMessage());
+        }
+    }
+    
+    private void applyRoleBasedAccess() {
+        boolean isAdmin = currentUserRole == UserRole.ADMIN;
+        
+        // Only admin can update data store settings
+        pathUpdateButton.setDisable(!isAdmin);
+        formatUpdateButton.setDisable(!isAdmin);
+        dataStorePathField.setDisable(!isAdmin);
+        dataFormatComboBox.setDisable(!isAdmin);
+        
+        // Only admin can manage plugins
+        pluginPathField.setDisable(!isAdmin);
+        addPluginButton.setDisable(!isAdmin);
+        removePluginButton.setDisable(!isAdmin);
+        
+        if (!isAdmin) {
+            pluginsListView.setDisable(true);
+            pluginsListView.setOpacity(0.7);
+        }
+    }
+    
+    @FXML
+    private void updateDataStorePath() {
+        try {
+            // Show directory chooser
+            DirectoryChooser dirChooser = new DirectoryChooser();
+            dirChooser.setTitle("Select Data Store Directory");
+            
+            // Set initial directory to current data store path if possible
+            String currentPath = dataStorePathField.getText();
+            if (currentPath != null && !currentPath.isEmpty()) {
+                File initialDir = new File(currentPath);
+                if (initialDir.exists() && initialDir.isDirectory()) {
+                    dirChooser.setInitialDirectory(initialDir);
+                }
+            }
+            
+            // Show dialog
+            Stage stage = (Stage) root.getScene().getWindow();
+            File selectedDir = dirChooser.showDialog(stage);
+            
+            if (selectedDir != null) {
+                String newPath = selectedDir.getAbsolutePath();
+                
+                // Update path in service
+                settingsService.updateDataStorePath(newPath);
+                
+                // Update UI
+                dataStorePathField.setText(newPath);
+                
+                showAlert(Alert.AlertType.INFORMATION, "Success", 
+                    "Data store path updated successfully. Changes will take effect after restart.");
+            }
+        } catch (OperationNotAllowedException e) {
+            showAlert(Alert.AlertType.ERROR, "Access Denied", 
+                "Only administrators can update data store path.");
+        } catch (Exception e) {
+            System.err.println("Failed to update data store path: " + e.getMessage());
+            e.printStackTrace();
+            showAlert(Alert.AlertType.ERROR, "Error", 
+                "Failed to update data store path: " + e.getMessage());
+        }
+    }
+    
+    @FXML
+    private void updateDataStoreFormat() {
+        try {
+            DataStoreFormat selectedFormat = dataFormatComboBox.getValue();
+            
+            if (selectedFormat != null) {
+                // Update format in service
+                settingsService.updateDataStoreFormat(selectedFormat);
+                
+                showAlert(Alert.AlertType.INFORMATION, "Success", 
+                    "Data store format updated successfully. Changes will take effect after restart.");
+            } else {
+                showAlert(Alert.AlertType.WARNING, "Warning", 
+                    "Please select a data format.");
+            }
+        } catch (OperationNotAllowedException e) {
+            showAlert(Alert.AlertType.ERROR, "Access Denied", 
+                "Only administrators can update data store format.");
+        } catch (Exception e) {
+            System.err.println("Failed to update data store format: " + e.getMessage());
+            e.printStackTrace();
+            showAlert(Alert.AlertType.ERROR, "Error", 
+                "Failed to update data store format: " + e.getMessage());
+        }
+    }
+    
+    @FXML
+    private void addPluginPath() {
+        try {
+            String pluginPath = pluginPathField.getText().trim();
+            
+            // If text field is empty, show file chooser
+            if (pluginPath.isEmpty()) {
+                FileChooser fileChooser = new FileChooser();
+                fileChooser.setTitle("Select Plugin JAR File");
+                fileChooser.getExtensionFilters().add(
+                    new ExtensionFilter("JAR Files", "*.jar")
+                );
+                
+                Stage stage = (Stage) root.getScene().getWindow();
+                File selectedFile = fileChooser.showOpenDialog(stage);
+                
+                if (selectedFile != null) {
+                    pluginPath = selectedFile.getAbsolutePath();
+                    pluginPathField.setText(pluginPath);
+                } else {
+                    // User cancelled the file chooser
+                    return;
+                }
+            }
+            
+            // Add plugin path
+            settingsService.addActivePluginPath(pluginPath);
+            
+            // Refresh plugins list
+            loadPluginsList();
+            
+            // Clear the text field
+            pluginPathField.clear();
+            
+            showAlert(Alert.AlertType.INFORMATION, "Success", 
+                "Plugin added successfully. It will be loaded on next application restart.");
+            
+        } catch (OperationNotAllowedException e) {
+            showAlert(Alert.AlertType.ERROR, "Access Denied", 
+                "Only administrators can add plugins.");
+        } catch (Exception e) {
+            System.err.println("Failed to add plugin: " + e.getMessage());
+            e.printStackTrace();
+            showAlert(Alert.AlertType.ERROR, "Error", 
+                "Failed to add plugin: " + e.getMessage());
+        }
+    }
+    
+    @FXML
+    private void removePluginPath() {
+        try {
+            String selectedPlugin = pluginsListView.getSelectionModel().getSelectedItem();
+            
+            if (selectedPlugin != null) {
+                // Show confirmation dialog
+                Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
+                confirmation.setTitle("Confirm Removal");
+                confirmation.setHeaderText("Remove Plugin");
+                confirmation.setContentText("Are you sure you want to remove the selected plugin?\n" + selectedPlugin);
+                
+                ButtonType result = confirmation.showAndWait().orElse(ButtonType.CANCEL);
+                
+                if (result == ButtonType.OK) {
+                    // Remove plugin
+                    settingsService.removeActivePluginPath(selectedPlugin);
+                    
+                    // Refresh plugins list
+                    loadPluginsList();
+                    
+                    showAlert(Alert.AlertType.INFORMATION, "Success", 
+                        "Plugin removed successfully.");
+                }
+            } else {
+                showAlert(Alert.AlertType.WARNING, "Warning", 
+                    "Please select a plugin to remove.");
+            }
+        } catch (OperationNotAllowedException e) {
+            showAlert(Alert.AlertType.ERROR, "Access Denied", 
+                "Only administrators can remove plugins.");
+        } catch (Exception e) {
+            System.err.println("Failed to remove plugin: " + e.getMessage());
+            e.printStackTrace();
+            showAlert(Alert.AlertType.ERROR, "Error", 
+                "Failed to remove plugin: " + e.getMessage());
+        }
+    }
+    
+    @FXML
+    private void refreshSettings() {
+        try {
+            // Refresh settings from repository
+            settingsService.refreshSettings();
+            
+            // Reload settings to UI
+            loadSettings();
+            
+            showAlert(Alert.AlertType.INFORMATION, "Success", 
+                "Settings refreshed successfully.");
+        } catch (Exception e) {
+            System.err.println("Failed to refresh settings: " + e.getMessage());
+            e.printStackTrace();
+            showAlert(Alert.AlertType.ERROR, "Error", 
+                "Failed to refresh settings: " + e.getMessage());
+        }
+    }
+    
+    private void loadSettingsCSS() {
+        try {
+            Scene scene = root.getScene();
+            if (scene != null) {
+                // Add dashboard CSS for consistent styling
+                String dashboardCssPath = getClass().getResource("/css/dashboard.css").toExternalForm();
+                if (!scene.getStylesheets().contains(dashboardCssPath)) {
+                    scene.getStylesheets().add(dashboardCssPath);
+                    System.out.println("Dashboard CSS loaded successfully");
+                }
+                
+                // Add settings-specific CSS if available
+                try {
+                    String settingsCssPath = getClass().getResource("/css/settings.css").toExternalForm();
+                    if (!scene.getStylesheets().contains(settingsCssPath)) {
+                        scene.getStylesheets().add(settingsCssPath);
+                        System.out.println("Settings CSS loaded successfully");
+                    }
+                } catch (Exception e) {
+                    // Settings CSS not mandatory
+                    System.out.println("No settings-specific CSS found, using dashboard CSS only");
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("Failed to load CSS: " + e.getMessage());
+        }
+    }
+    
+    private void showAlert(Alert.AlertType type, String title, String message) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
 }

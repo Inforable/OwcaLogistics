@@ -37,9 +37,9 @@ public class CSSLoader {
             if (cssUrl != null) {
                 CSS_CACHE.put(cssPath, cssUrl.toExternalForm());
                 cachedCount++;
-                System.out.println("   ✅ Cached: " + cssPath);
+                System.out.println("   Cached: " + cssPath);
             } else {
-                System.out.println("  ⚠️  Not found: " + cssPath);
+                System.out.println("   Not found: " + cssPath);
             }
         }
 
