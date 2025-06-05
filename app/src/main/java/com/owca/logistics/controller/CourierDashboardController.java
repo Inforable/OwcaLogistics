@@ -1,17 +1,11 @@
 package com.owca.logistics.controller;
 
-import com.owca.logistics.component.HeaderController;
+import com.owca.logistics.config.ServiceRegistry;
 import com.owca.logistics.component.SidebarController;
 import com.owca.logistics.enums.ShipmentStatus;
 import com.owca.logistics.model.Shipment;
-import com.owca.logistics.repository.IShipmentRepository;
-import com.owca.logistics.repository.ShipmentRepository;
-import com.owca.logistics.datastore.IDataStoreAdapter;
-import com.owca.logistics.datastore.JsonDataStoreAdapter;
-import com.owca.logistics.repository.IUserRepository;
 import com.owca.logistics.service.AuthenticationService;
 import com.owca.logistics.service.IShipmentService;
-import com.owca.logistics.service.ShipmentService;
 
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
@@ -30,7 +24,6 @@ import java.util.Optional;
 public class CourierDashboardController {
     
     @FXML private BorderPane root;
-    @FXML private HeaderController headerController;
     @FXML private SidebarController sidebarController;
     
     // Table components
@@ -44,14 +37,20 @@ public class CourierDashboardController {
     private IShipmentService shipmentService;
     private ObservableList<Shipment> shipmentList = FXCollections.observableArrayList();
     private String courierId;
-
-    private ShipmentRepository shipmentRepository;
-
     
     @FXML
     private void initialize() {
-        // Initialize services
-        initializeServices();
+        // Get services from registry instead of creating new ones
+        shipmentService = ServiceRegistry.getShipmentService();
+        
+        // Get current courier ID from authentication service
+        AuthenticationService authService = ServiceRegistry.getAuthService();
+        if (authService != null && authService.getCurrentUser() != null) {
+            courierId = authService.getCurrentUser().getUserId();
+            System.out.println("✅ CourierDashboardController initialized with courier ID: " + courierId);
+        } else {
+            System.err.println("❌ No authenticated user found");
+        }
         
         if (sidebarController != null) {
             sidebarController.setSidebarTitle("Courier Panel");
@@ -67,32 +66,10 @@ public class CourierDashboardController {
         Platform.runLater(this::loadDashboardCSS);
     }
     
-    private void initializeServices() {
-        try {
-            // Get current courier ID from authentication service
-            courierId = AuthenticationService.getInstance(null).getCurrentUser().getUserId();
-            
-            if (courierId == null || courierId.isEmpty()) {
-                throw new IllegalStateException("Courier ID is not set. Please log in first.");
-            }
-
-            IDataStoreAdapter<Shipment> shipmentDataStore = new JsonDataStoreAdapter<>();
-            shipmentRepository = new ShipmentRepository(shipmentDataStore);
-            // Initialize shipment service
-            shipmentService = new ShipmentService(shipmentRepository);
-            
-            System.out.println("✅ Services initialized with courier ID: " + courierId);
-        } catch (Exception e) {
-            System.err.println("❌ Failed to initialize services: " + e.getMessage());
-            e.printStackTrace();
-            showAlert("Error", "Failed to initialize services: " + e.getMessage());
-        }
-    }
-    
     private void setupTableColumns() {
         // Setup basic columns
         trackingNumberColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getShipmentID()));
-        receiverColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getReceiverName()));
+        receiverColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getReceiver()));
         addressColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDestAddress()));
         statusColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus().getDisplayName()));
         

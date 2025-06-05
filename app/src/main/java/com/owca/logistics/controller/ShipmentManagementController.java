@@ -8,36 +8,20 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
 import javafx.util.Callback;
 
+import com.owca.logistics.config.ServiceRegistry;
 import com.owca.logistics.component.HeaderController;
-import com.owca.logistics.datastore.IDataStoreAdapter;
-import com.owca.logistics.datastore.JsonDataStoreAdapter;
 import com.owca.logistics.model.Shipment;
 import com.owca.logistics.model.User;
-import com.owca.logistics.model.Parcel;
-import com.owca.logistics.repository.IShipmentRepository;
-import com.owca.logistics.repository.ShipmentRepository;
 import com.owca.logistics.repository.IUserRepository;
-import com.owca.logistics.repository.UserRepository;
-import com.owca.logistics.repository.IParcelRepository;
-import com.owca.logistics.repository.ParcelRepository;
 import com.owca.logistics.service.IShipmentService;
-import com.owca.logistics.service.ShipmentService;
-import com.owca.logistics.service.IParcelService;
-import com.owca.logistics.service.ParcelService;
-import com.owca.logistics.service.IAuthenticationService;
-import com.owca.logistics.service.AuthenticationService;
 import com.owca.logistics.enums.ShipmentStatus;
-import com.owca.logistics.enums.ShipmentType;
 import com.owca.logistics.config.FXMLSceneManager;
 import com.owca.logistics.App;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.function.Predicate;
 
 public class ShipmentManagementController {
     
@@ -83,8 +67,9 @@ public class ShipmentManagementController {
             headerController.setDashboardTitle("📦 Shipment Management");
         }
         
-        // Initialize services
-        initializeServices();
+        // Get services from registry
+        shipmentService = ServiceRegistry.getShipmentService();
+        userRepository = ServiceRegistry.getUserRepository();
         
         // Setup UI components
         setupFilters();
@@ -94,32 +79,6 @@ public class ShipmentManagementController {
         loadShipments();
         
         System.out.println("✅ ShipmentManagementController initialized successfully");
-    }
-    
-    private void initializeServices() {
-        try {
-            // Initialize data adapters
-            IDataStoreAdapter<Shipment> shipmentAdapter = new JsonDataStoreAdapter<>();
-            IDataStoreAdapter<User> userAdapter = new JsonDataStoreAdapter<>();
-            IDataStoreAdapter<Parcel> parcelAdapter = new JsonDataStoreAdapter<>();
-            
-            // Initialize repositories
-            IShipmentRepository shipmentRepository = new ShipmentRepository(shipmentAdapter);
-            userRepository = new UserRepository(userAdapter);
-            IParcelRepository parcelRepository = new ParcelRepository(parcelAdapter);
-            
-            // ✅ Initialize services with proper dependencies
-            IParcelService parcelService = new ParcelService(parcelRepository);
-            IAuthenticationService authService = AuthenticationService.getInstance(userRepository);
-            
-            // ✅ Initialize shipment service with all 4 required parameters
-            shipmentService = new ShipmentService(shipmentRepository, parcelService, userRepository, authService);
-            
-            System.out.println("✅ Services initialized successfully");
-        } catch (Exception e) {
-            System.err.println("❌ Failed to initialize services: " + e.getMessage());
-            e.printStackTrace();
-        }
     }
     
     private void setupFilters() {
