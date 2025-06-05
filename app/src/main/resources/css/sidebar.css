@@ -77,3 +77,52 @@
     -fx-max-height: 32px;
     -fx-alignment: center;
 }
+
+/* User menu styling */
+.context-menu {
+    -fx-background-color: white;
+    -fx-background-radius: 4px;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 4px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 3);
+}
+
+.menu-item {
+    -fx-padding: 8px 16px;
+}
+
+.menu-item:hover {
+    -fx-background-color: #f5f5f5;
+}
+
+.menu-item .label {
+    -fx-font-size: 13px;
+}
+
+.separator .line {
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 0.5px;
+}
+
+/* Confirmation dialog styling */
+.confirmation-dialog {
+    -fx-background-color: white;
+}
+
+.confirmation-dialog .header-panel {
+    -fx-background-color: #f5f5f5;
+}
+
+.confirmation-dialog .button-bar .button {
+    -fx-background-radius: 4px;
+    -fx-padding: 6px 12px;
+}
+
+.confirmation-dialog .button-bar .button:default {
+    -fx-background-color: #f44336;
+    -fx-text-fill: white;
+}
+
+.confirmation-dialog .button-bar .button:default:hover {
+    -fx-background-color: #e53935;
+}

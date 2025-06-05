@@ -10,6 +10,13 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.SeparatorMenuItem;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.DialogPane;
+import javafx.scene.Node;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -161,7 +168,55 @@ public class SidebarController {
 
     @FXML
     private void handleUserInfoClick(MouseEvent event) {
-        System.out.println("User info clicked!");
+        // Create a context menu for user options
+        ContextMenu userMenu = new ContextMenu();
+        
+        // Create menu items
+        MenuItem profileMenuItem = new MenuItem("View Profile");
+        profileMenuItem.setGraphic(createMenuIcon("/images/user.png"));
+        profileMenuItem.setOnAction(e -> showProfile());
+        
+        MenuItem logoutMenuItem = new MenuItem("Logout");
+        logoutMenuItem.setGraphic(createMenuIcon("/images/log-out.png"));
+        logoutMenuItem.setOnAction(e -> confirmLogout());
+        
+        // Add menu items to context menu
+        userMenu.getItems().addAll(profileMenuItem, new SeparatorMenuItem(), logoutMenuItem);
+        
+        // Show the context menu at the mouse position
+        userMenu.show(((Node)event.getSource()).getScene().getWindow(), 
+                     event.getScreenX(), event.getScreenY());
+    }
+
+    private ImageView createMenuIcon(String path) {
+        ImageView icon = new ImageView(new Image(getClass().getResourceAsStream(path)));
+        icon.setFitHeight(16);
+        icon.setFitWidth(16);
+        return icon;
+    }
+
+    private void showProfile() {
+        // This would show the user profile screen
+        System.out.println("View profile clicked!");
+        // For now, we'll just print a message
+    }
+
+    private void confirmLogout() {
+        // Create confirmation dialog
+        Alert confirmDialog = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmDialog.setTitle("Logout Confirmation");
+        confirmDialog.setHeaderText("Are you sure you want to logout?");
+        confirmDialog.setContentText("You will need to login again to access the system.");
+        
+        // Add styling to the dialog
+        DialogPane dialogPane = confirmDialog.getDialogPane();
+        dialogPane.getStylesheets().add(getClass().getResource("/css/dialogs.css").toExternalForm());
+        dialogPane.getStyleClass().add("confirmation-dialog");
+        
+        // Show dialog and wait for response
+        confirmDialog.showAndWait()
+            .filter(response -> response == ButtonType.OK)
+            .ifPresent(response -> handleLogout());
     }
 
     // Public method to allow parent controller to set a callback
