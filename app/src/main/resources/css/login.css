@@ -41,34 +41,34 @@
   -fx-wrap-text: true;
 }
 
-/* ✅ Enhanced Login Cards with Better Card Styling */
+/* Enhanced Login Cards with Better Card Styling */
 .cards-container {
   -fx-spacing: 32;
 }
 
 .login-card {
   -fx-background-color: #ffffff;
-  -fx-background-radius: 16; /* ✅ Larger radius for more modern look */
+  -fx-background-radius: 16; /* Larger radius for more modern look */
   -fx-padding: 40 32 40 32;
   -fx-spacing: 20;
   -fx-pref-width: 400;
   -fx-min-height: 450;
-  /* ✅ Enhanced shadow for better card depth */
+  /* Enhanced shadow for better card depth */
   -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 20, 0, 0, 4);
   -fx-cursor: hand;
-  /* ✅ More prominent border */
+  /* More prominent border */
   -fx-border-color: #e1e5e9;
   -fx-border-width: 1;
   -fx-border-radius: 16;
 }
 
 .login-card:hover {
-  /* ✅ Much stronger hover effect for card elevation */
+  /* Much stronger hover effect for card elevation */
   -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 30, 0, 0, 8);
-  -fx-scale-x: 1.02; /* ✅ Slightly more scale */
+  -fx-scale-x: 1.02; /* Slightly more scale */
   -fx-scale-y: 1.02;
   -fx-border-color: #cbd0d5;
-  /* ✅ Add slight background tint on hover */
+  /* Add slight background tint on hover */
   -fx-background-color: #fdfdfd;
 }
 
@@ -80,14 +80,14 @@
 .card-icon {
   -fx-fit-width: 48;
   -fx-fit-height: 48;
-  /* ✅ Add subtle shadow to icons */
+  /* Add subtle shadow to icons */
   -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 1);
 }
 
 .card-title {
   -fx-font-size: 28;
   -fx-font-weight: bold;
-  -fx-text-fill: #2c3e50; /* ✅ Slightly darker for better contrast */
+  -fx-text-fill: #2c3e50; /* Slightly darker for better contrast */
 }
 
 .card-description {
@@ -99,9 +99,9 @@
 }
 
 .card-features {
-  -fx-spacing: 12; /* ✅ More spacing between features */
+  -fx-spacing: 12; /* More spacing between features */
   -fx-alignment: center-left;
-  /* ✅ Add subtle background for features section */
+  /* Add subtle background for features section */
   -fx-background-radius: 8;
   -fx-padding: 16 20 16 20;
 }
@@ -114,25 +114,25 @@
 .card-button {
   -fx-font-size: 16;
   -fx-font-weight: bold;
-  -fx-padding: 16 32 16 32; /* ✅ Larger padding for better button presence */
-  -fx-background-radius: 10; /* ✅ Slightly larger radius */
+  -fx-padding: 16 32 16 32; /* Larger padding for better button presence */
+  -fx-background-radius: 10; /* Slightly larger radius */
   -fx-cursor: hand;
-  /* ✅ Add shadow to buttons */
+  /* Add shadow to buttons */
   -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 1);
 }
 
-/* ✅ Enhanced Admin Card with Better Accent */
+/* Enhanced Admin Card with Better Accent */
 .admin-card {
   -fx-background-color: #ffffff;
   -fx-border-color: #007bff;
-  -fx-border-width: 0 0 4 0; /* ✅ Thicker bottom border */
+  -fx-border-width: 0 0 4 0; /* Thicker bottom border */
   -fx-border-radius: 16;
 }
 
 .admin-card:hover {
   -fx-background-color: #f8fbff;
   -fx-border-color: #0056b3;
-  /* ✅ Add subtle blue glow on hover */
+  /* Add subtle blue glow on hover */
   -fx-effect: dropshadow(gaussian, rgba(0, 123, 255, 0.2), 30, 0, 0, 8);
 }
 
@@ -143,22 +143,22 @@
 
 .admin-button:hover {
   -fx-background-color: #0056b3;
-  /* ✅ Enhanced button shadow on hover */
+  /* Enhanced button shadow on hover */
   -fx-effect: dropshadow(gaussian, rgba(0, 123, 255, 0.4), 8, 0, 0, 2);
 }
 
-/* ✅ Enhanced Courier Card with Better Accent */
+/* Enhanced Courier Card with Better Accent */
 .courier-card {
   -fx-background-color: #ffffff;
   -fx-border-color: #28a745;
-  -fx-border-width: 0 0 4 0; /* ✅ Thicker bottom border */
+  -fx-border-width: 0 0 4 0; /* Thicker bottom border */
   -fx-border-radius: 16;
 }
 
 .courier-card:hover {
   -fx-background-color: #f8fff9;
   -fx-border-color: #1e7e34;
-  /* ✅ Add subtle green glow on hover */
+  /* Add subtle green glow on hover */
   -fx-effect: dropshadow(gaussian, rgba(40, 167, 69, 0.2), 30, 0, 0, 8);
 }
 
@@ -169,7 +169,7 @@
 
 .courier-button:hover {
   -fx-background-color: #1e7e34;
-  /* ✅ Enhanced button shadow on hover */
+  /* Enhanced button shadow on hover */
   -fx-effect: dropshadow(gaussian, rgba(40, 167, 69, 0.4), 8, 0, 0, 2);
 }
 
@@ -180,11 +180,11 @@
 
 .form-card {
   -fx-background-color: #ffffff;
-  -fx-background-radius: 16; /* ✅ Match card radius */
+  -fx-background-radius: 16; /* Match card radius */
   -fx-padding: 48;
   -fx-spacing: 20;
   -fx-max-width: 450;
-  /* ✅ Same enhanced shadow as selection cards */
+  /* Same enhanced shadow as selection cards */
   -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 20, 0, 0, 4);
   -fx-border-color: #e1e5e9;
   -fx-border-width: 1;
@@ -199,14 +199,14 @@
 .form-icon {
   -fx-fit-width: 40;
   -fx-fit-height: 40;
-  /* ✅ Add shadow to form icons too */
+  /* Add shadow to form icons too */
   -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 1);
 }
 
 .form-title {
   -fx-font-size: 32;
   -fx-font-weight: bold;
-  -fx-text-fill: #2c3e50; /* ✅ Match card title color */
+  -fx-text-fill: #2c3e50; /* Match card title color */
 }
 
 .form-subtitle {
@@ -254,7 +254,7 @@
   -fx-padding: 14 28 14 28;
   -fx-background-radius: 8;
   -fx-cursor: hand;
-  /* ✅ Add shadow to form buttons */
+  /* Add shadow to form buttons */
   -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 1);
 }
 
@@ -273,7 +273,7 @@
   -fx-border-radius: 8;
   -fx-border-width: 1;
   -fx-cursor: hand;
-  /* ✅ Add shadow to secondary buttons */
+  /* Add shadow to secondary buttons */
   -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 2, 0, 0, 1);
 }
 
