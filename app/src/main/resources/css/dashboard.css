@@ -1,7 +1,7 @@
 .dashboard-content {
   -fx-background-color: #ffffff;
   -fx-background-radius: 10px;
-  -fx-padding: 20px;
+  -fx-padding: 10px 20px 20px 20px;
   -fx-alightment: center;
   -fx-effect: dropshadow(one-pass-box, rgba(0, 0, 0, 0.1), 10, 0, 0, 5);
 }
@@ -368,4 +368,30 @@
 
 .line-height-lg {
     -fx-line-spacing: 1.75em;
+}
+
+/* Digital Clock Styles */
+.digital-clock-container {
+    -fx-background-color: transparent;
+    -fx-padding: 0px 5px 0px 5px;
+}
+
+.clock-digit {
+    -fx-font-family: 'Consolas', 'Courier New', monospace;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2196f3;
+}
+
+.clock-separator {
+    -fx-font-family: 'Consolas', 'Courier New', monospace;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2196f3;
+}
+
+.clock-date {
+    -fx-font-size: 12px;
+    -fx-text-fill: #757575;
+    -fx-padding: 0 0 5px 0;
 }

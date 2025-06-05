@@ -23,6 +23,8 @@
                 <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
                     <Label text="Settings" styleClass="heading-2"/>
                 </VBox>
+
+                <fx:include source="DigitalClock.fxml"/> 
             </HBox>
             
             <!-- Settings Content -->

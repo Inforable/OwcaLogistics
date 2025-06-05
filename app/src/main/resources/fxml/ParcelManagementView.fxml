@@ -11,7 +11,7 @@
    <center>
        <VBox spacing="20">
            <!-- Header -->
-           <HBox styleClass="dashboard-header">
+           <HBox styleClass="dashboard-header" maxHeight="20">
                <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                    <image>
                        <Image url="@/images/package.png" />
@@ -20,7 +20,8 @@
                <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
                    <Label text="Parcel Management" styleClass="heading-2"/>
                </VBox>
-               
+
+               <fx:include source="DigitalClock.fxml"/>      
            </HBox>
            
            <!-- Search & Filter Bar -->

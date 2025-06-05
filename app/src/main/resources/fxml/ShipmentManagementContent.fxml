@@ -15,6 +15,9 @@
     <!-- Page Header -->
     <HBox alignment="CENTER_LEFT" spacing="20">
         <Label text="Shipment Management" styleClass="page-title"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+        <fx:include source="DigitalClock.fxml"/> 
     </HBox>
 
     <!-- Filter, Search, and Action Section -->

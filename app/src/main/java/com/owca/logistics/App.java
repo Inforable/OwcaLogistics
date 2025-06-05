@@ -83,6 +83,7 @@ public class App extends Application {
                 shipmentRepository, parcelService, userRepository, authService);
             ICourierService courierService = new CourierService(userRepository);
             SettingsService settingsService = SettingsService.getInstance(settingsRepository, authService);
+            DigitalClockService digitalClockService = DigitalClockService.getInstance();
             
             // Set services in registry
             ServiceRegistry.setAuthService(authService);
@@ -90,6 +91,7 @@ public class App extends Application {
             ServiceRegistry.setShipmentService(shipmentService);
             ServiceRegistry.setCourierService(courierService);
             ServiceRegistry.setSettingsService(settingsService);
+            ServiceRegistry.setDigitalClockService(digitalClockService);
             
             System.out.println("All application services initialized successfully");
         } catch (Exception e) {

@@ -2,7 +2,37 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.*?>
 
-<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.owca.logistics.controller.DigitalClockController">
-   <!-- Digital clock implementation -->
-</VBox>
+<HBox xmlns="http://javafx.com/javafx/11.0.1" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.owca.logistics.controller.DigitalClockController"
+      alignment="CENTER" 
+      spacing="10"
+      styleClass="digital-clock-container">
+      
+    <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true">
+        <image>
+            <Image url="@/images/clock.png" />
+        </image>
+    </ImageView>
+    
+    <VBox alignment="CENTER_RIGHT" spacing="2">
+        <!-- Time display -->
+        <HBox alignment="CENTER" spacing="2">
+            <Label fx:id="hoursLabel" styleClass="clock-digit" text="00"/>
+            <Label styleClass="clock-separator" text=":"/>
+            <Label fx:id="minutesLabel" styleClass="clock-digit" text="00"/>
+            <Label styleClass="clock-separator" text=":"/>
+            <Label fx:id="secondsLabel" styleClass="clock-digit" text="00"/>
+        </HBox>
+        
+        <!-- Date display -->
+        <Label fx:id="dateLabel" styleClass="clock-date" text="Monday, 01 Jan 2023"/>
+    </VBox>
+    
+    <padding>
+        <Insets top="0" right="10" bottom="0" left="10"/>
+    </padding>
+</HBox>
