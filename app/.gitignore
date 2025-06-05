@@ -63,6 +63,7 @@ output_reports/*.pdf
 customs_documents/*.pdf
 plugins/*.jar
 !plugins/.gitkeep
+app/javafx-sdk-21.0.2/
 
 # Logs
 logs/

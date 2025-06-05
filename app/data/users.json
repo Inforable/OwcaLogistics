@@ -1,14 +1,4 @@
 [ {
-  "userId" : "courier002",
-  "fullname" : "Syafiq Ganteng",
-  "role" : "COURIER",
-  "lastLogin" : null,
-  "isActive" : true,
-  "gender" : "FEMALE",
-  "birthDate" : "1992-08-22",
-  "profilPicPath" : null,
-  "userConcreteType" : "courier"
-}, {
   "userId" : "courier001",
   "fullname" : "Syafiq",
   "role" : "COURIER",
@@ -19,10 +9,20 @@
   "profilPicPath" : null,
   "userConcreteType" : "courier"
 }, {
+  "userId" : "courier002",
+  "fullname" : "Syafiq Ganteng",
+  "role" : "COURIER",
+  "lastLogin" : null,
+  "isActive" : true,
+  "gender" : "FEMALE",
+  "birthDate" : "1992-08-22",
+  "profilPicPath" : null,
+  "userConcreteType" : "courier"
+}, {
   "userId" : "admin001",
   "fullname" : "Administrator OWCA",
   "role" : "ADMIN",
-  "lastLogin" : "2025-06-03T21:50:08.249966171",
+  "lastLogin" : "2025-06-06T05:28:58.026216543",
   "isActive" : true,
   "username" : "admin",
   "password" : "admin123",

@@ -133,10 +133,10 @@ public class ShipmentManagementController {
     }
     
     private void setupActionsColumn() {
-        Callback<TableColumn<Shipment, Void>, TableCell<Shipment, Void>> cellFactory = new Callback<>() {
+        Callback<TableColumn<Shipment, Void>, TableCell<Shipment, Void>> cellFactory = new Callback<TableColumn<Shipment, Void>, TableCell<Shipment, Void>>() {
             @Override
             public TableCell<Shipment, Void> call(final TableColumn<Shipment, Void> param) {
-                return new TableCell<>() {
+                return new TableCell<Shipment, Void>() {
                     private final Button viewBtn = new Button("👁");
                     private final Button editBtn = new Button("✏️");
                     private final Button deleteBtn = new Button("🗑");

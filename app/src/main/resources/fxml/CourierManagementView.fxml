@@ -4,42 +4,68 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/11.0.1" 
-            xmlns:fx="http://javafx.com/fxml/1" 
-            fx:controller="com.owca.logistics.controller.CourierManagementController"
-            styleClass="content-container">
+<VBox xmlns="http://javafx.com/javafx/11.0.1" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.owca.logistics.controller.CourierManagementController"
+      spacing="20" styleClass="content-container">
     
     <padding>
         <Insets top="20" right="20" bottom="20" left="20"/>
     </padding>
     
-    <center>
-        <VBox spacing="20">
-            <!-- Header Section -->
-            <HBox alignment="CENTER_LEFT">
-                <VBox>
-                    <Label text="Courier Management" styleClass="page-title"/>
-                    <Label text="Manage your courier personnel" styleClass="page-subtitle"/>
-                </VBox>
-                <Region HBox.hgrow="ALWAYS" />
-                <Button fx:id="addCourierButton" text="+ Add Courier" onAction="#showAddCourierDialog" styleClass="primary-button"/>
-            </HBox>
-            
-            <!-- Courier List Section -->
-            <VBox styleClass="panel">
-                <Label text="Couriers" styleClass="section-title"/>
-                <Label text="A list of all couriers in your organization." styleClass="section-subtitle"/>
-                
-                <TableView fx:id="courierTable" VBox.vgrow="ALWAYS">
-                    <columns>
-                        <TableColumn fx:id="photoColumn" text="Photo" prefWidth="80"/>
-                        <TableColumn fx:id="nameColumn" text="Name" prefWidth="200"/>
-                        <TableColumn fx:id="genderColumn" text="Gender" prefWidth="100"/>
-                        <TableColumn fx:id="dobColumn" text="Date of Birth" prefWidth="150"/>
-                        <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="100"/>
-                    </columns>
-                </TableView>
-            </VBox>
+    <!-- Page Header -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label text="👥 Courier Management" styleClass="page-title"/>
+    </HBox>
+    
+    <!-- Search and Filter Section -->
+    <HBox spacing="15" alignment="CENTER_LEFT" styleClass="filter-section">
+        <!-- <Label text="Search:" styleClass="filter-label"/> -->
+        <TextField fx:id="searchField" promptText="Search by name or ID..." prefWidth="200"/>
+        
+        <!-- <Label text="Gender:" styleClass="filter-label"/> -->
+        <ComboBox fx:id="genderFilter" promptText="All Genders" prefWidth="120"/>
+        
+        <!-- <Label text="Status:" styleClass="filter-label"/> -->
+        <ComboBox fx:id="statusFilter" promptText="All Status" prefWidth="120"/>
+        
+        <Button text="🔍 Search" onAction="#handleSearch" styleClass="search-button"/>
+        <Button text="Clear All" onAction="#handleClearSearch" styleClass="clear-button"/>
+        
+        <Region HBox.hgrow="ALWAYS"/>
+        
+        <Button text="+ Add New Courier" onAction="#showAddCourierDialog" styleClass="primary-button"/>
+        <Button text="🔄 Refresh" onAction="#handleRefresh" styleClass="secondary-button"/>
+    </HBox>
+    
+    <!-- Statistics Cards -->
+    <HBox spacing="15" styleClass="stats-container">
+        <VBox styleClass="stat-card">
+            <Label fx:id="totalCouriersLabel" text="0" styleClass="stat-number"/>
+            <Label text="Total Couriers" styleClass="stat-label"/>
         </VBox>
-    </center>
-</BorderPane>
+        <VBox styleClass="stat-card">
+            <Label fx:id="activeCouriersLabel" text="0" styleClass="stat-number"/>
+            <Label text="Active" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card">
+            <Label fx:id="inactiveCouriersLabel" text="0" styleClass="stat-number"/>
+            <Label text="Inactive" styleClass="stat-label"/>
+        </VBox>
+    </HBox>
+    
+    <!-- Couriers Table -->
+    <VBox VBox.vgrow="ALWAYS">
+        <Label text="Couriers List" styleClass="section-title"/>
+        <TableView fx:id="courierTable" VBox.vgrow="ALWAYS" styleClass="couriers-table">
+            <columns>
+                <TableColumn fx:id="courierIdColumn" text="Courier ID" prefWidth="100"/>
+                <TableColumn fx:id="nameColumn" text="Full Name" prefWidth="200"/>
+                <TableColumn fx:id="genderColumn" text="Gender" prefWidth="80"/>
+                <TableColumn fx:id="dobColumn" text="Date of Birth" prefWidth="120"/>
+                <TableColumn fx:id="statusColumn" text="Status" prefWidth="80"/>
+                <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
