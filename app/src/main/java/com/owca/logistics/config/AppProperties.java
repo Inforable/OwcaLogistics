@@ -7,7 +7,7 @@ public class AppProperties {
     
     // Window Configuration
     public static final double WINDOW_WIDTH = 1280;  // Reduced from 1440
-    public static final double WINDOW_HEIGHT = 720;  // Reduced from 1080
+    public static final double WINDOW_HEIGHT = 800;  // Reduced from 1080
     public static final double MIN_WINDOW_WIDTH = 800;
     public static final double MIN_WINDOW_HEIGHT = 600; // Reduced from 800
     public static final boolean WINDOW_RESIZABLE = true;

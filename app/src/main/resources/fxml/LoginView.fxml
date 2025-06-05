@@ -17,12 +17,16 @@
         
         <!-- Header Section -->
         <VBox spacing="16" alignment="CENTER" styleClass="header-section">
-          <HBox spacing="16" alignment="CENTER" styleClass="logo-section">
-            <ImageView fitHeight="36" fitWidth="36" styleClass="brand-logo">
-              <Image url="@../images/logo.png"/>
+        <HBox spacing="16" alignment="CENTER" styleClass="logo-section">
+            <StackPane styleClass="sidebar-logo-container">
+            <ImageView fitHeight="16" fitWidth="16" styleClass="brand-logo">
+                <Image url="@../images/logo.png"/>
             </ImageView>
+            </StackPane>
             <Label text="OWCA Logistics" styleClass="brand-title"/>
-          </HBox>
+        </HBox>
+        <Label text="Streamline your logistics operations with our comprehensive management system" 
+                styleClass="brand-subtitle" wrapText="true"/>
         </VBox>
         
         <!-- Login Cards -->

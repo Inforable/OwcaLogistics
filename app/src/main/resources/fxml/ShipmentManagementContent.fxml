@@ -12,23 +12,24 @@
        <Insets top="20" right="20" bottom="20" left="20"/>
    </padding>
    
-   <!-- Page Header -->
-   <HBox alignment="CENTER_LEFT" spacing="20">
-       <Label text="▣ Shipment Management" styleClass="page-title"/>
-       <Region HBox.hgrow="ALWAYS"/>
-       <Button text="+ New Shipment" onAction="#handleNewShipment" styleClass="primary-button"/>
-       <Button text="↻ Refresh" onAction="#handleRefresh" styleClass="secondary-button"/>
-   </HBox>
-   
-   <!-- Filter and Search Section -->
-   <HBox spacing="15" alignment="CENTER_LEFT" styleClass="filter-section">
-       <Label text="Filter:" styleClass="filter-label"/>
-       <ComboBox fx:id="statusFilter" promptText="All Status" prefWidth="150"/>
-       <ComboBox fx:id="typeFilter" promptText="All Types" prefWidth="150"/>
-       <TextField fx:id="searchField" promptText="Search by ID, Resi, or Name..." prefWidth="250"/>
-       <Button text="Search" onAction="#handleSearch" styleClass="search-button"/>
-       <Button text="Clear" onAction="#handleClearFilters" styleClass="clear-button"/>
-   </HBox>
+    <!-- Page Header -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label text="Shipment Management" styleClass="page-title"/>
+    </HBox>
+
+    <!-- Filter, Search, and Action Section -->
+    <HBox spacing="15" alignment="CENTER_LEFT" styleClass="filter-section">
+        <ComboBox fx:id="statusFilter" promptText="All Status" prefWidth="150"/>
+        <ComboBox fx:id="typeFilter" promptText="All Types" prefWidth="150"/>
+        <TextField fx:id="searchField" promptText="Search by ID, Resi, or Name..." prefWidth="250"/>
+        
+        <!-- Spacer to push buttons to the right -->
+        <Region HBox.hgrow="ALWAYS"/>
+        
+        <!-- Action Buttons -->
+        <Button text="+ Shipment" onAction="#handleNewShipment" styleClass="primary-button"/>
+        <Button text="↻" onAction="#handleRefresh" styleClass="secondary-button"/>
+</HBox>
    
    <!-- Statistics Cards -->
    <HBox spacing="15" styleClass="stats-container">
@@ -51,18 +52,17 @@
    </HBox>
    
    <!-- Simplified Shipments Table -->
-   <VBox VBox.vgrow="ALWAYS">
-       <Label text="Shipments List" styleClass="section-title"/>
-       <TableView fx:id="shipmentsTable" VBox.vgrow="ALWAYS" styleClass="shipments-table">
-           <columns>
-               <TableColumn fx:id="shipmentIdColumn" text="Shipment ID" prefWidth="120"/>
-               <TableColumn fx:id="destinationColumn" text="Destination" prefWidth="250"/>
-               <TableColumn fx:id="typeColumn" text="Type" prefWidth="100"/>
-               <TableColumn fx:id="statusColumn" text="Status" prefWidth="120"/>
-               <TableColumn fx:id="createdDateColumn" text="Created" prefWidth="120"/>
-               <TableColumn fx:id="latestUpdatedDateColumn" text="Last Updated" prefWidth="120"/>
-               <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="100"/>
-           </columns>
-       </TableView>
-   </VBox>
+    <VBox VBox.vgrow="ALWAYS" style="-fx-background-color: #ffffff;">
+        <TableView fx:id="shipmentsTable" VBox.vgrow="ALWAYS" styleClass="-fx-background-color: transparent;" style="-fx-background-color: #ffffff;">
+            <columns>
+                <TableColumn fx:id="shipmentIdColumn" text="Shipment ID" prefWidth="120"/>
+                <TableColumn fx:id="destinationColumn" text="Destination" prefWidth="250"/>
+                <TableColumn fx:id="typeColumn" text="Type" prefWidth="100"/>
+                <TableColumn fx:id="statusColumn" text="Status" prefWidth="120"/>
+                <TableColumn fx:id="createdDateColumn" text="Created" prefWidth="120"/>
+                <TableColumn fx:id="latestUpdatedDateColumn" text="Last Updated" prefWidth="120"/>
+                <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </VBox>
 </VBox>
