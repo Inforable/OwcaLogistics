@@ -66,11 +66,11 @@
                 </graphic>
                 <userData>Vehicles</userData>
             </Button>
-            <Button fx:id="scheduleButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Schedule">
+            <Button fx:id="parcelsButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Schedule">
                 <graphic>
                     <ImageView fitHeight="16" fitWidth="16"><Image url="@/images/calendar.png" /></ImageView>
                 </graphic>
-                <userData>Schedule</userData>
+                <userData>Parcels</userData>
             </Button>
             <Button fx:id="notificationsButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Notifications">
                 <graphic>

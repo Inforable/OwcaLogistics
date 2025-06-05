@@ -44,7 +44,7 @@ public class SidebarController {
     @FXML private Button deliveriesButton;
     @FXML private Button routesButton;
     @FXML private Button vehiclesButton;
-    @FXML private Button scheduleButton;
+    @FXML private Button parcelsButton;
     @FXML private Button notificationsButton;
     @FXML private Button settingsButton;
     
@@ -102,8 +102,8 @@ public class SidebarController {
         vehiclesButton.setVisible(!isCourier);
         vehiclesButton.setManaged(!isCourier);
         
-        scheduleButton.setVisible(!isCourier);
-        scheduleButton.setManaged(!isCourier);
+        parcelsButton.setVisible(!isCourier);
+        parcelsButton.setManaged(!isCourier);
         
         notificationsButton.setVisible(!isCourier);
         notificationsButton.setManaged(!isCourier);
