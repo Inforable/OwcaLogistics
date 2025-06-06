@@ -13,7 +13,7 @@
   },
   "weight" : 0.5,
   "itemType" : "Electronics",
-  "status" : "SHIPMENT_SHIPPED",
+  "status" : "REGISTERED",
   "description" : "Smartphone Samsung Galaxy S23"
 }, {
   "volume" : 150.0,
@@ -30,7 +30,7 @@
   },
   "weight" : 0.2,
   "itemType" : "Electronics",
-  "status" : "SHIPMENT_SHIPPED",
+  "status" : "REGISTERED",
   "description" : "Charger dan Kabel USB-C"
 }, {
   "volume" : 1500.0,
@@ -47,7 +47,7 @@
   },
   "weight" : 0.3,
   "itemType" : "Clothing",
-  "status" : "SHIPMENT_PROCESSING",
+  "status" : "REGISTERED",
   "description" : "Traditional Indonesian Batik Shirt"
 }, {
   "volume" : 3000.0,
@@ -64,7 +64,7 @@
   },
   "weight" : 1.0,
   "itemType" : "Food",
-  "status" : "SHIPMENT_PROCESSING",
+  "status" : "REGISTERED",
   "description" : "Indonesian Coffee Beans (1kg)"
 }, {
   "volume" : 2625.0,
@@ -81,7 +81,7 @@
   },
   "weight" : 2.1,
   "itemType" : "Electronics",
-  "status" : "SHIPMENT_ARRIVED",
+  "status" : "REGISTERED",
   "description" : "Laptop ASUS VivoBook 14"
 }, {
   "volume" : 7920.0,
@@ -98,7 +98,7 @@
   },
   "weight" : 1.2,
   "itemType" : "Footwear",
-  "status" : "REGISTERED",
+  "status" : "UNREGISTERED",
   "description" : "Men's Running Shoes Nike Air Max"
 }, {
   "volume" : 300.0,
@@ -115,7 +115,7 @@
   },
   "weight" : 0.6,
   "itemType" : "Electronics",
-  "status" : "REGISTERED",
+  "status" : "UNREGISTERED",
   "description" : "Power Bank 20000mAh"
 }, {
   "volume" : 1225.0,
@@ -132,7 +132,7 @@
   },
   "weight" : 0.4,
   "itemType" : "Sports & Outdoor",
-  "status" : "REGISTERED",
+  "status" : "UNREGISTERED",
   "description" : "Stainless Steel Water Bottle"
 }, {
   "volume" : 416.0,
@@ -149,7 +149,7 @@
   },
   "weight" : 0.3,
   "itemType" : "Electronics",
-  "status" : "REGISTERED",
+  "status" : "UNREGISTERED",
   "description" : "Gaming Mouse Logitech G502"
 }, {
   "volume" : 288.0,
@@ -166,7 +166,7 @@
   },
   "weight" : 0.15,
   "itemType" : "Food",
-  "status" : "REGISTERED",
+  "status" : "UNREGISTERED",
   "description" : "Indonesian Spice Mix Rendang"
 }, {
   "volume" : 5400.0,
@@ -183,7 +183,7 @@
   },
   "weight" : 1.5,
   "itemType" : "Home & Office",
-  "status" : "REGISTERED",
+  "status" : "UNREGISTERED",
   "description" : "LED Desk Lamp with USB Charging"
 }, {
   "volume" : 7500.0,
@@ -200,7 +200,7 @@
   },
   "weight" : 2.5,
   "itemType" : "Food",
-  "status" : "REGISTERED",
+  "status" : "UNREGISTERED",
   "description" : "Indonesian Instant Noodles (12 pack)"
 }, {
   "volume" : 2880.0,
@@ -217,7 +217,7 @@
   },
   "weight" : 0.3,
   "itemType" : "Electronics",
-  "status" : "REGISTERED",
+  "status" : "UNREGISTERED",
   "description" : "Wireless Bluetooth Headphones"
 }, {
   "volume" : 840.0,
@@ -234,7 +234,7 @@
   },
   "weight" : 0.2,
   "itemType" : "Clothing",
-  "status" : "REGISTERED",
+  "status" : "UNREGISTERED",
   "description" : "Women's Cotton T-Shirt"
 }, {
   "volume" : 1500.0,
@@ -251,6 +251,6 @@
   },
   "weight" : 0.8,
   "itemType" : "Home Decor",
-  "status" : "REGISTERED",
+  "status" : "UNREGISTERED",
   "description" : "Handmade Wooden Photo Frame"
 } ]

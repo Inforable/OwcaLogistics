@@ -73,9 +73,7 @@ public class ParcelManagementController {
     private enum ParcelStatusFilter {
         ALL("All Parcels"),
         REGISTERED("Registered"),
-        ASSIGNED("Assigned"),
-        IN_TRANSIT("In Transit"),
-        DELIVERED("Delivered");
+        UNREGISTERED("Unregistered");
         
         private final String displayName;
         
@@ -516,15 +514,8 @@ public class ParcelManagementController {
         switch (filter) {
             case REGISTERED:
                 return status == ParcelSystemStatus.REGISTERED;
-            case ASSIGNED:
-                // All statuses where parcel is assigned to a shipment but not shipped yet
-                return status == ParcelSystemStatus.SHIPMENT_PENDING ||
-                    status == ParcelSystemStatus.SHIPMENT_PROCESSING ||
-                    status == ParcelSystemStatus.SHIPMENT_AWAITING_COURIER;
-            case IN_TRANSIT:
-                return status == ParcelSystemStatus.SHIPMENT_SHIPPED;
-            case DELIVERED:
-                return status == ParcelSystemStatus.SHIPMENT_ARRIVED;
+            case UNREGISTERED:
+                return status == ParcelSystemStatus.UNREGISTERED;
             default:
                 return true;
         }

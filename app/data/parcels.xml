@@ -16,7 +16,7 @@
       </dimension>
       <weight>0.5</weight>
       <itemType>Electronics</itemType>
-      <status>SHIPMENT_SHIPPED</status>
+      <status>REGISTERED</status>
       <description>Smartphone Samsung Galaxy S23</description>
     </parcel>
     <parcel>
@@ -34,7 +34,7 @@
       </dimension>
       <weight>0.2</weight>
       <itemType>Electronics</itemType>
-      <status>SHIPMENT_SHIPPED</status>
+      <status>REGISTERED</status>
       <description>Charger dan Kabel USB-C</description>
     </parcel>
     <parcel>
@@ -52,7 +52,7 @@
       </dimension>
       <weight>0.3</weight>
       <itemType>Clothing</itemType>
-      <status>SHIPMENT_PROCESSING</status>
+      <status>REGISTERED</status>
       <description>Traditional Indonesian Batik Shirt</description>
     </parcel>
     <parcel>
@@ -70,7 +70,7 @@
       </dimension>
       <weight>1.0</weight>
       <itemType>Food</itemType>
-      <status>SHIPMENT_PROCESSING</status>
+      <status>REGISTERED</status>
       <description>Indonesian Coffee Beans (1kg)</description>
     </parcel>
     <parcel>
@@ -88,7 +88,7 @@
       </dimension>
       <weight>2.1</weight>
       <itemType>Electronics</itemType>
-      <status>SHIPMENT_ARRIVED</status>
+      <status>REGISTERED</status>
       <description>Laptop ASUS VivoBook 14</description>
     </parcel>
   </items>

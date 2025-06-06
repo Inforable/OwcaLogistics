@@ -119,15 +119,15 @@ public class ShipmentService implements IShipmentService {
                 
                 if (!parcelOpt.isPresent()) {
                     System.out.println("❌ Parcel not found: " + parcelId);
-                    throw new IllegalArgumentException("Parcel dengan ID '" + parcelId + "' tidak ditemukan atau statusnya bukan REGISTERED.");
+                    throw new IllegalArgumentException("Parcel dengan ID '" + parcelId + "' tidak ditemukan atau statusnya bukan UNREGISTERED.");
                 }
                 
                 Parcel parcel = parcelOpt.get();
                 System.out.println("✅ Found parcel: " + parcel.getID() + " with status: " + parcel.getStatus());
                 
-                if (parcel.getStatus() != ParcelSystemStatus.REGISTERED) {
-                    System.out.println("❌ Parcel has wrong status: " + parcel.getStatus() + " (expected REGISTERED)");
-                    throw new IllegalArgumentException("Parcel dengan ID '" + parcelId + "' tidak ditemukan atau statusnya bukan REGISTERED.");
+                if (parcel.getStatus() != ParcelSystemStatus.UNREGISTERED) {
+                    System.out.println("❌ Parcel has wrong status: " + parcel.getStatus() + " (expected UNREGISTERED)");
+                    throw new IllegalArgumentException("Parcel dengan ID '" + parcelId + "' tidak ditemukan atau statusnya bukan UNREGISTERED.");
                 }
                 
                 resolvedParcels.add(parcel);

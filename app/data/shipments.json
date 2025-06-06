@@ -41,7 +41,7 @@
     "dimension" : null,
     "weight" : 0.5,
     "itemType" : null,
-    "status" : "SHIPMENT_SHIPPED",
+    "status" : "REGISTERED",
     "description" : "Smartphone Samsung Galaxy S23"
   }, {
     "volume" : 0.0,
@@ -50,7 +50,7 @@
     "dimension" : null,
     "weight" : 0.2,
     "itemType" : null,
-    "status" : "SHIPMENT_SHIPPED",
+    "status" : "REGISTERED",
     "description" : "Charger dan Kabel USB-C"
   } ],
   "assignedCourierId" : "courier001",
@@ -90,7 +90,7 @@
     "dimension" : null,
     "weight" : 0.3,
     "itemType" : null,
-    "status" : "SHIPMENT_PROCESSING",
+    "status" : "REGISTERED",
     "description" : "Traditional Indonesian Batik Shirt"
   }, {
     "volume" : 0.0,
@@ -99,7 +99,7 @@
     "dimension" : null,
     "weight" : 1.0,
     "itemType" : null,
-    "status" : "SHIPMENT_PROCESSING",
+    "status" : "REGISTERED",
     "description" : "Indonesian Coffee Beans (1kg)"
   } ],
   "assignedCourierId" : null,
@@ -205,7 +205,7 @@
     "dimension" : null,
     "weight" : 1.2,
     "itemType" : "Electronics",
-    "status" : "SHIPMENT_AWAITING_COURIER",
+    "status" : "REGISTERED",
     "description" : "Gaming Keyboard RGB Mechanical"
   }, {
     "volume" : 0.0,
@@ -214,7 +214,7 @@
     "dimension" : null,
     "weight" : 0.8,
     "itemType" : "Electronics",
-    "status" : "SHIPMENT_AWAITING_COURIER",
+    "status" : "REGISTERED",
     "description" : "Wireless Gaming Mouse 16000 DPI"
   }, {
     "volume" : 0.0,
@@ -223,7 +223,7 @@
     "dimension" : null,
     "weight" : 1.5,
     "itemType" : "Electronics",
-    "status" : "SHIPMENT_AWAITING_COURIER",
+    "status" : "REGISTERED",
     "description" : "USB Webcam 1080p HD"
   } ],
   "assignedCourierId" : "courier003",
@@ -275,7 +275,7 @@
     "dimension" : null,
     "weight" : 2.8,
     "itemType" : "Books",
-    "status" : "SHIPMENT_ARRIVED",
+    "status" : "REGISTERED",
     "description" : "Collection of 5 Programming Books (Java, Python, JavaScript)"
   } ],
   "assignedCourierId" : "courier004",
@@ -315,7 +315,7 @@
     "dimension" : null,
     "weight" : 0.4,
     "itemType" : "Textile",
-    "status" : "SHIPMENT_PROCESSING",
+    "status" : "REGISTERED",
     "description" : "Premium Batik Silk Scarf Handmade"
   }, {
     "volume" : 0.0,
@@ -324,7 +324,7 @@
     "dimension" : null,
     "weight" : 1.5,
     "itemType" : "Handicraft",
-    "status" : "SHIPMENT_PROCESSING",
+    "status" : "REGISTERED",
     "description" : "Traditional Indonesian Wood Carving Art"
   } ],
   "assignedCourierId" : null,
@@ -376,7 +376,7 @@
     "dimension" : null,
     "weight" : 0.6,
     "itemType" : "Health",
-    "status" : "SHIPMENT_SHIPPED",
+    "status" : "REGISTERED",
     "description" : "Vitamin D3 1000 IU Soft Capsules (60 pcs)"
   } ],
   "assignedCourierId" : "courier002",
@@ -428,7 +428,7 @@
     "dimension" : null,
     "weight" : 0.8,
     "itemType" : "Sports",
-    "status" : "SHIPMENT_FAILED",
+    "status" : "REGISTERED",
     "description" : "Wilson Official Basketball Size 7"
   }, {
     "volume" : 0.0,
@@ -437,7 +437,7 @@
     "dimension" : null,
     "weight" : 1.2,
     "itemType" : "Sports",
-    "status" : "SHIPMENT_FAILED",
+    "status" : "REGISTERED",
     "description" : "Professional Tennis Racket Carbon Fiber"
   }, {
     "volume" : 0.0,
@@ -446,7 +446,7 @@
     "dimension" : null,
     "weight" : 1.1,
     "itemType" : "Sports",
-    "status" : "SHIPMENT_FAILED",
+    "status" : "REGISTERED",
     "description" : "Adidas Official Football Size 5"
   }, {
     "volume" : 0.0,
@@ -455,7 +455,7 @@
     "dimension" : null,
     "weight" : 1.1,
     "itemType" : "Sports",
-    "status" : "SHIPMENT_FAILED",
+    "status" : "REGISTERED",
     "description" : "Yonex Badminton Shuttlecock Feather (12 pcs)"
   } ],
   "assignedCourierId" : "courier005",
