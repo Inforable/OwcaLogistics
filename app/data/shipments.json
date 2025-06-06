@@ -69,7 +69,7 @@
   "type" : "INTERNATIONAL",
   "status" : "SHIPMENT_PROCESSING",
   "createdDate" : "2025-01-14T16:20:00",
-  "latestUpdatedDate" : "2025-06-06T11:29:23.747707027",
+  "latestUpdatedDate" : "2025-06-06T15:37:16.529611606",
   "log" : [ {
     "timestamp" : "2025-01-14T16:20:00",
     "status" : "SHIPMENT_PENDING",
@@ -133,6 +133,148 @@
   "receiver" : "1234",
   "receiverTelephone" : "123412341234",
   "itemList" : [ ],
+  "assignedCourierId" : null,
+  "shipmentConcreteType" : "domestic"
+}, {
+  "totalWeight" : 0.0,
+  "parcelCount" : 0,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-06T14:28:38.752573824",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  },
+  "shipmentID" : "SHP442",
+  "noResi" : "SPX86908",
+  "destAddress" : "1234",
+  "type" : "DOMESTIC",
+  "status" : "SHIPMENT_PENDING",
+  "createdDate" : "2025-06-06T14:28:38.752516908",
+  "latestUpdatedDate" : "2025-06-06T14:28:38.752589101",
+  "log" : [ {
+    "timestamp" : "2025-06-06T14:28:38.752573824",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  } ],
+  "sender" : "1234",
+  "senderTelephone" : "123412341234",
+  "receiver" : "1234",
+  "receiverTelephone" : "123412341234",
+  "itemList" : [ ],
+  "assignedCourierId" : null,
+  "shipmentConcreteType" : "domestic"
+}, {
+  "totalWeight" : 0.0,
+  "parcelCount" : 0,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-06T14:35:39.888793149",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  },
+  "shipmentID" : "SHP033",
+  "noResi" : "SPX14660",
+  "destAddress" : "1234",
+  "type" : "DOMESTIC",
+  "status" : "SHIPMENT_PENDING",
+  "createdDate" : "2025-06-06T14:35:39.888719612",
+  "latestUpdatedDate" : "2025-06-06T14:35:39.888815472",
+  "log" : [ {
+    "timestamp" : "2025-06-06T14:35:39.888793149",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  } ],
+  "sender" : "4132",
+  "senderTelephone" : "413241324132",
+  "receiver" : "4321",
+  "receiverTelephone" : "412343214132",
+  "itemList" : [ ],
+  "assignedCourierId" : null,
+  "shipmentConcreteType" : "domestic"
+}, {
+  "totalWeight" : 0.0,
+  "parcelCount" : 0,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-06T14:39:45.388773297",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  },
+  "shipmentID" : "SHP096",
+  "noResi" : "SPX34587",
+  "destAddress" : "4231",
+  "type" : "DOMESTIC",
+  "status" : "SHIPMENT_PENDING",
+  "createdDate" : "2025-06-06T14:39:45.388710834",
+  "latestUpdatedDate" : "2025-06-06T14:39:45.388802252",
+  "log" : [ {
+    "timestamp" : "2025-06-06T14:39:45.388773297",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  } ],
+  "sender" : "4231",
+  "senderTelephone" : "123412341234",
+  "receiver" : "4321",
+  "receiverTelephone" : "123412341234",
+  "itemList" : [ ],
+  "assignedCourierId" : null,
+  "shipmentConcreteType" : "domestic"
+}, {
+  "totalWeight" : 2.800000011920929,
+  "parcelCount" : 2,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-06T15:37:50.478730964",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  },
+  "shipmentID" : "SHP118",
+  "noResi" : "SPX53584",
+  "destAddress" : "1242314",
+  "type" : "DOMESTIC",
+  "status" : "SHIPMENT_PENDING",
+  "createdDate" : "2025-06-06T15:37:50.478672102",
+  "latestUpdatedDate" : "2025-06-06T15:37:50.478747024",
+  "log" : [ {
+    "timestamp" : "2025-06-06T15:37:50.478730964",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  } ],
+  "sender" : "542311",
+  "senderTelephone" : "123412341234",
+  "receiver" : "5213423",
+  "receiverTelephone" : "12341234124",
+  "itemList" : [ {
+    "volume" : 7500.0,
+    "displayName" : "Indonesian Instant Noodles (12 pack)",
+    "ID" : "PCL008",
+    "dimension" : {
+      "volume" : 7500.0,
+      "volumeInCm3" : 7500.0,
+      "valid" : true,
+      "p" : 25.0,
+      "l" : 20.0,
+      "t" : 15.0,
+      "unit" : "cm"
+    },
+    "weight" : 2.5,
+    "itemType" : "Food",
+    "status" : "REGISTERED",
+    "description" : "Indonesian Instant Noodles (12 pack)"
+  }, {
+    "volume" : 2880.0,
+    "displayName" : "Wireless Bluetooth Headphones",
+    "ID" : "PCL006",
+    "dimension" : {
+      "volume" : 2880.0,
+      "volumeInCm3" : 2880.0,
+      "valid" : true,
+      "p" : 20.0,
+      "l" : 18.0,
+      "t" : 8.0,
+      "unit" : "cm"
+    },
+    "weight" : 0.3,
+    "itemType" : "Electronics",
+    "status" : "REGISTERED",
+    "description" : "Wireless Bluetooth Headphones"
+  } ],
   "assignedCourierId" : null,
   "shipmentConcreteType" : "domestic"
 } ]
