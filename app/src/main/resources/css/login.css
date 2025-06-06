@@ -1,3 +1,6 @@
+* {
+  -fx-font-family: "Helvetica", "Helvetica Neue", "Arial", sans-serif;
+}
 /* Modern Login Styles - Enhanced Card Theme */
 .login-container {
   -fx-background-color: #f8f9fa; /* Light gray background */
