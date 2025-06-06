@@ -13,27 +13,4 @@ public interface IAdminDashboardPlugin extends IPlugin {
      * @return Node JavaFX yang akan ditampilkan di dashboard
      */
     Node getAdminDashboardUI();
-    
-    /**
-     * Get judul untuk widget dashboard
-     * @return String judul widget
-     */
-    String getDashboardWidgetTitle();
-    
-    /**
-     * Check apakah plugin mendukung dashboard UI
-     * @return true jika plugin memiliki dashboard UI
-     */
-    default boolean hasDashboardUI() {
-        return true;
-    }
-    
-    /**
-     * Refresh dashboard UI (optional)
-     * Dipanggil ketika dashboard perlu di-refresh
-     */
-    default void refreshDashboardUI() {
-        // Default implementation - do nothing
-        // Plugin dapat override method ini jika perlu refresh logic
-    }
 }
