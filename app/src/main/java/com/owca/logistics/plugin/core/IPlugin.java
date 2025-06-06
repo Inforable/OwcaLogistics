@@ -25,8 +25,4 @@ public interface IPlugin {
      */
     PluginDescriptor getDescriptor();
     
-    /**
-     * Check if plugin is active
-     */
-    boolean isActive();
 }
