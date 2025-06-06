@@ -51,7 +51,7 @@
         
         <!-- Description -->
         <Label text="Description:" GridPane.rowIndex="4" GridPane.columnIndex="0" />
-        <TextArea fx:id="descriptionArea" promptText="Enter item description" 
+        <TextArea fx:id="descriptionField" promptText="Enter item description" 
                   GridPane.rowIndex="4" GridPane.columnIndex="1" prefHeight="80" />
     </GridPane>
     

@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import com.owca.logistics.component.HeaderController;
+import com.owca.logistics.config.ServiceRegistry;
 import com.owca.logistics.datastore.IDataStoreAdapter;
 import com.owca.logistics.datastore.JsonDataStoreAdapter;
 import com.owca.logistics.model.*;
@@ -85,19 +86,8 @@ public class NewShipmentContentController {
     private void initializeServices() {
         try {
             // Initialize adapters and repositories
-            IDataStoreAdapter<Shipment> shipmentAdapter = new JsonDataStoreAdapter<>();
-            IDataStoreAdapter<User> userAdapter = new JsonDataStoreAdapter<>();
-            IDataStoreAdapter<Parcel> parcelAdapter = new JsonDataStoreAdapter<>();
-            
-            IShipmentRepository shipmentRepository = new ShipmentRepository(shipmentAdapter);
-            IUserRepository userRepository = new UserRepository(userAdapter);
-            IParcelRepository parcelRepository = new ParcelRepository(parcelAdapter);
-            
-            // Use real ParcelService instead of mock
-            IParcelService parcelService = new ParcelService(parcelRepository);
-            
-            IAuthenticationService authService = AuthenticationService.getInstance(userRepository);
-            shipmentService = new ShipmentService(shipmentRepository, parcelService, userRepository, authService);
+            shipmentService = ServiceRegistry.getShipmentService();
+            parcelService = ServiceRegistry.getParcelService();
             
         } catch (Exception e) {
             System.err.println("Failed to initialize services: " + e.getMessage());

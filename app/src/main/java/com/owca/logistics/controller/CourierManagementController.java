@@ -2,6 +2,7 @@ package com.owca.logistics.controller;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -24,10 +25,10 @@ import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.control.Tooltip;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -37,13 +38,12 @@ import javafx.stage.StageStyle;
 
 public class CourierManagementController {
     
-    // FXML Components - Updated to match new FXML structure
+    // FXML Components - Remove inactive couriers label
     @FXML private TextField searchField;
     @FXML private ComboBox<String> genderFilter;
     @FXML private ComboBox<String> statusFilter;
     @FXML private Label totalCouriersLabel;
-    @FXML private Label activeCouriersLabel;
-    @FXML private Label inactiveCouriersLabel;
+    // Removed activeCouriersLabel and inactiveCouriersLabel
     
     @FXML private TableView<Courier> courierTable;
     @FXML private TableColumn<Courier, String> courierIdColumn;
@@ -54,10 +54,31 @@ public class CourierManagementController {
     @FXML private TableColumn<Courier, String> statusColumn;
     @FXML private TableColumn<Courier, Void> actionsColumn;
 
+    // Pagination controls
+    @FXML private Button firstPageBtn;
+    @FXML private Button prevPageBtn;
+    @FXML private Button nextPageBtn;
+    @FXML private Button lastPageBtn;
+    @FXML private HBox pageNumbersContainer;
+    @FXML private Label pageInfoLabel;
+    @FXML private ComboBox<String> itemsPerPageCombo;
+
     private ICourierService courierService;
     private ObservableList<Courier> courierList = FXCollections.observableArrayList();
     private FilteredList<Courier> filteredCouriers;
     
+    // Pagination variables
+    private int currentPage = 1;
+    private int itemsPerPage = 10;
+    private int totalPages = 1;
+    private int maxVisiblePageButtons = 5;
+    
+    // Store all couriers for pagination
+    private ObservableList<Courier> allCouriers = FXCollections.observableArrayList();
+
+    // Store original unfiltered data for proper counting
+    private ObservableList<Courier> originalCouriers = FXCollections.observableArrayList();
+
     @FXML
     private void initialize() {
         // Get services from registry
@@ -69,12 +90,14 @@ public class CourierManagementController {
         // Setup table columns
         setupTableColumns();
         
+        // Setup pagination
+        setupPagination();
+        
         // Set table column resize policy
         courierTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         
         // Setup filtered list for search
-        filteredCouriers = new FilteredList<>(courierList, p -> true);
-        courierTable.setItems(filteredCouriers);
+        filteredCouriers = new FilteredList<>(allCouriers, p -> true);
         
         // Setup search and filter functionality
         setupSearchAndFilters();
@@ -82,10 +105,28 @@ public class CourierManagementController {
         // Load data from repository
         loadCouriersFromRepository();
         
-        // Apply initial filter after loading data
-        applyFilters();
+        System.out.println("✅ CourierManagementController initialized successfully");
+    }
+    
+    private void setupPagination() {
+        // Setup items per page options
+        itemsPerPageCombo.setItems(FXCollections.observableArrayList("5", "10", "15", "25", "50"));
+        itemsPerPageCombo.setValue(String.valueOf(itemsPerPage));
+        itemsPerPageCombo.setOnAction(e -> {
+            try {
+                int newItemsPerPage = Integer.parseInt(itemsPerPageCombo.getValue());
+                if (newItemsPerPage != itemsPerPage) {
+                    itemsPerPage = newItemsPerPage;
+                    currentPage = 1; // Reset to first page
+                    updateTableWithPagination();
+                }
+            } catch (NumberFormatException ex) {
+                System.err.println("Invalid items per page value");
+            }
+        });
         
-        System.out.println("CourierManagementController initialized successfully");
+        // Initial pagination state
+        updatePaginationControls();
     }
     
     private void setupFilters() {
@@ -93,8 +134,8 @@ public class CourierManagementController {
         genderFilter.getItems().addAll("All Genders", "MALE", "FEMALE");
         genderFilter.setValue("All Genders");
         
-        // Setup Status filter with Active as default
-        statusFilter.getItems().addAll("All Status", "Active", "Inactive");
+        // Setup Status filter with Active as default - only show Active and All Status options
+        statusFilter.getItems().addAll("All Status", "Active");
         statusFilter.setValue("Active"); // Default to Active only
         
         // Add listeners for filter changes
@@ -139,76 +180,108 @@ public class CourierManagementController {
     private void setupActionsColumn() {
         actionsColumn.setCellFactory(param -> new TableCell<Courier, Void>() {
             private final Button editButton = createIconButton("/images/edit-button.png");
-            private final Button actionButton = createIconButton("/images/delete-button.png"); // Will change icon based on status
+            private final Button actionButton = createIconButton("/images/delete-button.png");
             private final HBox container = new HBox(5);
             
             {
-                // Set container alignment
                 container.setAlignment(javafx.geometry.Pos.CENTER);
                 container.getChildren().addAll(editButton, actionButton);
                 
-                // Add tooltips
                 editButton.setTooltip(new Tooltip("Edit Courier"));
-                
-                editButton.setOnAction(event -> {
-                    Courier courier = getTableView().getItems().get(getIndex());
-                    showEditCourierDialog(courier);
-                });
-                
-                actionButton.setOnAction(event -> {
-                    Courier courier = getTableView().getItems().get(getIndex());
-                    if (courier.isActive()) {
-                        showDeleteConfirmationDialog(courier);
-                    } else {
-                        showRehireConfirmationDialog(courier);
-                    }
-                });
             }
             
             @Override
             protected void updateItem(Void item, boolean empty) {
                 super.updateItem(item, empty);
-                if (empty || getTableRow() == null || getTableRow().getItem() == null) {
+                
+                if (empty || getIndex() < 0 || getTableView() == null || 
+                    getTableView().getItems() == null || 
+                    getIndex() >= getTableView().getItems().size()) {
                     setGraphic(null);
+                    editButton.setOnAction(null);
+                    actionButton.setOnAction(null);
                 } else {
-                    Courier courier = (Courier) getTableRow().getItem();
+                    // Get the actual courier from current table items
+                    ObservableList<Courier> items = getTableView().getItems();
+                    int currentIndex = getIndex();
                     
-                    // Configure buttons based on courier status
-                    if (courier.isActive()) {
-                        // Active courier: Enable Edit, Show Delete icon
-                        editButton.setDisable(false);
-                        editButton.setOpacity(1.0);
+                    if (currentIndex >= 0 && currentIndex < items.size()) {
+                        Courier courier = items.get(currentIndex);
                         
-                        // Set delete icon
-                        try {
-                            ImageView icon = new ImageView(new Image(getClass().getResourceAsStream("/images/delete-button.png")));
-                            icon.setFitWidth(16);
-                            icon.setFitHeight(16);
-                            icon.setPreserveRatio(true);
-                            actionButton.setGraphic(icon);
-                        } catch (Exception e) {
-                            actionButton.setText("Delete");
+                        // Set up event handlers with the correct courier
+                        editButton.setOnAction(event -> {
+                            if (courier != null) {
+                                showEditCourierDialog(courier);
+                            }
+                        });
+                        
+                        actionButton.setOnAction(event -> {
+                            if (courier != null) {
+                                if (courier.isActive()) {
+                                    showDeleteConfirmationDialog(courier);
+                                } else {
+                                    showRehireConfirmationDialog(courier);
+                                }
+                            }
+                        });
+                        
+                        // Configure buttons based on courier status
+                        if (courier.isActive()) {
+                            editButton.setDisable(false);
+                            editButton.setOpacity(1.0);
+                            
+                            // Set delete icon for active couriers
+                            try {
+                                ImageView icon = new ImageView(new Image(getClass().getResourceAsStream("/images/delete-button.png")));
+                                icon.setFitWidth(16);
+                                icon.setFitHeight(16);
+                                icon.setPreserveRatio(true);
+                                actionButton.setGraphic(icon);
+                                actionButton.setText(""); // Remove any text
+                            } catch (Exception e) {
+                                actionButton.setText("🗑"); // Fallback emoji
+                            }
+                            actionButton.setTooltip(new Tooltip("Delete Courier"));
+                        } else {
+                            editButton.setDisable(true);
+                            editButton.setOpacity(0.4);
+                            
+                            // Set rehire/undo icon for inactive couriers
+                            try {
+                                // Try multiple possible rehire/undo icon paths
+                                ImageView icon = null;
+                                String iconPath = 
+                                    "/images/rotate-ccw.png"
+                                ;
+                                
+                                try {
+                                    icon = new ImageView(new Image(getClass().getResourceAsStream(iconPath)));
+                                } catch (Exception ignored) {
+                                    // Try next icon
+                                }
+                                
+                                if (icon != null) {
+                                    icon.setFitWidth(16);
+                                    icon.setFitHeight(16);
+                                    icon.setPreserveRatio(true);
+                                    actionButton.setGraphic(icon);
+                                    actionButton.setText(""); // Remove any text
+                                } else {
+                                    // Fallback to emoji if no icon found
+                                    actionButton.setGraphic(null);
+                                    actionButton.setText("↺"); // Undo/refresh emoji
+                                }
+                            } catch (Exception e) {
+                                actionButton.setGraphic(null);
+                                actionButton.setText("↺"); // Fallback undo emoji
+                            }
+                            actionButton.setTooltip(new Tooltip("Rehire Courier"));
                         }
-                        actionButton.setTooltip(new Tooltip("Delete Courier"));
+                        
+                        setGraphic(container);
                     } else {
-                        // Inactive courier: Disable Edit, Show Rehire icon
-                        editButton.setDisable(true);
-                        editButton.setOpacity(0.4);
-                        
-                        // Set rehire icon (use a different icon like refresh or check)
-                        try {
-                            ImageView icon = new ImageView(new Image(getClass().getResourceAsStream("/images/rehire-button.png")));
-                            icon.setFitWidth(16);
-                            icon.setFitHeight(16);
-                            icon.setPreserveRatio(true);
-                            actionButton.setGraphic(icon);
-                        } catch (Exception e) {
-                            actionButton.setText("Rehire");
-                        }
-                        actionButton.setTooltip(new Tooltip("Rehire Courier"));
+                        setGraphic(null);
                     }
-                    
-                    setGraphic(container);
                 }
             }
         });
@@ -254,6 +327,26 @@ public class CourierManagementController {
     }
     
     private void applyFilters() {
+        // Clear and reload data based on status filter
+        allCouriers.clear();
+        
+        String selectedStatus = statusFilter.getValue();
+        
+        if ("All Status".equals(selectedStatus)) {
+            // Show all couriers (active and inactive)
+            allCouriers.addAll(originalCouriers);
+        } else {
+            // Show only active couriers (default)
+            List<Courier> activeCouriers = originalCouriers.stream()
+                .filter(Courier::isActive)
+                .collect(java.util.stream.Collectors.toList());
+            allCouriers.addAll(activeCouriers);
+        }
+        
+        // Recreate filtered list with new base data
+        filteredCouriers = new FilteredList<>(allCouriers, p -> true);
+        
+        // Apply text and gender filters
         filteredCouriers.setPredicate(courier -> {
             // Text search filter
             String searchText = searchField.getText();
@@ -274,29 +367,40 @@ public class CourierManagementController {
                 matchesGender = courier.getGender().toString().equals(selectedGender);
             }
             
-            // Status filter
-            String selectedStatus = statusFilter.getValue();
-            boolean matchesStatus = true;
-            
-            if (selectedStatus != null && !"All Status".equals(selectedStatus)) {
-                boolean isActive = "Active".equals(selectedStatus);
-                matchesStatus = courier.isActive() == isActive;
-            }
-            
-            return matchesSearch && matchesGender && matchesStatus;
+            return matchesSearch && matchesGender;
         });
         
-        updateStatistics();
+        // Reset to first page and update pagination after filtering
+        currentPage = 1;
+        updateTableWithPagination();
     }
     
     private void loadCouriersFromRepository() {
         try {
-            courierList.clear();
-            List<Courier> couriers = courierService.getAllCouriers();
-            courierList.addAll(couriers);
-            updateStatistics();
+            // Clear both collections
+            allCouriers.clear();
+            originalCouriers.clear();
             
-            System.out.println("Loaded " + couriers.size() + " couriers from repository");
+            List<Courier> couriers = courierService.getAllCouriers();
+            
+            // Store original data for counting
+            originalCouriers.addAll(couriers);
+            
+            // Filter to show only active couriers by default
+            List<Courier> activeCouriers = couriers.stream()
+                .filter(Courier::isActive)
+                .collect(java.util.stream.Collectors.toList());
+            
+            allCouriers.addAll(activeCouriers);
+            
+            // Setup filtered list
+            filteredCouriers = new FilteredList<>(allCouriers, p -> true);
+            
+            // Update pagination after loading data
+            currentPage = 1;
+            updateTableWithPagination();
+            
+            System.out.println("Loaded " + activeCouriers.size() + " active couriers from repository");
         } catch (Exception e) {
             System.err.println("Failed to load couriers: " + e.getMessage());
             e.printStackTrace();
@@ -304,14 +408,168 @@ public class CourierManagementController {
         }
     }
     
-    private void updateStatistics() {
-        int total = filteredCouriers.size();
-        long active = filteredCouriers.stream().mapToLong(c -> c.isActive() ? 1 : 0).sum();
-        long inactive = total - active;
+    private void updateTableWithPagination() {
+        if (filteredCouriers == null || filteredCouriers.isEmpty()) {
+            courierTable.setItems(FXCollections.observableArrayList());
+            updatePaginationControls();
+            updateStatistics();
+            return;
+        }
         
-        totalCouriersLabel.setText(String.valueOf(total));
-        activeCouriersLabel.setText(String.valueOf(active));
-        inactiveCouriersLabel.setText(String.valueOf(inactive));
+        // Calculate total pages
+        int totalItems = filteredCouriers.size();
+        totalPages = (int) Math.ceil((double) totalItems / itemsPerPage);
+        
+        // Ensure current page is valid
+        if (currentPage > totalPages) {
+            currentPage = Math.max(1, totalPages);
+        }
+        
+        // Calculate start and end index for current page
+        int startIndex = (currentPage - 1) * itemsPerPage;
+        int endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+        
+        // Create sublist for current page
+        List<Courier> pageItems = new ArrayList<>();
+        for (int i = startIndex; i < endIndex; i++) {
+            pageItems.add(filteredCouriers.get(i));
+        }
+        
+        // Update table with new data
+        ObservableList<Courier> pageData = FXCollections.observableArrayList(pageItems);
+        courierTable.setItems(pageData);
+        
+        // Force refresh the table to properly update cell factories
+        courierTable.refresh();
+        
+        // Update pagination controls and statistics
+        updatePaginationControls();
+        updateStatistics();
+    }
+    
+    private void updatePaginationControls() {
+        // Update page info label
+        if (totalPages == 0) {
+            pageInfoLabel.setText("No items");
+        } else {
+            int totalItems = filteredCouriers != null ? filteredCouriers.size() : 0;
+            int startItem = ((currentPage - 1) * itemsPerPage) + 1;
+            int endItem = Math.min(currentPage * itemsPerPage, totalItems);
+            pageInfoLabel.setText(String.format("Showing %d-%d of %d items (Page %d of %d)", 
+                startItem, endItem, totalItems, currentPage, totalPages));
+        }
+        
+        // Update navigation buttons
+        firstPageBtn.setDisable(currentPage <= 1);
+        prevPageBtn.setDisable(currentPage <= 1);
+        nextPageBtn.setDisable(currentPage >= totalPages);
+        lastPageBtn.setDisable(currentPage >= totalPages);
+        
+        // Update page number buttons
+        updatePageNumberButtons();
+    }
+    
+    private void updatePageNumberButtons() {
+        pageNumbersContainer.getChildren().clear();
+        
+        if (totalPages <= 1) {
+            return;
+        }
+        
+        // Calculate visible page range
+        int startPage = Math.max(1, currentPage - maxVisiblePageButtons / 2);
+        int endPage = Math.min(totalPages, startPage + maxVisiblePageButtons - 1);
+        
+        // Adjust start if we're near the end
+        if (endPage - startPage + 1 < maxVisiblePageButtons) {
+            startPage = Math.max(1, endPage - maxVisiblePageButtons + 1);
+        }
+        
+        // Add ellipsis if needed at start
+        if (startPage > 1) {
+            Button pageBtn = createPageButton(1);
+            pageNumbersContainer.getChildren().add(pageBtn);
+            
+            if (startPage > 2) {
+                Label ellipsis = new Label("...");
+                ellipsis.getStyleClass().add("pagination-ellipsis");
+                pageNumbersContainer.getChildren().add(ellipsis);
+            }
+        }
+        
+        // Add page number buttons
+        for (int i = startPage; i <= endPage; i++) {
+            Button pageBtn = createPageButton(i);
+            pageNumbersContainer.getChildren().add(pageBtn);
+        }
+        
+        // Add ellipsis if needed at end
+        if (endPage < totalPages) {
+            if (endPage < totalPages - 1) {
+                Label ellipsis = new Label("...");
+                ellipsis.getStyleClass().add("pagination-ellipsis");
+                pageNumbersContainer.getChildren().add(ellipsis);
+            }
+            
+            Button pageBtn = createPageButton(totalPages);
+            pageNumbersContainer.getChildren().add(pageBtn);
+        }
+    }
+    
+    private Button createPageButton(int pageNumber) {
+        Button button = new Button(String.valueOf(pageNumber));
+        button.getStyleClass().add("pagination-page-button");
+        
+        if (pageNumber == currentPage) {
+            button.getStyleClass().add("pagination-page-button-active");
+        }
+        
+        button.setOnAction(e -> {
+            currentPage = pageNumber;
+            updateTableWithPagination();
+        });
+        
+        return button;
+    }
+    
+    @FXML
+    private void goToFirstPage() {
+        if (currentPage > 1) {
+            currentPage = 1;
+            updateTableWithPagination();
+        }
+    }
+    
+    @FXML
+    private void goToPreviousPage() {
+        if (currentPage > 1) {
+            currentPage--;
+            updateTableWithPagination();
+        }
+    }
+    
+    @FXML
+    private void goToNextPage() {
+        if (currentPage < totalPages) {
+            currentPage++;
+            updateTableWithPagination();
+        }
+    }
+    
+    @FXML
+    private void goToLastPage() {
+        if (currentPage < totalPages) {
+            currentPage = totalPages;
+            updateTableWithPagination();
+        }
+    }
+    
+    private void updateStatistics() {
+        // Count total active couriers from original data (not filtered data)
+        long activeCouriers = originalCouriers.stream().filter(Courier::isActive).count();
+        
+        // Always show count of active couriers as "Total Couriers"
+        totalCouriersLabel.setText(String.valueOf(activeCouriers));
     }
     
     @FXML
@@ -339,9 +597,10 @@ public class CourierManagementController {
                         courier.getBirthDate()
                     );
                     
-                    courierList.add(addedCourier);
-                    updateStatistics();
-                    System.out.println("Added new courier: " + addedCourier.getFullname());
+                    // Reload from repository to get fresh data
+                    loadCouriersFromRepository();
+                    
+                    System.out.println("✅ Added new courier: " + addedCourier.getFullname());
                     showAlert(Alert.AlertType.INFORMATION, "Success", "Courier added successfully!");
                     return true;
                 } catch (Exception e) {
@@ -386,12 +645,10 @@ public class CourierManagementController {
                     );
                     
                     if (result.isPresent()) {
-                        Courier updated = result.get();
-                        int index = courierList.indexOf(courier);
-                        courierList.set(index, updated);
-                        courierTable.refresh();
-                        updateStatistics();
-                        System.out.println("Updated courier: " + updated.getFullname());
+                        // Reload from repository to get fresh data
+                        loadCouriersFromRepository();
+                        
+                        System.out.println("✅ Updated courier: " + result.get().getFullname());
                         showAlert(Alert.AlertType.INFORMATION, "Success", "Courier updated successfully!");
                         return true;
                     } else {
@@ -432,7 +689,7 @@ public class CourierManagementController {
                 try {
                     boolean success = courierService.softDeleteCourier(courier.getUserId());
                     if (success) {
-                        // Remove from list or refresh to show updated status
+                        // Reload from repository to get fresh data
                         loadCouriersFromRepository();
                         dialogStage.close();
                         System.out.println("Deleted courier: " + courier.getFullname());
@@ -536,8 +793,7 @@ public class CourierManagementController {
     @FXML
     private void handleRefresh() {
         loadCouriersFromRepository();
-        // Keep current filter settings on refresh
-        System.out.println("Refreshed courier list with current filters");
+        System.out.println("✅ Refreshed courier list");
     }
 
     private void showAlert(Alert.AlertType type, String title, String message) {
