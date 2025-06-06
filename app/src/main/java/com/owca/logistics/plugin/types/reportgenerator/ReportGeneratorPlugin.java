@@ -28,9 +28,4 @@ public class ReportGeneratorPlugin implements IPlugin {
         return null;
     }
     
-    @Override
-    public boolean isActive() {
-        // Check if plugin is active
-        return false;
-    }
 }
