@@ -3,6 +3,7 @@ package com.owca.logistics.builder;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.owca.logistics.enums.ShipmentStatus;
 import com.owca.logistics.enums.ShipmentType;
 import com.owca.logistics.model.CustomsData;
 import com.owca.logistics.model.DomesticShipment;
@@ -141,12 +142,18 @@ public class ShipmentBuilder {
         // Set tipe secara eksplisit jika belum diatur oleh konstruktor turunan (seharusnya sudah)
         shipment.setType(this.type);
 
-        // Set assignedCourierId
-        if (this.assignedCourierId != null) {
+        // ✅ NEW: Handle courier assignment and status update
+        if (this.assignedCourierId != null && !this.assignedCourierId.trim().isEmpty()) {
+            // Set courier ID
             shipment.setAssignedCourierId(this.assignedCourierId);
+            
+            System.out.println("✅ Shipment created with courier assignment - Status: PENDING");
+        } else {
+            // ✅ Default status is already PENDING from constructor
+            System.out.println("✅ Shipment created without courier - Status: PENDING");
         }
 
-        // Tambahkan parsel menggunakan metode addParcel dari objek Shipment yang sudah dibuat
+            // Tambahkan parsel menggunakan metode addParcel dari objek Shipment yang sudah dibuat
         if (!this.itemList.isEmpty()) {
             for (Parcel p : this.itemList) {
                 shipment.addParcel(p);

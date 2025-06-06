@@ -24,7 +24,7 @@
                <Label text="📦 Shipment Management" styleClass="page-title"/>
                <Region HBox.hgrow="ALWAYS"/>
                <Button text="+ New Shipment" onAction="#handleNewShipment" styleClass="primary-button"/>
-               <Button text="🔄 Refresh" onAction="#handleRefresh" styleClass="secondary-button"/>
+               <Button text="Refresh" onAction="#handleRefresh" styleClass="secondary-button"/>
            </HBox>
            
            <!-- Filter and Search Section -->

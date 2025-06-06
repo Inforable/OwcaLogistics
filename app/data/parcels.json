@@ -101,23 +101,6 @@
   "status" : "REGISTERED",
   "description" : "Men's Running Shoes Nike Air Max"
 }, {
-  "volume" : 1500.0,
-  "displayName" : "Handmade Wooden Photo Frame",
-  "ID" : "PCL009",
-  "dimension" : {
-    "volume" : 1500.0,
-    "volumeInCm3" : 1500.0,
-    "valid" : true,
-    "p" : 25.0,
-    "l" : 20.0,
-    "t" : 3.0,
-    "unit" : "cm"
-  },
-  "weight" : 0.8,
-  "itemType" : "Home Decor",
-  "status" : "REGISTERED",
-  "description" : "Handmade Wooden Photo Frame"
-}, {
   "volume" : 300.0,
   "displayName" : "Power Bank 20000mAh",
   "ID" : "PCL010",
@@ -134,23 +117,6 @@
   "itemType" : "Electronics",
   "status" : "REGISTERED",
   "description" : "Power Bank 20000mAh"
-}, {
-  "volume" : 840.0,
-  "displayName" : "Women's Cotton T-Shirt",
-  "ID" : "PCL011",
-  "dimension" : {
-    "volume" : 840.0,
-    "volumeInCm3" : 840.0,
-    "valid" : true,
-    "p" : 28.0,
-    "l" : 20.0,
-    "t" : 1.5,
-    "unit" : "cm"
-  },
-  "weight" : 0.2,
-  "itemType" : "Clothing",
-  "status" : "REGISTERED",
-  "description" : "Women's Cotton T-Shirt"
 }, {
   "volume" : 1225.0,
   "displayName" : "Stainless Steel Water Bottle",
@@ -253,4 +219,38 @@
   "itemType" : "Electronics",
   "status" : "REGISTERED",
   "description" : "Wireless Bluetooth Headphones"
+}, {
+  "volume" : 840.0,
+  "displayName" : "Women's Cotton T-Shirt",
+  "ID" : "PCL011",
+  "dimension" : {
+    "volume" : 840.0,
+    "volumeInCm3" : 840.0,
+    "valid" : true,
+    "p" : 28.0,
+    "l" : 20.0,
+    "t" : 1.5,
+    "unit" : "cm"
+  },
+  "weight" : 0.2,
+  "itemType" : "Clothing",
+  "status" : "REGISTERED",
+  "description" : "Women's Cotton T-Shirt"
+}, {
+  "volume" : 1500.0,
+  "displayName" : "Handmade Wooden Photo Frame",
+  "ID" : "PCL009",
+  "dimension" : {
+    "volume" : 1500.0,
+    "volumeInCm3" : 1500.0,
+    "valid" : true,
+    "p" : 25.0,
+    "l" : 20.0,
+    "t" : 3.0,
+    "unit" : "cm"
+  },
+  "weight" : 0.8,
+  "itemType" : "Home Decor",
+  "status" : "REGISTERED",
+  "description" : "Handmade Wooden Photo Frame"
 } ]

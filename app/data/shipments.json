@@ -69,7 +69,7 @@
   "type" : "INTERNATIONAL",
   "status" : "SHIPMENT_PROCESSING",
   "createdDate" : "2025-01-14T16:20:00",
-  "latestUpdatedDate" : "2025-06-06T20:08:11.69897991",
+  "latestUpdatedDate" : "2025-06-06T23:10:43.617184738",
   "log" : [ {
     "timestamp" : "2025-01-14T16:20:00",
     "status" : "SHIPMENT_PENDING",
@@ -108,33 +108,6 @@
     "taxDocPath" : "customs_documents/SHP002_customs.pdf"
   },
   "shipmentConcreteType" : "international"
-}, {
-  "totalWeight" : 0.0,
-  "parcelCount" : 0,
-  "latestLogEntry" : {
-    "timestamp" : "2025-06-06T14:35:39.888793149",
-    "status" : "SHIPMENT_PENDING",
-    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
-  },
-  "shipmentID" : "SHP033",
-  "noResi" : "SPX14660",
-  "destAddress" : "1234",
-  "type" : "DOMESTIC",
-  "status" : "SHIPMENT_PENDING",
-  "createdDate" : "2025-06-06T14:35:39.888719612",
-  "latestUpdatedDate" : "2025-06-06T14:35:39.888815472",
-  "log" : [ {
-    "timestamp" : "2025-06-06T14:35:39.888793149",
-    "status" : "SHIPMENT_PENDING",
-    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
-  } ],
-  "sender" : "4132",
-  "senderTelephone" : "413241324132",
-  "receiver" : "4321",
-  "receiverTelephone" : "412343214132",
-  "itemList" : [ ],
-  "assignedCourierId" : null,
-  "shipmentConcreteType" : "domestic"
 }, {
   "totalWeight" : 0.0,
   "parcelCount" : 0,
@@ -191,6 +164,508 @@
   "receiver" : "1234",
   "receiverTelephone" : "123412341234",
   "itemList" : [ ],
+  "assignedCourierId" : null,
+  "shipmentConcreteType" : "domestic"
+}, {
+  "totalWeight" : 3.5000000596046448,
+  "parcelCount" : 3,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-06T09:15:30",
+    "status" : "SHIPMENT_AWAITING_COURIER",
+    "message" : "Paket siap untuk diambil kurir."
+  },
+  "shipmentID" : "SHP701",
+  "noResi" : "SPX70001",
+  "destAddress" : "Jl. Diponegoro No. 88, Semarang, Jawa Tengah 50241",
+  "type" : "DOMESTIC",
+  "status" : "SHIPMENT_AWAITING_COURIER",
+  "createdDate" : "2025-06-05T14:20:00",
+  "latestUpdatedDate" : "2025-06-06T09:15:30",
+  "log" : [ {
+    "timestamp" : "2025-06-05T14:20:00",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  }, {
+    "timestamp" : "2025-06-05T16:45:00",
+    "status" : "SHIPMENT_PROCESSING",
+    "message" : "Pengiriman sedang diproses di gudang."
+  }, {
+    "timestamp" : "2025-06-06T09:15:30",
+    "status" : "SHIPMENT_AWAITING_COURIER",
+    "message" : "Paket siap untuk diambil kurir."
+  } ],
+  "sender" : "Electronics Store Central",
+  "senderTelephone" : "024-76543210",
+  "receiver" : "Andi Prasetyo",
+  "receiverTelephone" : "081987654321",
+  "itemList" : [ {
+    "volume" : 0.0,
+    "displayName" : "Gaming Keyboard RGB Mechanical",
+    "ID" : "PCL011",
+    "dimension" : null,
+    "weight" : 1.2,
+    "itemType" : "Electronics",
+    "status" : "SHIPMENT_AWAITING_COURIER",
+    "description" : "Gaming Keyboard RGB Mechanical"
+  }, {
+    "volume" : 0.0,
+    "displayName" : "Wireless Gaming Mouse 16000 DPI",
+    "ID" : "PCL012",
+    "dimension" : null,
+    "weight" : 0.8,
+    "itemType" : "Electronics",
+    "status" : "SHIPMENT_AWAITING_COURIER",
+    "description" : "Wireless Gaming Mouse 16000 DPI"
+  }, {
+    "volume" : 0.0,
+    "displayName" : "USB Webcam 1080p HD",
+    "ID" : "PCL013",
+    "dimension" : null,
+    "weight" : 1.5,
+    "itemType" : "Electronics",
+    "status" : "SHIPMENT_AWAITING_COURIER",
+    "description" : "USB Webcam 1080p HD"
+  } ],
+  "assignedCourierId" : "courier003",
+  "shipmentConcreteType" : "domestic"
+}, {
+  "totalWeight" : 2.799999952316284,
+  "parcelCount" : 1,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-05T11:30:00",
+    "status" : "SHIPMENT_ARRIVED",
+    "message" : "Paket telah sampai di tujuan dan diterima oleh penerima."
+  },
+  "shipmentID" : "SHP702",
+  "noResi" : "SPX70002",
+  "destAddress" : "Komplek Perumahan Green Valley Blok C No. 15, Medan, Sumatera Utara 20371",
+  "type" : "DOMESTIC",
+  "status" : "SHIPMENT_ARRIVED",
+  "createdDate" : "2025-06-03T08:00:00",
+  "latestUpdatedDate" : "2025-06-05T11:30:00",
+  "log" : [ {
+    "timestamp" : "2025-06-03T08:00:00",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  }, {
+    "timestamp" : "2025-06-03T10:15:00",
+    "status" : "SHIPMENT_PROCESSING",
+    "message" : "Pengiriman sedang diproses di gudang."
+  }, {
+    "timestamp" : "2025-06-03T14:30:00",
+    "status" : "SHIPMENT_AWAITING_COURIER",
+    "message" : "Paket siap untuk diambil kurir."
+  }, {
+    "timestamp" : "2025-06-04T07:45:00",
+    "status" : "SHIPMENT_SHIPPED",
+    "message" : "Paket telah dikirim oleh kurir."
+  }, {
+    "timestamp" : "2025-06-05T11:30:00",
+    "status" : "SHIPMENT_ARRIVED",
+    "message" : "Paket telah sampai di tujuan dan diterima oleh penerima."
+  } ],
+  "sender" : "Book Heaven Store",
+  "senderTelephone" : "061-12345678",
+  "receiver" : "Maya Sari",
+  "receiverTelephone" : "082123456789",
+  "itemList" : [ {
+    "volume" : 0.0,
+    "displayName" : "Collection of 5 Programming Books (Java, Python, JavaScript)",
+    "ID" : "PCL014",
+    "dimension" : null,
+    "weight" : 2.8,
+    "itemType" : "Books",
+    "status" : "SHIPMENT_ARRIVED",
+    "description" : "Collection of 5 Programming Books (Java, Python, JavaScript)"
+  } ],
+  "assignedCourierId" : "courier004",
+  "shipmentConcreteType" : "domestic"
+}, {
+  "totalWeight" : 1.9000000059604645,
+  "parcelCount" : 2,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-06T16:20:00",
+    "status" : "SHIPMENT_PROCESSING",
+    "message" : "Dokumen bea cukai sedang diproses."
+  },
+  "shipmentID" : "SHP703",
+  "noResi" : "SPX70003",
+  "destAddress" : "789 Orchard Road, Singapore 238840, Singapore",
+  "type" : "INTERNATIONAL",
+  "status" : "SHIPMENT_PROCESSING",
+  "createdDate" : "2025-06-06T08:30:00",
+  "latestUpdatedDate" : "2025-06-06T23:10:43.62207318",
+  "log" : [ {
+    "timestamp" : "2025-06-06T08:30:00",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  }, {
+    "timestamp" : "2025-06-06T16:20:00",
+    "status" : "SHIPMENT_PROCESSING",
+    "message" : "Dokumen bea cukai sedang diproses."
+  } ],
+  "sender" : "Indonesian Craft House",
+  "senderTelephone" : "0274-987654",
+  "receiver" : "Lim Wei Ming",
+  "receiverTelephone" : "+65-9876-5432",
+  "itemList" : [ {
+    "volume" : 0.0,
+    "displayName" : "Premium Batik Silk Scarf Handmade",
+    "ID" : "PCL015",
+    "dimension" : null,
+    "weight" : 0.4,
+    "itemType" : "Textile",
+    "status" : "SHIPMENT_PROCESSING",
+    "description" : "Premium Batik Silk Scarf Handmade"
+  }, {
+    "volume" : 0.0,
+    "displayName" : "Traditional Indonesian Wood Carving Art",
+    "ID" : "PCL016",
+    "dimension" : null,
+    "weight" : 1.5,
+    "itemType" : "Handicraft",
+    "status" : "SHIPMENT_PROCESSING",
+    "description" : "Traditional Indonesian Wood Carving Art"
+  } ],
+  "assignedCourierId" : null,
+  "customsData" : {
+    "taxCode" : "6214.20.00",
+    "taxDocPath" : "customs_documents/SHP703_customs.pdf"
+  },
+  "shipmentConcreteType" : "international"
+}, {
+  "totalWeight" : 0.6000000238418579,
+  "parcelCount" : 1,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-06T13:45:00",
+    "status" : "SHIPMENT_SHIPPED",
+    "message" : "Paket telah dikirim oleh kurir."
+  },
+  "shipmentID" : "SHP704",
+  "noResi" : "SPX70004",
+  "destAddress" : "Jl. Pahlawan No. 67, Denpasar, Bali 80239",
+  "type" : "DOMESTIC",
+  "status" : "SHIPMENT_SHIPPED",
+  "createdDate" : "2025-06-06T07:15:00",
+  "latestUpdatedDate" : "2025-06-06T13:45:00",
+  "log" : [ {
+    "timestamp" : "2025-06-06T07:15:00",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  }, {
+    "timestamp" : "2025-06-06T09:30:00",
+    "status" : "SHIPMENT_PROCESSING",
+    "message" : "Pengiriman sedang diproses di gudang."
+  }, {
+    "timestamp" : "2025-06-06T11:00:00",
+    "status" : "SHIPMENT_AWAITING_COURIER",
+    "message" : "Paket siap untuk diambil kurir."
+  }, {
+    "timestamp" : "2025-06-06T13:45:00",
+    "status" : "SHIPMENT_SHIPPED",
+    "message" : "Paket telah dikirim oleh kurir."
+  } ],
+  "sender" : "Pharmacy Plus",
+  "senderTelephone" : "0361-123456",
+  "receiver" : "Kadek Suartana",
+  "receiverTelephone" : "081339876543",
+  "itemList" : [ {
+    "volume" : 0.0,
+    "displayName" : "Vitamin D3 1000 IU Soft Capsules (60 pcs)",
+    "ID" : "PCL017",
+    "dimension" : null,
+    "weight" : 0.6,
+    "itemType" : "Health",
+    "status" : "SHIPMENT_SHIPPED",
+    "description" : "Vitamin D3 1000 IU Soft Capsules (60 pcs)"
+  } ],
+  "assignedCourierId" : "courier002",
+  "shipmentConcreteType" : "domestic"
+}, {
+  "totalWeight" : 4.200000107288361,
+  "parcelCount" : 4,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-04T09:20:00",
+    "status" : "SHIPMENT_FAILED",
+    "message" : "Pengiriman gagal karena alamat tidak lengkap."
+  },
+  "shipmentID" : "SHP705",
+  "noResi" : "SPX70005",
+  "destAddress" : "Incomplete Address, Makassar",
+  "type" : "DOMESTIC",
+  "status" : "SHIPMENT_FAILED",
+  "createdDate" : "2025-06-02T15:45:00",
+  "latestUpdatedDate" : "2025-06-04T09:20:00",
+  "log" : [ {
+    "timestamp" : "2025-06-02T15:45:00",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  }, {
+    "timestamp" : "2025-06-03T08:15:00",
+    "status" : "SHIPMENT_PROCESSING",
+    "message" : "Pengiriman sedang diproses di gudang."
+  }, {
+    "timestamp" : "2025-06-03T14:30:00",
+    "status" : "SHIPMENT_AWAITING_COURIER",
+    "message" : "Paket siap untuk diambil kurir."
+  }, {
+    "timestamp" : "2025-06-03T16:00:00",
+    "status" : "SHIPMENT_SHIPPED",
+    "message" : "Paket telah dikirim oleh kurir."
+  }, {
+    "timestamp" : "2025-06-04T09:20:00",
+    "status" : "SHIPMENT_FAILED",
+    "message" : "Pengiriman gagal karena alamat tidak lengkap."
+  } ],
+  "sender" : "Sports Equipment Store",
+  "senderTelephone" : "0411-987654",
+  "receiver" : "Unknown Customer",
+  "receiverTelephone" : "081234567890",
+  "itemList" : [ {
+    "volume" : 0.0,
+    "displayName" : "Wilson Official Basketball Size 7",
+    "ID" : "PCL018",
+    "dimension" : null,
+    "weight" : 0.8,
+    "itemType" : "Sports",
+    "status" : "SHIPMENT_FAILED",
+    "description" : "Wilson Official Basketball Size 7"
+  }, {
+    "volume" : 0.0,
+    "displayName" : "Professional Tennis Racket Carbon Fiber",
+    "ID" : "PCL019",
+    "dimension" : null,
+    "weight" : 1.2,
+    "itemType" : "Sports",
+    "status" : "SHIPMENT_FAILED",
+    "description" : "Professional Tennis Racket Carbon Fiber"
+  }, {
+    "volume" : 0.0,
+    "displayName" : "Adidas Official Football Size 5",
+    "ID" : "PCL020",
+    "dimension" : null,
+    "weight" : 1.1,
+    "itemType" : "Sports",
+    "status" : "SHIPMENT_FAILED",
+    "description" : "Adidas Official Football Size 5"
+  }, {
+    "volume" : 0.0,
+    "displayName" : "Yonex Badminton Shuttlecock Feather (12 pcs)",
+    "ID" : "PCL021",
+    "dimension" : null,
+    "weight" : 1.1,
+    "itemType" : "Sports",
+    "status" : "SHIPMENT_FAILED",
+    "description" : "Yonex Badminton Shuttlecock Feather (12 pcs)"
+  } ],
+  "assignedCourierId" : "courier005",
+  "shipmentConcreteType" : "domestic"
+}, {
+  "totalWeight" : 0.0,
+  "parcelCount" : 0,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-06T21:12:15.890090211",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Detail pengiriman diperbarui."
+  },
+  "shipmentID" : "SHP033",
+  "noResi" : "SPX14660",
+  "destAddress" : "1234",
+  "type" : "DOMESTIC",
+  "status" : "SHIPMENT_PENDING",
+  "createdDate" : "2025-06-06T14:35:39.888719612",
+  "latestUpdatedDate" : "2025-06-06T21:12:15.890120846",
+  "log" : [ {
+    "timestamp" : "2025-06-06T14:35:39.888793149",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  }, {
+    "timestamp" : "2025-06-06T21:12:15.890090211",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Detail pengiriman diperbarui."
+  } ],
+  "sender" : "puki",
+  "senderTelephone" : "413241324132",
+  "receiver" : "kima",
+  "receiverTelephone" : "412343214132",
+  "itemList" : [ ],
+  "assignedCourierId" : null,
+  "shipmentConcreteType" : "domestic"
+}, {
+  "totalWeight" : 0.0,
+  "parcelCount" : 0,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-06T22:50:29.368994069",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  },
+  "shipmentID" : "SHP695",
+  "noResi" : "SPX88415",
+  "destAddress" : "1234",
+  "type" : "DOMESTIC",
+  "status" : "SHIPMENT_PENDING",
+  "createdDate" : "2025-06-06T22:50:29.368929386",
+  "latestUpdatedDate" : "2025-06-06T22:50:29.369006202",
+  "log" : [ {
+    "timestamp" : "2025-06-06T22:50:29.368994069",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  } ],
+  "sender" : "tes",
+  "senderTelephone" : "123412341234",
+  "receiver" : "tis",
+  "receiverTelephone" : "431243214321",
+  "itemList" : [ ],
+  "assignedCourierId" : null,
+  "shipmentConcreteType" : "domestic"
+}, {
+  "totalWeight" : 0.0,
+  "parcelCount" : 0,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-06T22:51:52.801324026",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Detail pengiriman diperbarui."
+  },
+  "shipmentID" : "SHP311",
+  "noResi" : "SPX53675",
+  "destAddress" : "1234",
+  "type" : "DOMESTIC",
+  "status" : "SHIPMENT_PENDING",
+  "createdDate" : "2025-06-06T22:51:16.898216788",
+  "latestUpdatedDate" : "2025-06-06T22:51:52.801338814",
+  "log" : [ {
+    "timestamp" : "2025-06-06T22:51:16.898240343",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  }, {
+    "timestamp" : "2025-06-06T22:51:52.801324026",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Detail pengiriman diperbarui."
+  } ],
+  "sender" : "kontol",
+  "senderTelephone" : "123412341234",
+  "receiver" : "tolkon",
+  "receiverTelephone" : "432141324213",
+  "itemList" : [ ],
+  "assignedCourierId" : null,
+  "shipmentConcreteType" : "domestic"
+}, {
+  "totalWeight" : 0.0,
+  "parcelCount" : 0,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-06T22:53:31.564731106",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  },
+  "shipmentID" : "SHP527",
+  "noResi" : "SPX96303",
+  "destAddress" : "4123",
+  "type" : "DOMESTIC",
+  "status" : "SHIPMENT_PENDING",
+  "createdDate" : "2025-06-06T22:53:31.5647227",
+  "latestUpdatedDate" : "2025-06-06T22:53:31.564732428",
+  "log" : [ {
+    "timestamp" : "2025-06-06T22:53:31.564731106",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  } ],
+  "sender" : "asdasdas",
+  "senderTelephone" : "12341234213",
+  "receiver" : "asdasdsa",
+  "receiverTelephone" : "123421343241",
+  "itemList" : [ ],
+  "assignedCourierId" : null,
+  "shipmentConcreteType" : "domestic"
+}, {
+  "totalWeight" : 0.0,
+  "parcelCount" : 0,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-06T23:02:14.387953182",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  },
+  "shipmentID" : "SHP329",
+  "noResi" : "SPX57174",
+  "destAddress" : "1234",
+  "type" : "DOMESTIC",
+  "status" : "SHIPMENT_PENDING",
+  "createdDate" : "2025-06-06T23:02:14.387926191",
+  "latestUpdatedDate" : "2025-06-06T23:02:14.387961758",
+  "log" : [ {
+    "timestamp" : "2025-06-06T23:02:14.387953182",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  } ],
+  "sender" : "KONTOLLLLLLLLLLLLLLL",
+  "senderTelephone" : "123412341324",
+  "receiver" : "tes",
+  "receiverTelephone" : "43241324123",
+  "itemList" : [ ],
+  "assignedCourierId" : "courier002",
+  "shipmentConcreteType" : "domestic"
+}, {
+  "totalWeight" : 1.0000000149011612,
+  "parcelCount" : 2,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-06T23:12:12.864442887",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Detail pengiriman diperbarui."
+  },
+  "shipmentID" : "SHP345",
+  "noResi" : "SPX36833",
+  "destAddress" : "1234",
+  "type" : "DOMESTIC",
+  "status" : "SHIPMENT_PENDING",
+  "createdDate" : "2025-06-06T23:11:32.60885106",
+  "latestUpdatedDate" : "2025-06-06T23:12:12.86446545",
+  "log" : [ {
+    "timestamp" : "2025-06-06T23:11:32.608877831",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  }, {
+    "timestamp" : "2025-06-06T23:12:12.864442887",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Detail pengiriman diperbarui."
+  } ],
+  "sender" : "AOIWHDOIASHDSA",
+  "senderTelephone" : "12341234312",
+  "receiver" : "ASODHAOSI",
+  "receiverTelephone" : "13243212312",
+  "itemList" : [ {
+    "volume" : 840.0,
+    "displayName" : "Women's Cotton T-Shirt",
+    "ID" : "PCL011",
+    "dimension" : {
+      "volume" : 840.0,
+      "volumeInCm3" : 840.0,
+      "valid" : true,
+      "p" : 28.0,
+      "l" : 20.0,
+      "t" : 1.5,
+      "unit" : "cm"
+    },
+    "weight" : 0.2,
+    "itemType" : "Clothing",
+    "status" : "REGISTERED",
+    "description" : "Women's Cotton T-Shirt"
+  }, {
+    "volume" : 1500.0,
+    "displayName" : "Handmade Wooden Photo Frame",
+    "ID" : "PCL009",
+    "dimension" : {
+      "volume" : 1500.0,
+      "volumeInCm3" : 1500.0,
+      "valid" : true,
+      "p" : 25.0,
+      "l" : 20.0,
+      "t" : 3.0,
+      "unit" : "cm"
+    },
+    "weight" : 0.8,
+    "itemType" : "Home Decor",
+    "status" : "REGISTERED",
+    "description" : "Handmade Wooden Photo Frame"
+  } ],
   "assignedCourierId" : null,
   "shipmentConcreteType" : "domestic"
 } ]

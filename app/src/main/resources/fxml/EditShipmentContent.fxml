@@ -78,7 +78,7 @@
 
                <!-- Parcel Selection Section -->
                 <VBox spacing="16" styleClass="form-section">
-                    <Label text="📦 Parcel Selection" styleClass="section-title"/>
+                    <Label text="Parcel Selection" styleClass="section-title"/>
                     <Label text="Select parcels to include in this shipment (optional)" styleClass="section-subtitle"/>
                     
                     <HBox spacing="15" alignment="CENTER_LEFT">
@@ -129,6 +129,43 @@
                        </VBox>
                    </HBox>
                </VBox>
+
+               <!-- Courier Assignment Section -->
+                <VBox spacing="16" styleClass="form-section">
+                    <Label text="Courier Assignment (Optional)" styleClass="section-title"/>
+                    <Label text="Assign a courier to this shipment or leave unassigned for later assignment" styleClass="section-subtitle"/>
+                    
+                    <!-- Search and Filter for Couriers -->
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <TextField fx:id="courierSearchField" promptText="Search couriers..." prefWidth="200"/>
+                        <ComboBox fx:id="courierGenderFilter" promptText="All Genders" prefWidth="120"/>
+                        <Button text="Refresh Couriers" onAction="#handleRefreshCouriers" styleClass="secondary-button"/>
+                    </HBox>
+                    
+                    <!-- Couriers Table -->
+                    <VBox spacing="8">
+                        <Label text="Available Couriers:" styleClass="field-label"/>
+                        <TableView fx:id="availableCouriersTable" prefHeight="200" styleClass="couriers-selection-table">
+                            <columns>
+                                <TableColumn fx:id="selectCourierColumn" text="Select" prefWidth="60"/>
+                                <TableColumn fx:id="courierIdColumn" text="Courier ID" prefWidth="100"/>
+                                <TableColumn fx:id="courierNameColumn" text="Full Name" prefWidth="150"/>
+                                <TableColumn fx:id="courierGenderColumn" text="Gender" prefWidth="80"/>
+                                <TableColumn fx:id="courierStatusColumn" text="Status" prefWidth="80"/>
+                            </columns>
+                            <placeholder>
+                                <Label text="No available couriers found" />
+                            </placeholder>
+                        </TableView>
+                    </VBox>
+                    
+                    <!-- Selected Courier Display -->
+                    <VBox spacing="8">
+                        <Label text="Selected Courier:" styleClass="field-label"/>
+                        <TextField fx:id="selectedCourierDisplay" promptText="No courier selected" disable="true"/>
+                        <Button text="Clear Selection" onAction="#handleClearCourierSelection" styleClass="secondary-button" prefWidth="150"/>
+                    </VBox>
+                </VBox>
                
                <!-- Action Buttons -->
                <HBox spacing="15" alignment="CENTER">

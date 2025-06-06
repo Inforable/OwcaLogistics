@@ -108,9 +108,9 @@ public class App extends Application {
             // Initialize services
             AuthenticationService authService = AuthenticationService.getInstance(userRepository);
             IParcelService parcelService = new ParcelService(parcelRepository);
-            IShipmentService shipmentService = new ShipmentService(
-                shipmentRepository, parcelService, userRepository, authService);
             ICourierService courierService = new CourierService(userRepository);
+            IShipmentService shipmentService = new ShipmentService(
+                shipmentRepository, parcelService, userRepository, authService, courierService);
             SettingsService settingsService = SettingsService.getInstance(settingsRepository, authService);
             DigitalClockService digitalClockService = DigitalClockService.getInstance();
             
