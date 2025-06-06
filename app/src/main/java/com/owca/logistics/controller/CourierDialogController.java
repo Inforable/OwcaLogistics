@@ -45,7 +45,7 @@ public class CourierDialogController {
         // Set default image
         setDefaultImage();
         
-        System.out.println("✅ CourierDialogController initialized");
+        System.out.println("CourierDialogController initialized");
     }
     
     private void updatePhotoPreview(String photoUrl) {

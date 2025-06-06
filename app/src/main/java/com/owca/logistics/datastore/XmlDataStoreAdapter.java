@@ -24,8 +24,7 @@ import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 
 import com.owca.logistics.model.*;
-import com.owca.logistics.enums.UserRole;
-import com.owca.logistics.enums.Gender;
+import com.owca.logistics.enums.*;
 
 import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBException;
@@ -46,9 +45,16 @@ public class XmlDataStoreAdapter<T> implements IDataStoreAdapter<T> {
             System.err.println("Peringatan: Data untuk disimpan adalah null. File XML tidak akan diubah: " + filePath);
             return;
         }
+        
         // Special case for User objects
         if (!data.isEmpty() && data.get(0) instanceof User) {
             saveUsersDirectly(data, filePath);
+            return;
+        }
+        
+        // Special case for Shipment objects
+        if (!data.isEmpty() && data.get(0) instanceof Shipment) {
+            saveShipmentsDirectly(data, filePath);
             return;
         }
         
@@ -109,6 +115,11 @@ public class XmlDataStoreAdapter<T> implements IDataStoreAdapter<T> {
         if (User.class.equals(elementClass)) {
                 return loadUsersDirectly(filePath, elementClass);
             }
+        
+        if (Shipment.class.equals(elementClass)) {
+            return loadShipmentsDirectly(filePath, elementClass);
+        }
+        
         File file = new File(filePath);
         if (!file.exists() || file.length() == 0) {
             return new ArrayList<>();
@@ -350,6 +361,357 @@ public class XmlDataStoreAdapter<T> implements IDataStoreAdapter<T> {
             System.err.println("Error saving users directly: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<T> loadShipmentsDirectly(String filePath, Class<T> elementClass) {
+        try {
+            List<T> result = new ArrayList<>();
+            File file = new File(filePath);
+            
+            if (!file.exists()) {
+                return result;
+            }
+            
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder builder = factory.newDocumentBuilder();
+            Document doc = builder.parse(file);
+            
+            NodeList shipmentNodes = doc.getElementsByTagName("shipment");
+            for (int i = 0; i < shipmentNodes.getLength(); i++) {
+                Element shipmentElement = (Element) shipmentNodes.item(i);
+                String type = getTextContent(shipmentElement, "shipmentConcreteType");
+                
+                Shipment shipment = null;
+                if ("domestic".equals(type)) {
+                    shipment = new DomesticShipment();
+                } else if ("international".equals(type)) {
+                    shipment = new InternationalShipment();
+                }
+                
+                if (shipment != null && elementClass.isInstance(shipment)) {
+                    mapShipmentFromXml(shipmentElement, shipment);
+                    result.add(elementClass.cast(shipment));
+                }
+            }
+            
+            return result;
+        } catch (Exception e) {
+            System.err.println("Error loading shipments directly: " + e.getMessage());
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    private void mapShipmentFromXml(Element el, Shipment shipment) {
+        // Basic shipment properties
+        if (getTextContent(el, "shipmentID") != null)
+            shipment.setShipmentID(getTextContent(el, "shipmentID"));
+        if (getTextContent(el, "noResi") != null)
+            shipment.setNoResi(getTextContent(el, "noResi"));
+        if (getTextContent(el, "destAddress") != null)
+            shipment.setDestAddress(getTextContent(el, "destAddress"));
+        if (getTextContent(el, "sender") != null)
+            shipment.setSender(getTextContent(el, "sender"));
+        if (getTextContent(el, "senderTelephone") != null)
+            shipment.setSenderTelephone(getTextContent(el, "senderTelephone"));
+        if (getTextContent(el, "receiver") != null)
+            shipment.setReceiver(getTextContent(el, "receiver"));
+        if (getTextContent(el, "receiverTelephone") != null)
+            shipment.setReceiverTelephone(getTextContent(el, "receiverTelephone"));
+        if (getTextContent(el, "assignedCourierId") != null)
+            shipment.setAssignedCourierId(getTextContent(el, "assignedCourierId"));
+        
+        // Enum fields
+        String typeStr = getTextContent(el, "type");
+        if (typeStr != null) {
+            try {
+                shipment.setType(ShipmentType.valueOf(typeStr));
+            } catch (IllegalArgumentException e) {
+                System.err.println("Invalid shipment type: " + typeStr);
+            }
+        }
+        
+        String statusStr = getTextContent(el, "status");
+        if (statusStr != null) {
+            try {
+                shipment.setStatus(ShipmentStatus.valueOf(statusStr));
+            } catch (IllegalArgumentException e) {
+                System.err.println("Invalid shipment status: " + statusStr);
+            }
+        }
+        
+        // Date fields
+        String createdDateStr = getTextContent(el, "createdDate");
+        if (createdDateStr != null && !createdDateStr.isEmpty()) {
+            try {
+                shipment.setCreatedDate(LocalDateTime.parse(createdDateStr));
+            } catch (Exception e) {
+                System.err.println("Failed to parse createdDate: " + createdDateStr);
+            }
+        }
+        
+        String updatedDateStr = getTextContent(el, "latestUpdatedDate");
+        if (updatedDateStr != null && !updatedDateStr.isEmpty()) {
+            try {
+                shipment.setLatestUpdatedDate(LocalDateTime.parse(updatedDateStr));
+            } catch (Exception e) {
+                System.err.println("Failed to parse latestUpdatedDate: " + updatedDateStr);
+            }
+        }
+        
+        // Handle parcels list
+        NodeList parcelNodes = el.getElementsByTagName("parcel");
+        List<Parcel> parcels = new ArrayList<>();
+        for (int i = 0; i < parcelNodes.getLength(); i++) {
+            Element parcelEl = (Element) parcelNodes.item(i);
+            Parcel parcel = mapParcelFromXml(parcelEl);
+            if (parcel != null) {
+                parcels.add(parcel);
+            }
+        }
+        shipment.setItemList(parcels);
+        
+        // Handle logs list
+        NodeList logNodes = el.getElementsByTagName("shipmentLog");
+        List<ShipmentLog> logs = new ArrayList<>();
+        for (int i = 0; i < logNodes.getLength(); i++) {
+            Element logEl = (Element) logNodes.item(i);
+            ShipmentLog log = mapShipmentLogFromXml(logEl);
+            if (log != null) {
+                logs.add(log);
+            }
+        }
+        shipment.setLog(logs);
+        
+        // Handle subclass-specific fields
+        if (shipment instanceof DomesticShipment) {
+            DomesticShipment domestic = (DomesticShipment) shipment;
+            // Add domestic-specific field mapping here if any
+        } else if (shipment instanceof InternationalShipment) {
+            InternationalShipment international = (InternationalShipment) shipment;
+            // Handle customs data
+            Element customsEl = (Element) el.getElementsByTagName("customsData").item(0);
+            if (customsEl != null) {
+                CustomsData customs = mapCustomsDataFromXml(customsEl);
+                international.setCustomsData(customs);
+            }
+        }
+    }
+
+    private Parcel mapParcelFromXml(Element el) {
+        try {
+            Parcel parcel = new Parcel();
+            if (getTextContent(el, "ID") != null)
+                parcel.setID(getTextContent(el, "ID"));
+            if (getTextContent(el, "description") != null)
+                parcel.setDescription(getTextContent(el, "description"));
+            
+            String weightStr = getTextContent(el, "weight");
+            if (weightStr != null) {
+                parcel.setWeight(Float.parseFloat(weightStr));
+            }
+            
+            // Handle dimension if present
+            Element dimensionEl = (Element) el.getElementsByTagName("dimension").item(0);
+            if (dimensionEl != null) {
+                Dimension dimension = mapDimensionFromXml(dimensionEl);
+                parcel.setDimension(dimension);
+            }
+            
+            return parcel;
+        } catch (Exception e) {
+            System.err.println("Error mapping parcel from XML: " + e.getMessage());
+            return null;
+        }
+    }
+
+    private ShipmentLog mapShipmentLogFromXml(Element el) {
+        try {
+            String timestampStr = getTextContent(el, "timestamp");
+            String statusStr = getTextContent(el, "status");
+            String message = getTextContent(el, "message");
+            
+            LocalDateTime timestamp = LocalDateTime.parse(timestampStr);
+            ShipmentStatus status = ShipmentStatus.valueOf(statusStr);
+            
+            return new ShipmentLog(timestamp, status, message);
+        } catch (Exception e) {
+            System.err.println("Error mapping shipment log from XML: " + e.getMessage());
+            return null;
+        }
+    }
+
+    private CustomsData mapCustomsDataFromXml(Element el) {
+        try {
+            String taxCode = getTextContent(el, "taxCode");
+            String taxDocPath = getTextContent(el, "taxDocPath");
+            
+            if (taxCode != null || taxDocPath != null) {
+                return new CustomsData(taxCode, taxDocPath);
+            }
+            
+            return new CustomsData(); // Default constructor
+        } catch (Exception e) {
+            System.err.println("Error mapping customs data from XML: " + e.getMessage());
+            return null;
+        }
+    }
+
+    private Dimension mapDimensionFromXml(Element el) {
+        try {
+            String lengthStr = getTextContent(el, "length");
+            String widthStr = getTextContent(el, "width");
+            String heightStr = getTextContent(el, "height");
+            
+            if (lengthStr != null && widthStr != null && heightStr != null) {
+                return new Dimension(
+                    Float.parseFloat(lengthStr),
+                    Float.parseFloat(widthStr),
+                    Float.parseFloat(heightStr)
+                );
+            }
+            return null;
+        } catch (Exception e) {
+            System.err.println("Error mapping dimension from XML: " + e.getMessage());
+            return null;
+        }
+    }
+
+    private void saveShipmentsDirectly(List<T> data, String filePath) {
+        try {
+            // Create directory if it doesn't exist
+            Path parentDir = Paths.get(filePath).getParent();
+            if (parentDir != null && !Files.exists(parentDir)) {
+                Files.createDirectories(parentDir);
+            }
+            
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder builder = factory.newDocumentBuilder();
+            Document doc = builder.newDocument();
+            
+            // Create root elements
+            Element rootElement = doc.createElement("list-wrapper");
+            doc.appendChild(rootElement);
+            
+            Element itemsElement = doc.createElement("items");
+            rootElement.appendChild(itemsElement);
+            
+            // Add each shipment
+            for (T item : data) {
+                if (item instanceof Shipment) {
+                    Shipment shipment = (Shipment) item;
+                    Element shipmentElement = doc.createElement("shipment");
+                    itemsElement.appendChild(shipmentElement);
+                    
+                    // Add basic fields
+                    addElement(doc, shipmentElement, "shipmentID", shipment.getShipmentID());
+                    addElement(doc, shipmentElement, "noResi", shipment.getNoResi());
+                    addElement(doc, shipmentElement, "destAddress", shipment.getDestAddress());
+                    addElement(doc, shipmentElement, "type", shipment.getType() != null ? shipment.getType().toString() : null);
+                    addElement(doc, shipmentElement, "status", shipment.getStatus() != null ? shipment.getStatus().toString() : null);
+                    addElement(doc, shipmentElement, "createdDate", shipment.getCreatedDate() != null ? shipment.getCreatedDate().toString() : null);
+                    addElement(doc, shipmentElement, "latestUpdatedDate", shipment.getLatestUpdatedDate() != null ? shipment.getLatestUpdatedDate().toString() : null);
+                    addElement(doc, shipmentElement, "sender", shipment.getSender());
+                    addElement(doc, shipmentElement, "senderTelephone", shipment.getSenderTelephone());
+                    addElement(doc, shipmentElement, "receiver", shipment.getReceiver());
+                    addElement(doc, shipmentElement, "receiverTelephone", shipment.getReceiverTelephone());
+                    addElement(doc, shipmentElement, "assignedCourierId", shipment.getAssignedCourierId());
+                    
+                    // Add concrete type
+                    addElement(doc, shipmentElement, "shipmentConcreteType", shipment.getShipmentConcreteType());
+                    
+                    // Add parcels
+                    if (shipment.getItemList() != null && !shipment.getItemList().isEmpty()) {
+                        Element parcelsElement = doc.createElement("itemList");
+                        shipmentElement.appendChild(parcelsElement);
+                        
+                        for (Parcel parcel : shipment.getItemList()) {
+                            Element parcelElement = createParcelElement(doc, parcel);
+                            parcelsElement.appendChild(parcelElement);
+                        }
+                    }
+                    
+                    // Add logs
+                    if (shipment.getLog() != null && !shipment.getLog().isEmpty()) {
+                        Element logsElement = doc.createElement("log");
+                        shipmentElement.appendChild(logsElement);
+                        
+                        for (ShipmentLog log : shipment.getLog()) {
+                            Element logElement = createShipmentLogElement(doc, log);
+                            logsElement.appendChild(logElement);
+                        }
+                    }
+                    
+                    // Add subclass-specific fields
+                    if (shipment instanceof InternationalShipment) {
+                        InternationalShipment international = (InternationalShipment) shipment;
+                        if (international.getCustomsData() != null) {
+                            Element customsElement = createCustomsDataElement(doc, international.getCustomsData());
+                            shipmentElement.appendChild(customsElement);
+                        }
+                    }
+                }
+            }
+            
+            // Write to file
+            TransformerFactory transformerFactory = TransformerFactory.newInstance();
+            Transformer transformer = transformerFactory.newTransformer();
+            transformer.setOutputProperty(OutputKeys.INDENT, "yes");
+            transformer.setOutputProperty("{http://xml.apache.org/xslt}indent-amount", "4");
+            
+            DOMSource source = new DOMSource(doc);
+            StreamResult result = new StreamResult(new File(filePath));
+            transformer.transform(source, result);
+            
+        } catch (Exception e) {
+            System.err.println("Error saving shipments directly: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    private Element createParcelElement(Document doc, Parcel parcel) {
+        Element parcelElement = doc.createElement("parcel");
+        
+        addElement(doc, parcelElement, "ID", parcel.getID());
+        addElement(doc, parcelElement, "description", parcel.getDescription());
+        addElement(doc, parcelElement, "weight", String.valueOf(parcel.getWeight()));
+        
+        if (parcel.getDimension() != null) {
+            Element dimensionElement = createDimensionElement(doc, parcel.getDimension());
+            parcelElement.appendChild(dimensionElement);
+        }
+        
+        return parcelElement;
+    }
+
+    private Element createShipmentLogElement(Document doc, ShipmentLog log) {
+        Element logElement = doc.createElement("shipmentLog");
+        
+        addElement(doc, logElement, "timestamp", log.getTimestamp() != null ? log.getTimestamp().toString() : null);
+        addElement(doc, logElement, "status", log.getStatus() != null ? log.getStatus().toString() : null);
+        addElement(doc, logElement, "message", log.getMessage());
+        
+        return logElement;
+    }
+
+    private Element createCustomsDataElement(Document doc, CustomsData customs) {
+        Element customsElement = doc.createElement("customsData");
+        
+        addElement(doc, customsElement, "taxCode", customs.getTaxCode());
+        addElement(doc, customsElement, "taxDocPath", customs.getTaxDocPath());
+        
+        return customsElement;
+    }
+
+    private Element createDimensionElement(Document doc, Dimension dimension) {
+        Element dimensionElement = doc.createElement("dimension");
+        
+        addElement(doc, dimensionElement, "length", String.valueOf(dimension.getP()));
+        addElement(doc, dimensionElement, "width", String.valueOf(dimension.getL()));
+        addElement(doc, dimensionElement, "height", String.valueOf(dimension.getT()));
+        
+        return dimensionElement;
     }
 
     private void addElement(Document doc, Element parent, String name, String value) {

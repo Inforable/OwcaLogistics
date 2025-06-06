@@ -38,32 +38,39 @@ public class JsonDataStoreAdapter<T> implements IDataStoreAdapter<T> {
     @Override
     public void save(List<T> entities, String filePath) {
         try {
-            // ✅ Add debug logging before serialization
+            // Create parent directories if they don't exist
+            Path path = Paths.get(filePath);
+            Path parentDir = path.getParent();
+            if (parentDir != null && !Files.exists(parentDir)) {
+                Files.createDirectories(parentDir);
+                System.out.println("Created directories: " + parentDir);
+            }
+            // Add debug logging before serialization
             if (!entities.isEmpty()) {
                 T firstEntity = entities.get(0);
-                System.out.println("🔍 Serializing entity type: " + firstEntity.getClass().getSimpleName());
+                System.out.println("Serializing entity type: " + firstEntity.getClass().getSimpleName());
                 
                 // Log Jackson type info if it's a Shipment
                 if (firstEntity instanceof Shipment) {
                     Shipment shipment = (Shipment) firstEntity;
-                    System.out.println("🔍 Shipment type: " + shipment.getType());
-                    System.out.println("🔍 Shipment class: " + shipment.getClass().getCanonicalName());
+                    System.out.println("Shipment type: " + shipment.getType());
+                    System.out.println("Shipment class: " + shipment.getClass().getCanonicalName());
                 }
             }
             
             String jsonData = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(entities);
             
-            // ✅ Debug: Log first few lines of JSON
+            // Debug: Log first few lines of JSON
             String[] lines = jsonData.split("\n");
-            System.out.println("🔍 First few lines of serialized JSON:");
+            System.out.println("First few lines of serialized JSON:");
             for (int i = 0; i < Math.min(10, lines.length); i++) {
                 System.out.println("  " + lines[i]);
             }
             
             Files.write(Paths.get(filePath), jsonData.getBytes());
-            System.out.println("✅ Saved " + entities.size() + " entities to: " + filePath);
+            System.out.println("Saved " + entities.size() + " entities to: " + filePath);
         } catch (Exception e) {
-            System.err.println("❌ Failed to save entities: " + e.getMessage());
+            System.err.println("Failed to save entities: " + e.getMessage());
             e.printStackTrace();
             throw new RuntimeException("Failed to save data", e);
         }

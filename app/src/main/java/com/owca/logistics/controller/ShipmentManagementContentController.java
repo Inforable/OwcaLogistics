@@ -11,8 +11,8 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.util.Callback;
-import javafx.scene.image.ImageView; // ✅ Add this import
-import javafx.scene.image.Image;     // ✅ Add this import
+import javafx.scene.image.ImageView; // Add this import
+import javafx.scene.image.Image;     // Add this import
 
 import com.owca.logistics.component.HeaderController;
 import com.owca.logistics.datastore.IDataStoreAdapter;
@@ -159,7 +159,7 @@ public class ShipmentManagementContentController {
             @Override
             public TableCell<Shipment, Void> call(final TableColumn<Shipment, Void> param) {
                 return new TableCell<>() {
-                    // ✅ Create buttons with ImageView icons instead of text
+                    // Create buttons with ImageView icons instead of text
                     private final Button detailsBtn = createIconButton("/images/eye.png");
                     private final Button editBtn = createIconButton("/images/edit-button.png");
                     private final Button deleteBtn = createIconButton("/images/delete-button.png");
@@ -192,7 +192,7 @@ public class ShipmentManagementContentController {
     }
     
     /**
-     * ✅ Helper method to create button with icon
+     * Helper method to create button with icon
      */
     private Button createIconButton(String iconPath) {
         Button button = new Button();
@@ -203,7 +203,7 @@ public class ShipmentManagementContentController {
             icon.setPreserveRatio(true);
             button.setGraphic(icon);
         } catch (Exception e) {
-            System.err.println("❌ Failed to load icon: " + iconPath);
+            System.err.println("Failed to load icon: " + iconPath);
             // Fallback to text if icon fails to load
             switch (iconPath) {
                 case "/images/eye.png":
@@ -218,7 +218,7 @@ public class ShipmentManagementContentController {
             }
         }
         
-        // ✅ Remove default button styling
+        // Remove default button styling
         button.setStyle(
             "-fx-background-color: transparent; " +
             "-fx-border-color: transparent; " +
@@ -364,12 +364,12 @@ public class ShipmentManagementContentController {
             if (navigationController != null) {
                 navigationController.showNewShipment();
             } else {
-                System.err.println("❌ NavigationController not set!");
+                System.err.println("NavigationController not set!");
                 showAlert("Error", "Navigation not available");
             }
             
         } catch (Exception e) {
-            System.err.println("❌ Failed to navigate to new shipment: " + e.getMessage());
+            System.err.println("Failed to navigate to new shipment: " + e.getMessage());
             showAlert("Error", "Failed to load new shipment form: " + e.getMessage());
         }
     }
@@ -404,7 +404,7 @@ public class ShipmentManagementContentController {
     }
     
     private void handleDeleteShipment(Shipment shipment) {
-        // ✅ Check if shipment can be deleted
+        // Check if shipment can be deleted
         if (shipment.getStatus() != ShipmentStatus.SHIPMENT_PENDING) {
             showAlert("Cannot Delete", 
                 "Only pending shipments can be deleted.\n" +
@@ -427,7 +427,7 @@ public class ShipmentManagementContentController {
         confirmAlert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
                 try {
-                    // ✅ Implement actual delete functionality
+                    // Implement actual delete functionality
                     boolean deleteSuccess = shipmentService.deleteShipment(shipment.getShipmentID());
                     
                     if (deleteSuccess) {
@@ -438,7 +438,7 @@ public class ShipmentManagementContentController {
                         updateStatistics();
                         
                         showAlert("Success", "Shipment " + shipment.getShipmentID() + " deleted successfully!");
-                        System.out.println("✅ Deleted shipment: " + shipment.getShipmentID());
+                        System.out.println("Deleted shipment: " + shipment.getShipmentID());
                     } else {
                         showAlert("Error", "Failed to delete shipment. Please try again.");
                     }
@@ -447,7 +447,7 @@ public class ShipmentManagementContentController {
                     // Handle business rule violations
                     showAlert("Cannot Delete", e.getMessage());
                 } catch (Exception e) {
-                    System.err.println("❌ Failed to delete shipment: " + e.getMessage());
+                    System.err.println("Failed to delete shipment: " + e.getMessage());
                     e.printStackTrace();
                     showAlert("Error", "Failed to delete shipment: " + e.getMessage());
                 }

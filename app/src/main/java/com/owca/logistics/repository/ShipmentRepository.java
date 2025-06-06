@@ -62,7 +62,7 @@ public class ShipmentRepository extends AbstractFileRepository<Shipment, String>
                 .filter(shipment -> courierId.equals(shipment.getAssignedCourierId()))
                 .collect(Collectors.toList());
         } catch (Exception e) {
-            System.err.println("❌ Failed to find shipments by courier ID: " + e.getMessage());
+            System.err.println("Failed to find shipments by courier ID: " + e.getMessage());
             return new ArrayList<>();
         }
     }

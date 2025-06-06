@@ -18,7 +18,7 @@ public class CSSLoader {
      * Preloads and caches all CSS files at application startup
      */
     private static void preloadAllCSS() {
-        System.out.println("\n🔍 Preloading CSS files...");
+        System.out.println("\nPreloading CSS files...");
         
         // Define all possible CSS files to cache
         String[] cssFiles = {

@@ -159,7 +159,7 @@ public class AdminDashboardController implements NavigationController {
     }
 
     /**
-     * ✅ Navigate to new shipment form (implements NavigationController)
+     * Navigate to new shipment form (implements NavigationController)
      */
     @Override
     public void showNewShipment() {
@@ -167,7 +167,7 @@ public class AdminDashboardController implements NavigationController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/NewShipmentContent.fxml"));
             Node newShipmentContent = loader.load();
             
-            // ✅ Get controller and set navigation reference
+            // Get controller and set navigation reference
             NewShipmentContentController newShipmentController = loader.getController();
             newShipmentController.setNavigationController(this);
             
@@ -175,9 +175,9 @@ public class AdminDashboardController implements NavigationController {
             contentArea.getChildren().clear();
             contentArea.getChildren().add(newShipmentContent);
             
-            System.out.println("✅ New Shipment content loaded");
+            System.out.println("New Shipment content loaded");
         } catch (IOException e) {
-            System.err.println("❌ Failed to load New Shipment content: " + e.getMessage());
+            System.err.println("Failed to load New Shipment content: " + e.getMessage());
             e.printStackTrace();
             showAlert("Error", "Failed to load New Shipment form");
         }

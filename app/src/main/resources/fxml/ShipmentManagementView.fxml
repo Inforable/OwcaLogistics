@@ -33,7 +33,7 @@
                <ComboBox fx:id="statusFilter" promptText="All Status" prefWidth="150"/>
                <ComboBox fx:id="typeFilter" promptText="All Types" prefWidth="150"/>
                <TextField fx:id="searchField" promptText="Search by ID, Resi, or Name..." prefWidth="250"/>
-               <Button text="🔍 Search" onAction="#handleSearch" styleClass="search-button"/>
+               <Button text="Search" onAction="#handleSearch" styleClass="search-button"/>
                <Button text="Clear" onAction="#handleClearFilters" styleClass="clear-button"/>
            </HBox>
            

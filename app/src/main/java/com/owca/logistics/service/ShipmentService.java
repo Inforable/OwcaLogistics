@@ -43,8 +43,8 @@ public class ShipmentService implements IShipmentService {
     List<String> parcelIds, CustomsData customsData) {
         // ensureAdminPrivileges("membuat pengiriman baru"); // Sebaiknya diaktifkan
     
-        // ✅ DEBUG: Log incoming parameters
-        System.out.println("🔍 createNewShipment called with:");
+        // DEBUG: Log incoming parameters
+        System.out.println("createNewShipment called with:");
         System.out.println("  - shipmentID: " + shipmentID);
         System.out.println("  - parcelIds: " + (parcelIds != null ? parcelIds : "null"));
         System.out.println("  - parcelIds size: " + (parcelIds != null ? parcelIds.size() : "N/A"));
@@ -87,71 +87,71 @@ public class ShipmentService implements IShipmentService {
     
         List<Parcel> resolvedParcels = new ArrayList<>();
         if (parcelIds != null && !parcelIds.isEmpty()) {
-            // ✅ DEBUG: Log parcel processing start
-            System.out.println("🔍 Processing " + parcelIds.size() + " parcel IDs: " + parcelIds);
+            // DEBUG: Log parcel processing start
+            System.out.println("Processing " + parcelIds.size() + " parcel IDs: " + parcelIds);
             
             for (String parcelId : parcelIds) {
-                // ✅ DEBUG: Log each parcel processing
-                System.out.println("🔍 Processing parcel ID: " + parcelId);
+                // DEBUG: Log each parcel processing
+                System.out.println("Processing parcel ID: " + parcelId);
                 
                 Optional<Parcel> parcelOpt = parcelService.getParcelById(parcelId);
                 
                 if (!parcelOpt.isPresent()) {
-                    // ✅ DEBUG: Log parcel not found
-                    System.out.println("❌ Parcel not found: " + parcelId);
+                    // DEBUG: Log parcel not found
+                    System.out.println("Parcel not found: " + parcelId);
                     throw new IllegalArgumentException("Parcel dengan ID '" + parcelId + "' tidak ditemukan atau statusnya bukan REGISTERED.");
                 }
                 
                 Parcel parcel = parcelOpt.get();
-                // ✅ DEBUG: Log parcel found
-                System.out.println("✅ Found parcel: " + parcel.getID() + " with status: " + parcel.getStatus());
+                // DEBUG: Log parcel found
+                System.out.println("Found parcel: " + parcel.getID() + " with status: " + parcel.getStatus());
                 
                 if (parcel.getStatus() != ParcelSystemStatus.REGISTERED) {
-                    // ✅ DEBUG: Log wrong status
-                    System.out.println("❌ Parcel has wrong status: " + parcel.getStatus() + " (expected REGISTERED)");
+                    // DEBUG: Log wrong status
+                    System.out.println("Parcel has wrong status: " + parcel.getStatus() + " (expected REGISTERED)");
                     throw new IllegalArgumentException("Parcel dengan ID '" + parcelId + "' tidak ditemukan atau statusnya bukan REGISTERED.");
                 }
                 
                 resolvedParcels.add(parcel);
-                // ✅ DEBUG: Log parcel added
-                System.out.println("✅ Added parcel to resolved list: " + parcel.getID());
+                // DEBUG: Log parcel added
+                System.out.println("Added parcel to resolved list: " + parcel.getID());
             }
             // Builder.withParcels akan memanggil shipment.addParcel() yang mengupdate status parsel
         } else {
-            // ✅ DEBUG: Log no parcels
+            // DEBUG: Log no parcels
             System.out.println("⚠️ No parcel IDs provided to service (parcelIds is null or empty)");
         }
     
-        // ✅ DEBUG: Log resolved parcels
-        System.out.println("🔍 Total resolved parcels: " + resolvedParcels.size());
+        // DEBUG: Log resolved parcels
+        System.out.println("Total resolved parcels: " + resolvedParcels.size());
     
         Shipment newShipment = builder.build();
         
         // Set parsel setelah objek shipment utama (Domestic/International) dibuat oleh builder
         // agar metode addParcel di Shipment bisa dipanggil dengan benar
         if (!resolvedParcels.isEmpty()) {
-            // ✅ DEBUG: Log adding parcels to shipment
-            System.out.println("🔍 Adding " + resolvedParcels.size() + " parcels to shipment");
+            // DEBUG: Log adding parcels to shipment
+            System.out.println("Adding " + resolvedParcels.size() + " parcels to shipment");
             
             for(Parcel p : resolvedParcels) {
-                // ✅ DEBUG: Log each parcel addition
-                System.out.println("🔍 Adding parcel: " + p.getID() + " (current status: " + p.getStatus() + ")");
+                // DEBUG: Log each parcel addition
+                System.out.println("Adding parcel: " + p.getID() + " (current status: " + p.getStatus() + ")");
                 newShipment.addParcel(p);
-                // ✅ DEBUG: Log parcel status after addition
-                System.out.println("✅ Parcel added, new status: " + p.getStatus());
+                // DEBUG: Log parcel status after addition
+                System.out.println("Parcel added, new status: " + p.getStatus());
             }
             
-            // ✅ DEBUG: Log final parcel count
-            System.out.println("✅ All parcels added to shipment");
+            // DEBUG: Log final parcel count
+            System.out.println("All parcels added to shipment");
         } else {
-            // ✅ DEBUG: Log no parcels to add
+            // DEBUG: Log no parcels to add
             System.out.println("⚠️ No resolved parcels to add to shipment");
         }
     
-        // ✅ DEBUG: Log final shipment state before save
-        System.out.println("🔍 Final shipment parcel count before save: " + newShipment.getItemList().size());
+        // DEBUG: Log final shipment state before save
+        System.out.println("Final shipment parcel count before save: " + newShipment.getItemList().size());
         if (newShipment.getItemList().size() > 0) {
-            System.out.println("🔍 Parcels in shipment before save:");
+            System.out.println("Parcels in shipment before save:");
             for (Parcel p : newShipment.getItemList()) {
                 System.out.println("  - " + p.getID() + " (" + p.getStatus() + ")");
             }
@@ -160,8 +160,8 @@ public class ShipmentService implements IShipmentService {
         // Konstruktor Shipment sudah mengatur status awal ke PENDING dan membuat log awal.
         Shipment savedShipment = shipmentRepository.save(newShipment);
         
-        // ✅ DEBUG: Log final saved shipment state
-        System.out.println("🔍 Saved shipment parcel count: " + savedShipment.getItemList().size());
+        // DEBUG: Log final saved shipment state
+        System.out.println("Saved shipment parcel count: " + savedShipment.getItemList().size());
         
         return savedShipment;
     }
