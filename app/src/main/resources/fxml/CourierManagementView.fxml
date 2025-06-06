@@ -63,20 +63,13 @@
             <Label fx:id="totalCouriersLabel" text="0" styleClass="stat-number"/>
             <Label text="Total Couriers" styleClass="stat-label"/>
         </VBox>
-        <VBox styleClass="stat-card">
-            <Label fx:id="activeCouriersLabel" text="0" styleClass="stat-number"/>
-            <Label text="Active" styleClass="stat-label"/>
-        </VBox>
-        <VBox styleClass="stat-card">
-            <Label fx:id="inactiveCouriersLabel" text="0" styleClass="stat-number"/>
-            <Label text="Inactive" styleClass="stat-label"/>
-        </VBox>
     </HBox>
     
-    <!-- Couriers Table -->
+    <!-- Couriers Table with Pagination -->
     <VBox VBox.vgrow="ALWAYS">
         <Label text="Couriers List" styleClass="section-title"/>
-        <TableView fx:id="courierTable" VBox.vgrow="ALWAYS" styleClass="couriers-table">
+        <!-- Table without scroll -->
+        <TableView fx:id="courierTable" styleClass="couriers-table" prefHeight="400">
             <columns>
                 <TableColumn fx:id="courierIdColumn" text="Courier ID" prefWidth="100"/>
                 <TableColumn fx:id="nameColumn" text="Full Name" prefWidth="200"/>
@@ -86,5 +79,22 @@
                 <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="150"/>
             </columns>
         </TableView>
+        
+        <!-- Pagination Controls -->
+        <HBox alignment="CENTER" spacing="10" styleClass="pagination-container">
+            <Button fx:id="firstPageBtn" text="First" onAction="#goToFirstPage" styleClass="pagination-nav-button"/>
+            <Button fx:id="prevPageBtn" text="◀" onAction="#goToPreviousPage" styleClass="pagination-nav-button"/>
+            
+            <!-- Page number buttons container -->
+            <HBox fx:id="pageNumbersContainer" alignment="CENTER" spacing="5"/>
+            
+            <Button fx:id="nextPageBtn" text="▶" onAction="#goToNextPage" styleClass="pagination-nav-button"/>
+            <Button fx:id="lastPageBtn" text="Last" onAction="#goToLastPage" styleClass="pagination-nav-button"/>
+            
+            <!-- Page info -->
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="pageInfoLabel" text="Page 1 of 1" styleClass="pagination-info"/>
+            <ComboBox fx:id="itemsPerPageCombo" prefWidth="80" styleClass="pagination-combo"/>
+        </HBox>
     </VBox>
 </VBox>
