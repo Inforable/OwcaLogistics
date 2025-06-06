@@ -621,9 +621,22 @@ public class ShipmentManagementContentController {
         showAlert("Info", "Viewing shipment: " + shipment.getShipmentID());
     }
     
+    @FXML
     private void handleEditShipment(Shipment shipment) {
-        // TODO: Navigate to shipment edit form
-        showAlert("Info", "Editing shipment: " + shipment.getShipmentID());
+        try {
+            System.out.println("✏️ Loading edit form for shipment: " + shipment.getShipmentID());
+            
+            if (navigationController != null) {
+                navigationController.showEditShipment(shipment);
+            } else {
+                System.err.println("❌ NavigationController not set!");
+                showAlert("Error", "Navigation not available");
+            }
+            
+        } catch (Exception e) {
+            System.err.println("❌ Failed to load edit shipment form: " + e.getMessage());
+            showAlert("Error", "Failed to load edit form: " + e.getMessage());
+        }
     }
     
     private void handleDeleteShipment(Shipment shipment) {

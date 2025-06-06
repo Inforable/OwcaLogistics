@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.owca.logistics.controller.EditShipmentContentController"
+            styleClass="dashboard-container">
+   
+   <center>
+       <ScrollPane fitToWidth="true" styleClass="form-scroll">
+           <VBox spacing="20" styleClass="form-container">
+               <padding>
+                   <Insets top="20" right="40" bottom="20" left="40"/>
+               </padding>
+               
+               <!-- Form Header -->
+               <HBox alignment="CENTER_LEFT" spacing="20">
+                   <Label text="Edit Shipment" styleClass="page-title"/>
+               </HBox>
+               
+               <!-- Basic Information -->
+               <VBox spacing="15" styleClass="form-section">
+                   <HBox spacing="20">
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="Shipment ID*" styleClass="field-label"/>
+                           <TextField fx:id="shipmentIdField" promptText="Auto-generated" disable="true"/>
+                       </VBox>
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="No. Resi*" styleClass="field-label"/>
+                           <TextField fx:id="noResiField" promptText="SPX00001"/>
+                       </VBox>
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="Shipment Type*" styleClass="field-label"/>
+                           <!-- ✅ Fixed ComboBox - populate items in controller -->
+                           <ComboBox fx:id="typeComboBox" promptText="Select type"/>
+                       </VBox>
+                   </HBox>
+               </VBox>
+               
+               <!-- Sender Information -->
+               <VBox spacing="15" styleClass="form-section">
+                   <Label text="Sender Information" styleClass="section-title"/>
+                   
+                   <HBox spacing="20">
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="Sender Name*" styleClass="field-label"/>
+                           <TextField fx:id="senderNameField" promptText="Enter sender name"/>
+                       </VBox>
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="Sender Phone*" styleClass="field-label"/>
+                           <TextField fx:id="senderPhoneField" promptText="081234567890"/>
+                       </VBox>
+                   </HBox>
+               </VBox>
+               
+               <!-- Receiver Information -->
+               <VBox spacing="15" styleClass="form-section">
+                   <Label text="Receiver Information" styleClass="section-title"/>
+                   
+                   <HBox spacing="20">
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="Receiver Name*" styleClass="field-label"/>
+                           <TextField fx:id="receiverNameField" promptText="Enter receiver name"/>
+                       </VBox>
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="Receiver Phone*" styleClass="field-label"/>
+                           <TextField fx:id="receiverPhoneField" promptText="087654321098"/>
+                       </VBox>
+                   </HBox>
+                   
+                   <VBox spacing="5">
+                       <Label text="Destination Address*" styleClass="field-label"/>
+                       <TextArea fx:id="destinationField" promptText="Enter complete destination address" prefRowCount="3"/>
+                   </VBox>
+               </VBox>
+
+               <!-- Parcel Selection Section -->
+                <VBox spacing="16" styleClass="form-section">
+                    <Label text="📦 Parcel Selection" styleClass="section-title"/>
+                    <Label text="Select parcels to include in this shipment (optional)" styleClass="section-subtitle"/>
+                    
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <TextField fx:id="parcelSearchField" promptText="Search parcels..." prefWidth="200"/>
+                    </HBox>
+                    
+                    <!-- Available Parcels Table -->
+                    <VBox spacing="8">
+                        <Label text="Available Parcels:" styleClass="field-label"/>
+                        <TableView fx:id="availableParcelsTable" prefHeight="200" styleClass="parcels-selection-table">
+                            <columns>
+                                <TableColumn fx:id="selectParcelColumn" text="Select" prefWidth="60"/>
+                                <TableColumn fx:id="parcelIdColumn" text="Parcel ID" prefWidth="100"/>
+                                <TableColumn fx:id="parcelDescriptionColumn" text="Description" prefWidth="150"/>
+                                <TableColumn fx:id="parcelWeightColumn" text="Weight (g)" prefWidth="80"/>
+                                <TableColumn fx:id="parcelTypeColumn" text="Item Type" prefWidth="120"/>
+                                <TableColumn fx:id="parcelStatusColumn" text="Status" prefWidth="100"/>
+                            </columns>
+                            <placeholder>
+                                <Label text="No available parcels found" />
+                            </placeholder>
+                        </TableView>
+                    </VBox>
+                    
+                    <!-- Selected Parcels Summary -->
+                    <VBox spacing="8">
+                        <Label text="Selected Parcels:" styleClass="field-label"/>
+                        <ListView fx:id="selectedParcelsList" prefHeight="100" styleClass="selected-parcels-list">
+                            <placeholder>
+                                <Label text="No parcels selected" />
+                            </placeholder>
+                        </ListView>
+                    </VBox>
+                </VBox>
+               
+               <!-- Customs Information (for International) -->
+               <VBox spacing="15" styleClass="form-section" fx:id="customsSection" visible="false">
+                   <Label text="Customs Information" styleClass="section-title"/>
+                   
+                   <HBox spacing="20">
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="Tax Code (HS Code)" styleClass="field-label"/>
+                           <TextField fx:id="taxCodeField" promptText="e.g., 6205.20.00"/>
+                       </VBox>
+                       <VBox spacing="5" HBox.hgrow="ALWAYS">
+                           <Label text="Tax Document Path" styleClass="field-label"/>
+                           <TextField fx:id="taxDocPathField" promptText="customs_documents/document.pdf"/>
+                       </VBox>
+                   </HBox>
+               </VBox>
+               
+               <!-- Action Buttons -->
+               <HBox spacing="15" alignment="CENTER">
+                   <Button text="Cancel" onAction="#handleCancel" styleClass="secondary-button"/>
+                   <Button text="Update Shipment" onAction="#handleUpdateShipment" styleClass="primary-button"/>
+               </HBox>
+               
+           </VBox>
+       </ScrollPane>
+   </center>
+</BorderPane>

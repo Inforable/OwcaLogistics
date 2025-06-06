@@ -1,197 +1,256 @@
-[
-  {
-    "ID": "PCL001",
-    "description": "Smartphone Samsung Galaxy S23",
-    "weight": 0.5,
-    "status": "SHIPMENT_SHIPPED",
-    "dimension": {
-      "p": 15.5,
-      "l": 7.5,
-      "t": 0.8,
-      "unit": "cm"
-    },
-    "itemType": "Electronics"
+[ {
+  "volume" : 93.0,
+  "displayName" : "Smartphone Samsung Galaxy S23",
+  "ID" : "PCL001",
+  "dimension" : {
+    "volume" : 93.0,
+    "volumeInCm3" : 93.0,
+    "valid" : true,
+    "p" : 15.5,
+    "l" : 7.5,
+    "t" : 0.8,
+    "unit" : "cm"
   },
-  {
-    "ID": "PCL002",
-    "description": "Charger dan Kabel USB-C",
-    "weight": 0.2,
-    "status": "SHIPMENT_SHIPPED",
-    "dimension": {
-      "p": 10.0,
-      "l": 5.0,
-      "t": 3.0,
-      "unit": "cm"
-    },
-    "itemType": "Electronics"
+  "weight" : 0.5,
+  "itemType" : "Electronics",
+  "status" : "SHIPMENT_SHIPPED",
+  "description" : "Smartphone Samsung Galaxy S23"
+}, {
+  "volume" : 150.0,
+  "displayName" : "Charger dan Kabel USB-C",
+  "ID" : "PCL002",
+  "dimension" : {
+    "volume" : 150.0,
+    "volumeInCm3" : 150.0,
+    "valid" : true,
+    "p" : 10.0,
+    "l" : 5.0,
+    "t" : 3.0,
+    "unit" : "cm"
   },
-  {
-    "ID": "PCL003",
-    "description": "Traditional Indonesian Batik Shirt",
-    "weight": 0.3,
-    "status": "SHIPMENT_PROCESSING",
-    "dimension": {
-      "p": 30.0,
-      "l": 25.0,
-      "t": 2.0,
-      "unit": "cm"
-    },
-    "itemType": "Clothing"
+  "weight" : 0.2,
+  "itemType" : "Electronics",
+  "status" : "SHIPMENT_SHIPPED",
+  "description" : "Charger dan Kabel USB-C"
+}, {
+  "volume" : 1500.0,
+  "displayName" : "Traditional Indonesian Batik Shirt",
+  "ID" : "PCL003",
+  "dimension" : {
+    "volume" : 1500.0,
+    "volumeInCm3" : 1500.0,
+    "valid" : true,
+    "p" : 30.0,
+    "l" : 25.0,
+    "t" : 2.0,
+    "unit" : "cm"
   },
-  {
-    "ID": "PCL004",
-    "description": "Indonesian Coffee Beans (1kg)",
-    "weight": 1.0,
-    "status": "SHIPMENT_PROCESSING",
-    "dimension": {
-      "p": 20.0,
-      "l": 15.0,
-      "t": 10.0,
-      "unit": "cm"
-    },
-    "itemType": "Food"
+  "weight" : 0.3,
+  "itemType" : "Clothing",
+  "status" : "SHIPMENT_PROCESSING",
+  "description" : "Traditional Indonesian Batik Shirt"
+}, {
+  "volume" : 3000.0,
+  "displayName" : "Indonesian Coffee Beans (1kg)",
+  "ID" : "PCL004",
+  "dimension" : {
+    "volume" : 3000.0,
+    "volumeInCm3" : 3000.0,
+    "valid" : true,
+    "p" : 20.0,
+    "l" : 15.0,
+    "t" : 10.0,
+    "unit" : "cm"
   },
-  {
-    "ID": "PCL005",
-    "description": "Laptop ASUS VivoBook 14",
-    "weight": 2.1,
-    "status": "SHIPMENT_ARRIVED",
-    "dimension": {
-      "p": 35.0,
-      "l": 25.0,
-      "t": 3.0,
-      "unit": "cm"
-    },
-    "itemType": "Electronics"
+  "weight" : 1.0,
+  "itemType" : "Food",
+  "status" : "SHIPMENT_PROCESSING",
+  "description" : "Indonesian Coffee Beans (1kg)"
+}, {
+  "volume" : 2625.0,
+  "displayName" : "Laptop ASUS VivoBook 14",
+  "ID" : "PCL005",
+  "dimension" : {
+    "volume" : 2625.0,
+    "volumeInCm3" : 2625.0,
+    "valid" : true,
+    "p" : 35.0,
+    "l" : 25.0,
+    "t" : 3.0,
+    "unit" : "cm"
   },
-  {
-    "ID": "PCL006",
-    "description": "Wireless Bluetooth Headphones",
-    "weight": 0.3,
-    "status": "REGISTERED",
-    "dimension": {
-      "p": 20.0,
-      "l": 18.0,
-      "t": 8.0,
-      "unit": "cm"
-    },
-    "itemType": "Electronics"
+  "weight" : 2.1,
+  "itemType" : "Electronics",
+  "status" : "SHIPMENT_ARRIVED",
+  "description" : "Laptop ASUS VivoBook 14"
+}, {
+  "volume" : 7920.0,
+  "displayName" : "Men's Running Shoes Nike Air Max",
+  "ID" : "PCL007",
+  "dimension" : {
+    "volume" : 7920.0,
+    "volumeInCm3" : 7920.0,
+    "valid" : true,
+    "p" : 33.0,
+    "l" : 20.0,
+    "t" : 12.0,
+    "unit" : "cm"
   },
-  {
-    "ID": "PCL007",
-    "description": "Men's Running Shoes Nike Air Max",
-    "weight": 1.2,
-    "status": "REGISTERED",
-    "dimension": {
-      "p": 33.0,
-      "l": 20.0,
-      "t": 12.0,
-      "unit": "cm"
-    },
-    "itemType": "Footwear"
+  "weight" : 1.2,
+  "itemType" : "Footwear",
+  "status" : "REGISTERED",
+  "description" : "Men's Running Shoes Nike Air Max"
+}, {
+  "volume" : 1500.0,
+  "displayName" : "Handmade Wooden Photo Frame",
+  "ID" : "PCL009",
+  "dimension" : {
+    "volume" : 1500.0,
+    "volumeInCm3" : 1500.0,
+    "valid" : true,
+    "p" : 25.0,
+    "l" : 20.0,
+    "t" : 3.0,
+    "unit" : "cm"
   },
-  {
-    "ID": "PCL008",
-    "description": "Indonesian Instant Noodles (12 pack)",
-    "weight": 2.5,
-    "status": "REGISTERED",
-    "dimension": {
-      "p": 25.0,
-      "l": 20.0,
-      "t": 15.0,
-      "unit": "cm"
-    },
-    "itemType": "Food"
+  "weight" : 0.8,
+  "itemType" : "Home Decor",
+  "status" : "REGISTERED",
+  "description" : "Handmade Wooden Photo Frame"
+}, {
+  "volume" : 300.0,
+  "displayName" : "Power Bank 20000mAh",
+  "ID" : "PCL010",
+  "dimension" : {
+    "volume" : 300.0,
+    "volumeInCm3" : 300.0,
+    "valid" : true,
+    "p" : 15.0,
+    "l" : 8.0,
+    "t" : 2.5,
+    "unit" : "cm"
   },
-  {
-    "ID": "PCL009",
-    "description": "Handmade Wooden Photo Frame",
-    "weight": 0.8,
-    "status": "REGISTERED",
-    "dimension": {
-      "p": 25.0,
-      "l": 20.0,
-      "t": 3.0,
-      "unit": "cm"
-    },
-    "itemType": "Home Decor"
+  "weight" : 0.6,
+  "itemType" : "Electronics",
+  "status" : "REGISTERED",
+  "description" : "Power Bank 20000mAh"
+}, {
+  "volume" : 840.0,
+  "displayName" : "Women's Cotton T-Shirt",
+  "ID" : "PCL011",
+  "dimension" : {
+    "volume" : 840.0,
+    "volumeInCm3" : 840.0,
+    "valid" : true,
+    "p" : 28.0,
+    "l" : 20.0,
+    "t" : 1.5,
+    "unit" : "cm"
   },
-  {
-    "ID": "PCL010",
-    "description": "Power Bank 20000mAh",
-    "weight": 0.6,
-    "status": "REGISTERED",
-    "dimension": {
-      "p": 15.0,
-      "l": 8.0,
-      "t": 2.5,
-      "unit": "cm"
-    },
-    "itemType": "Electronics"
+  "weight" : 0.2,
+  "itemType" : "Clothing",
+  "status" : "REGISTERED",
+  "description" : "Women's Cotton T-Shirt"
+}, {
+  "volume" : 1225.0,
+  "displayName" : "Stainless Steel Water Bottle",
+  "ID" : "PCL012",
+  "dimension" : {
+    "volume" : 1225.0,
+    "volumeInCm3" : 1225.0,
+    "valid" : true,
+    "p" : 25.0,
+    "l" : 7.0,
+    "t" : 7.0,
+    "unit" : "cm"
   },
-  {
-    "ID": "PCL011",
-    "description": "Women's Cotton T-Shirt",
-    "weight": 0.2,
-    "status": "REGISTERED",
-    "dimension": {
-      "p": 28.0,
-      "l": 20.0,
-      "t": 1.5,
-      "unit": "cm"
-    },
-    "itemType": "Clothing"
+  "weight" : 0.4,
+  "itemType" : "Sports & Outdoor",
+  "status" : "REGISTERED",
+  "description" : "Stainless Steel Water Bottle"
+}, {
+  "volume" : 416.0,
+  "displayName" : "Gaming Mouse Logitech G502",
+  "ID" : "PCL013",
+  "dimension" : {
+    "volume" : 416.0,
+    "volumeInCm3" : 416.0,
+    "valid" : true,
+    "p" : 13.0,
+    "l" : 8.0,
+    "t" : 4.0,
+    "unit" : "cm"
   },
-  {
-    "ID": "PCL012",
-    "description": "Stainless Steel Water Bottle",
-    "weight": 0.4,
-    "status": "REGISTERED",
-    "dimension": {
-      "p": 25.0,
-      "l": 7.0,
-      "t": 7.0,
-      "unit": "cm"
-    },
-    "itemType": "Sports & Outdoor"
+  "weight" : 0.3,
+  "itemType" : "Electronics",
+  "status" : "REGISTERED",
+  "description" : "Gaming Mouse Logitech G502"
+}, {
+  "volume" : 288.0,
+  "displayName" : "Indonesian Spice Mix Rendang",
+  "ID" : "PCL014",
+  "dimension" : {
+    "volume" : 288.0,
+    "volumeInCm3" : 288.0,
+    "valid" : true,
+    "p" : 12.0,
+    "l" : 8.0,
+    "t" : 3.0,
+    "unit" : "cm"
   },
-  {
-    "ID": "PCL013",
-    "description": "Gaming Mouse Logitech G502",
-    "weight": 0.3,
-    "status": "REGISTERED",
-    "dimension": {
-      "p": 13.0,
-      "l": 8.0,
-      "t": 4.0,
-      "unit": "cm"
-    },
-    "itemType": "Electronics"
+  "weight" : 0.15,
+  "itemType" : "Food",
+  "status" : "REGISTERED",
+  "description" : "Indonesian Spice Mix Rendang"
+}, {
+  "volume" : 5400.0,
+  "displayName" : "LED Desk Lamp with USB Charging",
+  "ID" : "PCL015",
+  "dimension" : {
+    "volume" : 5400.0,
+    "volumeInCm3" : 5400.0,
+    "valid" : true,
+    "p" : 45.0,
+    "l" : 15.0,
+    "t" : 8.0,
+    "unit" : "cm"
   },
-  {
-    "ID": "PCL014",
-    "description": "Indonesian Spice Mix Rendang",
-    "weight": 0.15,
-    "status": "REGISTERED",
-    "dimension": {
-      "p": 12.0,
-      "l": 8.0,
-      "t": 3.0,
-      "unit": "cm"
-    },
-    "itemType": "Food"
+  "weight" : 1.5,
+  "itemType" : "Home & Office",
+  "status" : "REGISTERED",
+  "description" : "LED Desk Lamp with USB Charging"
+}, {
+  "volume" : 7500.0,
+  "displayName" : "Indonesian Instant Noodles (12 pack)",
+  "ID" : "PCL008",
+  "dimension" : {
+    "volume" : 7500.0,
+    "volumeInCm3" : 7500.0,
+    "valid" : true,
+    "p" : 25.0,
+    "l" : 20.0,
+    "t" : 15.0,
+    "unit" : "cm"
   },
-  {
-    "ID": "PCL015",
-    "description": "LED Desk Lamp with USB Charging",
-    "weight": 1.5,
-    "status": "REGISTERED",
-    "dimension": {
-      "p": 45.0,
-      "l": 15.0,
-      "t": 8.0,
-      "unit": "cm"
-    },
-    "itemType": "Home & Office"
-  }
-]
+  "weight" : 2.5,
+  "itemType" : "Food",
+  "status" : "REGISTERED",
+  "description" : "Indonesian Instant Noodles (12 pack)"
+}, {
+  "volume" : 2880.0,
+  "displayName" : "Wireless Bluetooth Headphones",
+  "ID" : "PCL006",
+  "dimension" : {
+    "volume" : 2880.0,
+    "volumeInCm3" : 2880.0,
+    "valid" : true,
+    "p" : 20.0,
+    "l" : 18.0,
+    "t" : 8.0,
+    "unit" : "cm"
+  },
+  "weight" : 0.3,
+  "itemType" : "Electronics",
+  "status" : "REGISTERED",
+  "description" : "Wireless Bluetooth Headphones"
+} ]

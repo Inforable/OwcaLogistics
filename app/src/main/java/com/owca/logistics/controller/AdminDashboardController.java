@@ -12,6 +12,8 @@ import com.owca.logistics.component.SidebarController;
 import com.owca.logistics.model.Shipment;
 import java.io.IOException;
 
+import com.owca.logistics.controller.NavigationController;
+
 public class AdminDashboardController implements NavigationController {
     
     @FXML private HeaderController headerController;
@@ -180,6 +182,29 @@ public class AdminDashboardController implements NavigationController {
             System.err.println("Failed to load New Shipment content: " + e.getMessage());
             e.printStackTrace();
             showAlert("Error", "Failed to load New Shipment form");
+        }
+    }
+
+    @Override
+    public void showEditShipment(Shipment shipment) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/EditShipmentContent.fxml"));
+            Node editShipmentContent = loader.load();
+            
+            // ✅ Get controller and set shipment + navigation
+            EditShipmentContentController editController = loader.getController();
+            editController.setNavigationController(this);
+            editController.setShipment(shipment); // ✅ Pass the shipment to edit
+            
+            // Replace content area
+            contentArea.getChildren().clear();
+            contentArea.getChildren().add(editShipmentContent);
+            
+            System.out.println("✅ Edit Shipment content loaded for: " + shipment.getShipmentID());
+        } catch (IOException e) {
+            System.err.println("❌ Failed to load Edit Shipment content: " + e.getMessage());
+            e.printStackTrace();
+            showAlert("Error", "Failed to load Edit Shipment form");
         }
     }
     

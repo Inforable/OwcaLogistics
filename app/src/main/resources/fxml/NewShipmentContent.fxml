@@ -83,7 +83,6 @@
                     
                     <HBox spacing="15" alignment="CENTER_LEFT">
                         <TextField fx:id="parcelSearchField" promptText="Search parcels..." prefWidth="200"/>
-                        <Button text="🔄 Refresh Parcels" onAction="#handleRefreshParcels" styleClass="secondary-button"/>
                     </HBox>
                     
                     <!-- Available Parcels Table -->
