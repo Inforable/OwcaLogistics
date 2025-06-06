@@ -41,6 +41,7 @@ import com.owca.logistics.App;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.function.Predicate;
+import java.util.ArrayList;
 
 public class ShipmentManagementContentController {
     // Filter controls
@@ -68,6 +69,15 @@ public class ShipmentManagementContentController {
     @FXML private TableColumn<Shipment, String> latestUpdatedDateColumn;
     @FXML private TableColumn<Shipment, Void> actionsColumn;
     
+    // Pagination controls
+    @FXML private Button firstPageBtn;
+    @FXML private Button prevPageBtn;
+    @FXML private Button nextPageBtn;
+    @FXML private Button lastPageBtn;
+    @FXML private HBox pageNumbersContainer;
+    @FXML private Label pageInfoLabel;
+    @FXML private ComboBox<String> itemsPerPageCombo;
+    
     // Services
     private IShipmentService shipmentService;
     private IUserRepository userRepository;
@@ -78,6 +88,12 @@ public class ShipmentManagementContentController {
 
     private NavigationController navigationController;
 
+    // Pagination variables
+    private int currentPage = 1;
+    private int itemsPerPage = 15;
+    private int totalPages = 1;
+    private int maxVisiblePageButtons = 5;
+
     @FXML
     private void initialize() {
         // Initialize services
@@ -87,6 +103,7 @@ public class ShipmentManagementContentController {
         // Setup UI components
         setupFilters();
         setupTable();
+        setupPagination();
         
         // Load data
         loadShipments();
@@ -126,6 +143,27 @@ public class ShipmentManagementContentController {
         searchField.textProperty().addListener((obs, oldVal, newVal) -> applyFilters());
     }
     
+    private void setupPagination() {
+        // Setup items per page options
+        itemsPerPageCombo.setItems(FXCollections.observableArrayList("5", "10", "15", "25", "50"));
+        itemsPerPageCombo.setValue(String.valueOf(itemsPerPage));
+        itemsPerPageCombo.setOnAction(e -> {
+            try {
+                int newItemsPerPage = Integer.parseInt(itemsPerPageCombo.getValue());
+                if (newItemsPerPage != itemsPerPage) {
+                    itemsPerPage = newItemsPerPage;
+                    currentPage = 1; // Reset to first page
+                    updateTableWithPagination();
+                }
+            } catch (NumberFormatException ex) {
+                System.err.println("Invalid items per page value");
+            }
+        });
+        
+        // Initial pagination state
+        updatePaginationControls();
+    }
+    
     private void setupTable() {
         // Setup simplified column cell value factories
         shipmentIdColumn.setCellValueFactory(new PropertyValueFactory<>("shipmentID"));
@@ -147,7 +185,7 @@ public class ShipmentManagementContentController {
             new javafx.beans.property.SimpleStringProperty(
                 cellData.getValue().getLatestUpdatedDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))));
         
-        // Setup actions column (simplified)
+        // Setup actions column (fixed diamond operator)
         setupActionsColumn();
         
         // Style status column
@@ -155,34 +193,63 @@ public class ShipmentManagementContentController {
     }
     
     private void setupActionsColumn() {
-        Callback<TableColumn<Shipment, Void>, TableCell<Shipment, Void>> cellFactory = new Callback<>() {
+        Callback<TableColumn<Shipment, Void>, TableCell<Shipment, Void>> cellFactory = 
+            new Callback<TableColumn<Shipment, Void>, TableCell<Shipment, Void>>() {
             @Override
             public TableCell<Shipment, Void> call(final TableColumn<Shipment, Void> param) {
-                return new TableCell<>() {
-                    // ✅ Create buttons with ImageView icons instead of text
+                return new TableCell<Shipment, Void>() {
                     private final Button detailsBtn = createIconButton("/images/eye.png");
                     private final Button editBtn = createIconButton("/images/edit-button.png");
                     private final Button deleteBtn = createIconButton("/images/delete-button.png");
+                    private final HBox buttonsContainer = new HBox(5);
                     
                     {
-                        detailsBtn.setOnAction(e -> handleViewShipmentDetails(getTableView().getItems().get(getIndex())));
-                        editBtn.setOnAction(e -> handleEditShipment(getTableView().getItems().get(getIndex())));
-                        deleteBtn.setOnAction(e -> handleDeleteShipment(getTableView().getItems().get(getIndex())));
-                        
-                        // detailsBtn.getStyleClass().add("details-button");
-                        // editBtn.getStyleClass().add("edit-button");
-                        // deleteBtn.getStyleClass().add("delete-button");
+                        buttonsContainer.getChildren().addAll(detailsBtn, editBtn, deleteBtn);
+                        buttonsContainer.setAlignment(javafx.geometry.Pos.CENTER);
                     }
                     
                     @Override
                     public void updateItem(Void item, boolean empty) {
                         super.updateItem(item, empty);
-                        if (empty) {
+                        
+                        if (empty || getIndex() < 0 || getTableView() == null || 
+                            getTableView().getItems() == null || 
+                            getIndex() >= getTableView().getItems().size()) {
                             setGraphic(null);
+                            detailsBtn.setOnAction(null);
+                            editBtn.setOnAction(null);
+                            deleteBtn.setOnAction(null);
                         } else {
-                            HBox buttons = new HBox(5);
-                            buttons.getChildren().addAll(detailsBtn, editBtn, deleteBtn);
-                            setGraphic(buttons);
+                            // Get the actual shipment from current table items
+                            ObservableList<Shipment> items = getTableView().getItems();
+                            int currentIndex = getIndex();
+                            
+                            if (currentIndex >= 0 && currentIndex < items.size()) {
+                                Shipment shipment = items.get(currentIndex);
+                                
+                                // Set up event handlers with the correct shipment
+                                detailsBtn.setOnAction(e -> {
+                                    if (shipment != null) {
+                                        handleViewShipmentDetails(shipment);
+                                    }
+                                });
+                                
+                                editBtn.setOnAction(e -> {
+                                    if (shipment != null) {
+                                        handleEditShipment(shipment);
+                                    }
+                                });
+                                
+                                deleteBtn.setOnAction(e -> {
+                                    if (shipment != null) {
+                                        handleDeleteShipment(shipment);
+                                    }
+                                });
+                                
+                                setGraphic(buttonsContainer);
+                            } else {
+                                setGraphic(null);
+                            }
                         }
                     }
                 };
@@ -290,12 +357,10 @@ public class ShipmentManagementContentController {
             
             // Setup filtered list
             filteredShipments = new FilteredList<>(allShipments, p -> true);
-            SortedList<Shipment> sortedShipments = new SortedList<>(filteredShipments);
-            sortedShipments.comparatorProperty().bind(shipmentsTable.comparatorProperty());
             
-            shipmentsTable.setItems(sortedShipments);
-            
-            // Update statistics
+            // Update pagination after loading data
+            currentPage = 1;
+            updateTableWithPagination();
             updateStatistics();
             
             System.out.println("Loaded " + shipments.size() + " shipments");
@@ -303,6 +368,160 @@ public class ShipmentManagementContentController {
             System.err.println("Failed to load shipments: " + e.getMessage());
             e.printStackTrace();
             showAlert("Error", "Failed to load shipments: " + e.getMessage());
+        }
+    }
+    
+    private void updateTableWithPagination() {
+        if (filteredShipments == null || filteredShipments.isEmpty()) {
+            shipmentsTable.setItems(FXCollections.observableArrayList());
+            updatePaginationControls();
+            return;
+        }
+        
+        // Calculate total pages
+        int totalItems = filteredShipments.size();
+        totalPages = (int) Math.ceil((double) totalItems / itemsPerPage);
+        
+        // Ensure current page is valid
+        if (currentPage > totalPages) {
+            currentPage = Math.max(1, totalPages);
+        }
+        
+        // Calculate start and end index for current page
+        int startIndex = (currentPage - 1) * itemsPerPage;
+        int endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+        
+        // Create sublist for current page
+        List<Shipment> pageItems = new ArrayList<>();
+        for (int i = startIndex; i < endIndex; i++) {
+            pageItems.add(filteredShipments.get(i));
+        }
+        
+        // Update table with new data
+        ObservableList<Shipment> pageData = FXCollections.observableArrayList(pageItems);
+        shipmentsTable.setItems(pageData);
+        
+        // Force refresh the table to properly update cell factories
+        shipmentsTable.refresh();
+        
+        // Update pagination controls
+        updatePaginationControls();
+    }
+    
+    private void updatePaginationControls() {
+        // Update page info label
+        if (totalPages == 0) {
+            pageInfoLabel.setText("No items");
+        } else {
+            int totalItems = filteredShipments != null ? filteredShipments.size() : 0;
+            int startItem = ((currentPage - 1) * itemsPerPage) + 1;
+            int endItem = Math.min(currentPage * itemsPerPage, totalItems);
+            pageInfoLabel.setText(String.format("Showing %d-%d of %d items (Page %d of %d)", 
+                startItem, endItem, totalItems, currentPage, totalPages));
+        }
+        
+        // Update navigation buttons
+        firstPageBtn.setDisable(currentPage <= 1);
+        prevPageBtn.setDisable(currentPage <= 1);
+        nextPageBtn.setDisable(currentPage >= totalPages);
+        lastPageBtn.setDisable(currentPage >= totalPages);
+        
+        // Update page number buttons
+        updatePageNumberButtons();
+    }
+    
+    private void updatePageNumberButtons() {
+        pageNumbersContainer.getChildren().clear();
+        
+        if (totalPages <= 1) {
+            return;
+        }
+        
+        // Calculate visible page range
+        int startPage = Math.max(1, currentPage - maxVisiblePageButtons / 2);
+        int endPage = Math.min(totalPages, startPage + maxVisiblePageButtons - 1);
+        
+        // Adjust start if we're near the end
+        if (endPage - startPage + 1 < maxVisiblePageButtons) {
+            startPage = Math.max(1, endPage - maxVisiblePageButtons + 1);
+        }
+        
+        // Add ellipsis if needed at start
+        if (startPage > 1) {
+            Button pageBtn = createPageButton(1);
+            pageNumbersContainer.getChildren().add(pageBtn);
+            
+            if (startPage > 2) {
+                Label ellipsis = new Label("...");
+                ellipsis.getStyleClass().add("pagination-ellipsis");
+                pageNumbersContainer.getChildren().add(ellipsis);
+            }
+        }
+        
+        // Add page number buttons
+        for (int i = startPage; i <= endPage; i++) {
+            Button pageBtn = createPageButton(i);
+            pageNumbersContainer.getChildren().add(pageBtn);
+        }
+        
+        // Add ellipsis if needed at end
+        if (endPage < totalPages) {
+            if (endPage < totalPages - 1) {
+                Label ellipsis = new Label("...");
+                ellipsis.getStyleClass().add("pagination-ellipsis");
+                pageNumbersContainer.getChildren().add(ellipsis);
+            }
+            
+            Button pageBtn = createPageButton(totalPages);
+            pageNumbersContainer.getChildren().add(pageBtn);
+        }
+    }
+    
+    private Button createPageButton(int pageNumber) {
+        Button button = new Button(String.valueOf(pageNumber));
+        button.getStyleClass().add("pagination-page-button");
+        
+        if (pageNumber == currentPage) {
+            button.getStyleClass().add("pagination-page-button-active");
+        }
+        
+        button.setOnAction(e -> {
+            currentPage = pageNumber;
+            updateTableWithPagination();
+        });
+        
+        return button;
+    }
+    
+    @FXML
+    private void goToFirstPage() {
+        if (currentPage > 1) {
+            currentPage = 1;
+            updateTableWithPagination();
+        }
+    }
+    
+    @FXML
+    private void goToPreviousPage() {
+        if (currentPage > 1) {
+            currentPage--;
+            updateTableWithPagination();
+        }
+    }
+    
+    @FXML
+    private void goToNextPage() {
+        if (currentPage < totalPages) {
+            currentPage++;
+            updateTableWithPagination();
+        }
+    }
+    
+    @FXML
+    private void goToLastPage() {
+        if (currentPage < totalPages) {
+            currentPage = totalPages;
+            updateTableWithPagination();
         }
     }
     
@@ -353,6 +572,10 @@ public class ShipmentManagementContentController {
             
             return true;
         });
+        
+        // Reset to first page and update pagination after filtering
+        currentPage = 1;
+        updateTableWithPagination();
     }
     
     // Event handlers
