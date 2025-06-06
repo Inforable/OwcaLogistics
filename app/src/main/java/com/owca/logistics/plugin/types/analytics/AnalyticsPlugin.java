@@ -1,26 +1,24 @@
+// ✅ PERBAIKAN AnalyticsPlugin.java
 package com.owca.logistics.plugin.types.analytics;
 
 import com.owca.logistics.plugin.core.IAdminDashboardPlugin;
 import com.owca.logistics.plugin.core.PluginDescriptor;
+import com.owca.logistics.service.ServiceFacade;
 
 import javafx.scene.Node;
 
-/**
- * Analytics plugin yang implements IAdminDashboardPlugin
- * Menyediakan analytics dashboard widget untuk admin
- */
 public class AnalyticsPlugin implements IAdminDashboardPlugin {
     private boolean isActive = false;
-    private PluginContext context;
+    private ServiceFacade serviceFacade;
     private ShipmentAnalyticsService analyticsService;
     private PieChartGenerator chartGenerator;
     
     @Override
-    public void initialize(PluginContext context) {
-        this.context = context;
+    public void initialize(ServiceFacade serviceFacade) {
+        this.serviceFacade = serviceFacade;
         this.analyticsService = new ShipmentAnalyticsService();
         this.chartGenerator = new PieChartGenerator(analyticsService);
-        System.out.println("Analytics Plugin initialized successfully");
+        System.out.println("Analytics Plugin initialized successfully"); // debugging
     }
     
     @Override
@@ -28,7 +26,7 @@ public class AnalyticsPlugin implements IAdminDashboardPlugin {
         if (!isActive) {
             isActive = true;
             analyticsService.startAnalytics();
-            System.out.println("Analytics Plugin started - Dashboard widget ready");
+            System.out.println("Analytics Plugin started - Dashboard widget ready"); // debugging
         }
     }
     
@@ -37,7 +35,7 @@ public class AnalyticsPlugin implements IAdminDashboardPlugin {
         if (isActive) {
             isActive = false;
             analyticsService.stopAnalytics();
-            System.out.println("⏹Analytics Plugin stopped");
+            System.out.println("⏹Analytics Plugin stopped"); // debugging
         }
     }
     
@@ -60,28 +58,19 @@ public class AnalyticsPlugin implements IAdminDashboardPlugin {
         return chartGenerator.createAnalyticsDashboardWidget();
     }
     
-    /**
-     * Check if plugin is active
-     * @return true if plugin is running
-     */
+    // Additional utility methods
     public boolean isActive() {
         return isActive;
     }
     
-    /**
-     * Get analytics service untuk akses dari luar plugin
-     */
     public ShipmentAnalyticsService getAnalyticsService() {
         return analyticsService;
     }
     
-    /**
-     * Refresh dashboard data
-     */
     public void refreshDashboardData() {
         if (isActive && analyticsService != null) {
             analyticsService.refreshData();
-            System.out.println("Analytics dashboard data refreshed");
+            System.out.println("Analytics dashboard data refreshed"); // debugging
         }
     }
 }
