@@ -6,4 +6,5 @@ public interface NavigationController {
     void showShipmentDetails(Shipment shipment);
     void showShipmentManagement();
     void showNewShipment();
+    void showEditShipment(Shipment shipment);
 }

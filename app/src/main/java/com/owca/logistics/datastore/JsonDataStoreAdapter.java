@@ -17,6 +17,7 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.jsontype.BasicPolymorphicTypeValidator;
 import com.fasterxml.jackson.databind.type.CollectionType;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.owca.logistics.model.Shipment;
 
 public class JsonDataStoreAdapter<T> implements IDataStoreAdapter<T> {
     private final ObjectMapper objectMapper;
@@ -35,23 +36,43 @@ public class JsonDataStoreAdapter<T> implements IDataStoreAdapter<T> {
      * Menyimpan list data objek ke file JSON.
      */
     @Override
-    public void save(List<T> data, String filePath) {
-        if (data == null) {
-            System.err.println("Peringatan: Data untuk disimpan adalah null. File tidak akan diubah: " + filePath);
-            return;
-        }
+    public void save(List<T> entities, String filePath) {
         try {
-            File file = new File(filePath);
-            // Membuat direktori induk jika belum ada
-            Path parentDir = Paths.get(filePath).getParent();
+            // Create parent directories if they don't exist
+            Path path = Paths.get(filePath);
+            Path parentDir = path.getParent();
             if (parentDir != null && !Files.exists(parentDir)) {
                 Files.createDirectories(parentDir);
+                System.out.println("Created directories: " + parentDir);
             }
-            objectMapper.writeValue(file, data);
-        } catch (JsonProcessingException e) {
-            System.err.println("Gagal melakukan serialisasi data ke JSON untuk file: " + filePath + " - Pesan: " + e.getMessage());
-        } catch (IOException e) {
-            System.err.println("Gagal menulis data ke file JSON: " + filePath + " - Pesan: " + e.getMessage());
+            // Add debug logging before serialization
+            if (!entities.isEmpty()) {
+                T firstEntity = entities.get(0);
+                System.out.println("Serializing entity type: " + firstEntity.getClass().getSimpleName());
+                
+                // Log Jackson type info if it's a Shipment
+                if (firstEntity instanceof Shipment) {
+                    Shipment shipment = (Shipment) firstEntity;
+                    System.out.println("Shipment type: " + shipment.getType());
+                    System.out.println("Shipment class: " + shipment.getClass().getCanonicalName());
+                }
+            }
+            
+            String jsonData = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(entities);
+            
+            // Debug: Log first few lines of JSON
+            String[] lines = jsonData.split("\n");
+            System.out.println("First few lines of serialized JSON:");
+            for (int i = 0; i < Math.min(10, lines.length); i++) {
+                System.out.println("  " + lines[i]);
+            }
+            
+            Files.write(Paths.get(filePath), jsonData.getBytes());
+            System.out.println("Saved " + entities.size() + " entities to: " + filePath);
+        } catch (Exception e) {
+            System.err.println("Failed to save entities: " + e.getMessage());
+            e.printStackTrace();
+            throw new RuntimeException("Failed to save data", e);
         }
     }
 

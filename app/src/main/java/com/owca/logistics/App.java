@@ -5,6 +5,8 @@ import com.owca.logistics.config.FXMLSceneManager;
 import com.owca.logistics.config.ServiceRegistry;
 import com.owca.logistics.datastore.IDataStoreAdapter;
 import com.owca.logistics.datastore.JsonDataStoreAdapter;
+import com.owca.logistics.datastore.XmlDataStoreAdapter;
+import com.owca.logistics.enums.DataStoreFormat;
 import com.owca.logistics.model.*;
 import com.owca.logistics.plugin.core.PluginManager;
 import com.owca.logistics.repository.*;
@@ -59,31 +61,59 @@ public class App extends Application {
         try {
             System.out.println("Initializing application services...");
             
-            // Create data adapters
-            IDataStoreAdapter<User> userAdapter = new JsonDataStoreAdapter<>();
-            IDataStoreAdapter<Shipment> shipmentAdapter = new JsonDataStoreAdapter<>();
-            IDataStoreAdapter<Parcel> parcelAdapter = new JsonDataStoreAdapter<>();
+            // Create settings components
             IDataStoreAdapter<AppSettings> settingsAdapter = new JsonDataStoreAdapter<>();
+            ISettingsRepository settingsRepository = new SettingsRepository(settingsAdapter);
+
+            // Direct repository access ONLY for bootstrapping
+            AppSettings settings  = settingsRepository.getSettings();
+            DataStoreFormat dataFormat = settings.getDataStoreFormat();
+            String dataStorePath = settings.getDataStorePath();
+            if (dataStorePath == null || dataStorePath.isEmpty()) {
+                dataStorePath = "data/"; // Default path if not set
+            }
+
+            // Adapt data path to each file name and extension
+            String userDataPath = dataStorePath + "users." + dataFormat.getFileExtension();
+            String shipmentDataPath = dataStorePath + "shipments." + dataFormat.getFileExtension();
+            String parcelDataPath = dataStorePath + "parcels." + dataFormat.getFileExtension();
+
+            // Register repository after using it for bootstrapping
+            ServiceRegistry.setSettingsRepository(settingsRepository);
+
+            // Create data adapters
+            IDataStoreAdapter<User> userAdapter;
+            IDataStoreAdapter<Shipment> shipmentAdapter;
+            IDataStoreAdapter<Parcel> parcelAdapter;
+            
+            if (dataFormat == DataStoreFormat.XML) {
+                userAdapter = new XmlDataStoreAdapter<>();
+                shipmentAdapter = new XmlDataStoreAdapter<>();
+                parcelAdapter = new XmlDataStoreAdapter<>();
+            } else {
+                userAdapter = new JsonDataStoreAdapter<>();
+                shipmentAdapter = new JsonDataStoreAdapter<>();
+                parcelAdapter = new JsonDataStoreAdapter<>();
+            }
             
             // Initialize repositories
-            IUserRepository userRepository = new UserRepository(userAdapter);
-            IShipmentRepository shipmentRepository = new ShipmentRepository(shipmentAdapter);
-            IParcelRepository parcelRepository = new ParcelRepository(parcelAdapter);
-            ISettingsRepository settingsRepository = new SettingsRepository(settingsAdapter);
+            IUserRepository userRepository = new UserRepository(userDataPath, userAdapter);
+            IShipmentRepository shipmentRepository = new ShipmentRepository(shipmentDataPath, shipmentAdapter);
+            IParcelRepository parcelRepository = new ParcelRepository(parcelDataPath, parcelAdapter);
             
             // Set repositories in registry
             ServiceRegistry.setUserRepository(userRepository);
             ServiceRegistry.setShipmentRepository(shipmentRepository);
             ServiceRegistry.setParcelRepository(parcelRepository);
-            ServiceRegistry.setSettingsRepository(settingsRepository);
             
             // Initialize services
             AuthenticationService authService = AuthenticationService.getInstance(userRepository);
             IParcelService parcelService = new ParcelService(parcelRepository);
-            IShipmentService shipmentService = new ShipmentService(
-                shipmentRepository, parcelService, userRepository, authService);
             ICourierService courierService = new CourierService(userRepository);
+            IShipmentService shipmentService = new ShipmentService(
+                shipmentRepository, parcelService, userRepository, authService, courierService);
             SettingsService settingsService = SettingsService.getInstance(settingsRepository, authService);
+            DigitalClockService digitalClockService = DigitalClockService.getInstance();
             
             // Set services in registry
             ServiceRegistry.setAuthService(authService);
@@ -91,6 +121,7 @@ public class App extends Application {
             ServiceRegistry.setShipmentService(shipmentService);
             ServiceRegistry.setCourierService(courierService);
             ServiceRegistry.setSettingsService(settingsService);
+            ServiceRegistry.setDigitalClockService(digitalClockService);
 
             serviceFacade = new ServiceFacade(
                 authService, courierService, settingsService, parcelService, shipmentService);

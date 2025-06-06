@@ -13,6 +13,7 @@ public class ServiceRegistry {
     private static IParcelService parcelService;
     private static AuthenticationService authService;
     private static SettingsService settingsService;
+    private static DigitalClockService digitalClockService;
     
     // Repositories
     private static IShipmentRepository shipmentRepository;
@@ -40,7 +41,11 @@ public class ServiceRegistry {
     public static SettingsService getSettingsService() {
         return settingsService;
     }
-    
+
+    public static DigitalClockService getDigitalClockService() {
+        return digitalClockService;
+    }
+
     public static IShipmentRepository getShipmentRepository() {
         return shipmentRepository;
     }
@@ -77,6 +82,10 @@ public class ServiceRegistry {
     public static void setSettingsService(SettingsService service) {
         settingsService = service;
     }
+
+    public static void setDigitalClockService(DigitalClockService service) {
+        digitalClockService = service;
+    }
     
     public static void setShipmentRepository(IShipmentRepository repository) {
         shipmentRepository = repository;
@@ -92,5 +101,17 @@ public class ServiceRegistry {
     
     public static void setSettingsRepository(ISettingsRepository repository) {
         settingsRepository = repository;
+    }
+
+    public static void registerUserRepository(UserRepository newRepository) {
+        userRepository = newRepository;
+    }
+
+    public static void registerParcelRepository(ParcelRepository newRepository) {
+        parcelRepository = newRepository;
+    }
+
+    public static void registerShipmentRepository(ShipmentRepository newRepository) {
+        shipmentRepository = newRepository;
     }
 }

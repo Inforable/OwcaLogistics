@@ -1,5 +1,6 @@
 package com.owca.logistics.model; // Atau com.owca.logistics.config jika lebih sesuai
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -64,6 +65,9 @@ public class AppSettings {
     // Setters
     public void setDataStorePath(String dataStorePath) {
         if (dataStorePath != null && !dataStorePath.trim().isEmpty()) {
+            if (!dataStorePath.endsWith("/") && !dataStorePath.endsWith("\\")) {
+                dataStorePath = dataStorePath + File.separator;
+            }
             this.dataStorePath = dataStorePath;
         } else {
             // Atau throw exception, atau set ke default jika path kosong tidak valid

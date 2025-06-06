@@ -102,13 +102,20 @@ public class ShipmentDetailContentController {
         String courierId = currentShipment.getAssignedCourierId();
         courierNameLabel.setText(courierId != null ? courierId : "Unassigned");
         
-        // Parcels
-        if (currentShipment.getItemList() != null) {
-            ObservableList<Parcel> parcels = FXCollections.observableArrayList();
-            // Convert item list to parcels (you might need to adjust this based on your data structure)
+        // FIX: Parcels - Actually populate with the shipment's parcels
+        if (currentShipment.getItemList() != null && !currentShipment.getItemList().isEmpty()) {
+            // Add the actual parcels from the shipment
+            ObservableList<Parcel> parcels = FXCollections.observableArrayList(currentShipment.getItemList());
             parcelsTable.setItems(parcels);
+            System.out.println("Loaded " + parcels.size() + " parcels for shipment: " + currentShipment.getShipmentID());
+        } else {
+            // Show empty state with placeholder
+            parcelsTable.setItems(FXCollections.observableArrayList());
+            parcelsTable.setPlaceholder(new Label("No parcels assigned to this shipment"));
+            System.out.println("⚠️ No parcels found for shipment: " + currentShipment.getShipmentID());
         }
         
+        // Customs data (keep your existing logic - no separate method needed)
         if (currentShipment.getType() == ShipmentType.INTERNATIONAL) {
             customsCard.setVisible(true);
             customsCard.setManaged(true);

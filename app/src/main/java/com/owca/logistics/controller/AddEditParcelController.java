@@ -24,6 +24,7 @@ public class AddEditParcelController {
     @FXML private ComboBox<String> unitComboBox;
     @FXML private TextField weightField;
     @FXML private TextField itemTypeField;
+    @FXML private TextArea descriptionField;
     @FXML private Button saveButton;
     @FXML private Button cancelButton;
     
@@ -72,6 +73,7 @@ public class AddEditParcelController {
         
         weightField.setText(String.valueOf(parcel.getWeight()));
         itemTypeField.setText(parcel.getItemType());
+        descriptionField.setText(parcel.getDescription());
         
         saveButton.setText("Update");
     }
@@ -139,9 +141,10 @@ public class AddEditParcelController {
         String unit = unitComboBox.getValue();
         float weight = Float.parseFloat(weightField.getText());
         String itemType = itemTypeField.getText().trim();
+        String description = descriptionField.getText().trim();
         
         Parcel newParcel = parcelService.registerNewParcel(
-            parcelId, length, width, height, unit, weight, itemType
+            parcelId, length, width, height, unit, weight, itemType, description
         );
         
         AlertUtil.showInformation("Success", "Parcel created successfully", null);
@@ -158,6 +161,7 @@ public class AddEditParcelController {
         String unit = unitComboBox.getValue();
         float weight = Float.parseFloat(weightField.getText());
         String itemType = itemTypeField.getText().trim();
+        String description = descriptionField.getText().trim();
         
         // Create new dimension object
         Dimension newDimension = new Dimension() {
@@ -175,7 +179,7 @@ public class AddEditParcelController {
         };
         
         parcelService.updateParcelDetails(
-            editingParcel.getID(), newDimension, weight, itemType
+            editingParcel.getID(), newDimension, weight, itemType, description
         );
         
         AlertUtil.showInformation("Success", "Parcel updated successfully", null);

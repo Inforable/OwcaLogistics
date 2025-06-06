@@ -15,4 +15,12 @@ public class ValidationUtil {
             }
         });
     }
+
+    public static void addTextLengthValidation(TextField field, int minLength, int maxLength) {
+        field.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue.length() < minLength || newValue.length() > maxLength) {
+                field.setText(oldValue);
+            }
+        });
+    }
 }

@@ -50,7 +50,7 @@ public class AuthenticationService implements IAuthenticationService {
     public boolean loginCourier(String fullname){
         if (fullname == null) return false;
         
-        System.out.println("\n🔍 Attempting courier login for: '" + fullname + "'");
+        System.out.println("\nAttempting courier login for: '" + fullname + "'");
         
         Optional<User> userOpt = userRepository.findByFullname(fullname);
         if (userOpt.isPresent()) {

@@ -28,6 +28,7 @@ public class ParcelSelectionDialogController {
     @FXML private TableColumn<ParcelWrapper, String> dimensionsColumn;
     @FXML private TableColumn<ParcelWrapper, Float> weightColumn;
     @FXML private TableColumn<ParcelWrapper, String> itemTypeColumn;
+    @FXML private TableColumn<ParcelWrapper, String> descriptionColumn;
     @FXML private Label selectionCountLabel;
     
     private IParcelService parcelService;
@@ -65,6 +66,9 @@ public class ParcelSelectionDialogController {
             
         itemTypeColumn.setCellValueFactory(cellData -> 
             new SimpleStringProperty(cellData.getValue().getParcel().getItemType()));
+        
+        descriptionColumn.setCellValueFactory(cellData ->
+            new SimpleStringProperty(cellData.getValue().getParcel().getDescription()));
         
         // Make checkbox column editable
         selectColumn.setEditable(true);

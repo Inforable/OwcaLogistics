@@ -11,6 +11,7 @@ import com.owca.logistics.enums.ShipmentStatus;
 import com.owca.logistics.enums.ShipmentType; // Untuk mengambil info Kurir
 import com.owca.logistics.enums.UserRole; // Jika diperlukan
 import com.owca.logistics.exception.OperationNotAllowedException;
+import com.owca.logistics.model.Courier;
 import com.owca.logistics.model.CustomsData;
 import com.owca.logistics.model.InternationalShipment;
 import com.owca.logistics.model.Parcel;
@@ -26,23 +27,47 @@ public class ShipmentService implements IShipmentService {
     private final IParcelService parcelService; // Dependensi ke ParcelService
     private final IUserRepository userRepository; // Untuk validasi kurir jika diperlukan
     private final IAuthenticationService authenticationService; // Untuk cek peran
+    private final ICourierService courierService;
 
     public ShipmentService(IShipmentRepository shipmentRepository,
                            IParcelService parcelService,
                            IUserRepository userRepository,
-                           IAuthenticationService authenticationService) {
+                           IAuthenticationService authenticationService,
+                           ICourierService courierService) {
         this.shipmentRepository = shipmentRepository;
         this.parcelService = parcelService;
         this.userRepository = userRepository;
         this.authenticationService = authenticationService;
+        this.courierService = courierService;
     }
 
     @Override
     public Shipment createNewShipment(String shipmentID, String noResi, String destAddress, ShipmentType type,
     String senderName, String senderPhone, String receiverName, String receiverPhone,
-    List<String> parcelIds, CustomsData customsData) {
-        // ensureAdminPrivileges("membuat pengiriman baru"); // Sebaiknya diaktifkan
+    List<String> parcelIds, CustomsData customsData, String assignedCourierId) {
+        
+        // DEBUG: Log incoming parameters
+        System.out.println("🔍 createNewShipment called with courier assignment:");
+        System.out.println("  - shipmentID: " + shipmentID);
+        System.out.println("  - assignedCourierId: " + (assignedCourierId != null ? assignedCourierId : "null"));
+        System.out.println("  - parcelIds: " + (parcelIds != null ? parcelIds : "null"));
+        System.out.println("  - parcelIds size: " + (parcelIds != null ? parcelIds.size() : "N/A"));
 
+        // ✅ Validate courier if provided
+        if (assignedCourierId != null && !assignedCourierId.trim().isEmpty()) {
+            try {
+                Optional<Courier> courierOpt = courierService.getCourierById(assignedCourierId);
+                if (!courierOpt.isPresent() || !courierOpt.get().isActive()) {
+                    throw new IllegalArgumentException("Courier tidak ditemukan atau tidak aktif: " + assignedCourierId);
+                }
+                System.out.println("✅ Validated courier: " + courierOpt.get().getFullname());
+
+            } catch (Exception e) {
+                throw new IllegalArgumentException("Gagal memvalidasi courier: " + e.getMessage());
+            }
+        }
+
+        // ✅ All existing validation (copy from original method)
         if (shipmentID == null || shipmentID.trim().isEmpty()) {
             throw new IllegalArgumentException("Shipment ID tidak boleh kosong.");
         }
@@ -65,43 +90,108 @@ public class ShipmentService implements IShipmentService {
             throw new IllegalArgumentException("Pengiriman Internasional memerlukan informasi bea cukai.");
         }
 
-        // Untuk createNewShipment, assignedCourierId bisa null awalnya,
-        // atau di-assign nanti saat status menjadi MENUNGGU_KURIR
+        // ✅ Build shipment with courier assignment
         ShipmentBuilder builder = new ShipmentBuilder(shipmentID)
                 .withNoResi(noResi)
                 .withDestinationAddress(destAddress)
                 .withType(type)
                 .withSender(senderName, senderPhone)
                 .withReceiver(receiverName, receiverPhone);
-                // .withAssignedCourierId(null); // Builder perlu metode ini
+
+        // ✅ Add courier assignment if provided
+        if (assignedCourierId != null && !assignedCourierId.trim().isEmpty()) {
+            builder.withAssignedCourierId(assignedCourierId);
+            builder.withStatus(ShipmentStatus.SHIPMENT_AWAITING_COURIER);
+            System.out.println("✅ Added courier to builder: " + assignedCourierId);
+        }
 
         if (type == ShipmentType.INTERNATIONAL) {
             builder.withCustomsData(customsData);
         }
 
+        // ✅ Handle parcels (copy existing logic)
         List<Parcel> resolvedParcels = new ArrayList<>();
         if (parcelIds != null && !parcelIds.isEmpty()) {
+            System.out.println("🔍 Processing " + parcelIds.size() + " parcel IDs: " + parcelIds);
+            
             for (String parcelId : parcelIds) {
+                System.out.println("🔍 Processing parcel ID: " + parcelId);
+                
                 Optional<Parcel> parcelOpt = parcelService.getParcelById(parcelId);
-                if (!parcelOpt.isPresent() || parcelOpt.get().getStatus() != ParcelSystemStatus.REGISTERED) {
-                    throw new IllegalArgumentException("Parcel dengan ID '" + parcelId + "' tidak ditemukan atau statusnya bukan REGISTERED.");
+                
+                if (!parcelOpt.isPresent()) {
+                    System.out.println("❌ Parcel not found: " + parcelId);
+                    throw new IllegalArgumentException("Parcel dengan ID '" + parcelId + "' tidak ditemukan atau statusnya bukan UNREGISTERED.");
                 }
-                resolvedParcels.add(parcelOpt.get());
+                
+                Parcel parcel = parcelOpt.get();
+                System.out.println("✅ Found parcel: " + parcel.getID() + " with status: " + parcel.getStatus());
+                
+                if (parcel.getStatus() != ParcelSystemStatus.UNREGISTERED) {
+                    System.out.println("❌ Parcel has wrong status: " + parcel.getStatus() + " (expected UNREGISTERED)");
+                    throw new IllegalArgumentException("Parcel dengan ID '" + parcelId + "' tidak ditemukan atau statusnya bukan UNREGISTERED.");
+                }
+                
+                resolvedParcels.add(parcel);
+                System.out.println("✅ Added parcel to resolved list: " + parcel.getID());
             }
-            // Builder.withParcels akan memanggil shipment.addParcel() yang mengupdate status parsel
+        } else {
+            System.out.println("⚠️ No parcel IDs provided to service (parcelIds is null or empty)");
         }
 
+        System.out.println("🔍 Total resolved parcels: " + resolvedParcels.size());
+
         Shipment newShipment = builder.build();
-        // Set parsel setelah objek shipment utama (Domestic/International) dibuat oleh builder
-        // agar metode addParcel di Shipment bisa dipanggil dengan benar
+        
+        // ✅ Add parcels after shipment creation
         if (!resolvedParcels.isEmpty()) {
+            System.out.println("🔍 Adding " + resolvedParcels.size() + " parcels to shipment");
+            
             for(Parcel p : resolvedParcels) {
+                System.out.println("🔍 Adding parcel: " + p.getID() + " (current status: " + p.getStatus() + ")");
                 newShipment.addParcel(p);
+                System.out.println("✅ Parcel added, new status: " + p.getStatus());
+            }
+            
+            System.out.println("✅ All parcels added to shipment");
+        } else {
+            System.out.println("⚠️ No resolved parcels to add to shipment");
+        }
+
+        // ✅ Enhanced logging for courier assignment
+        System.out.println("🔍 Final shipment state before save:");
+        System.out.println("  - Parcel count: " + newShipment.getItemList().size());
+        System.out.println("  - Assigned courier: " + (newShipment.hasAssignedCourier() ? newShipment.getAssignedCourierId() : "None"));
+        
+        if (newShipment.getItemList().size() > 0) {
+            System.out.println("📦 Parcels in shipment before save:");
+            for (Parcel p : newShipment.getItemList()) {
+                p.setStatus(ParcelSystemStatus.REGISTERED); // Set status to REGISTERED
+                System.out.println("  - " + p.getID() + " (" + p.getStatus() + ")");
             }
         }
         
-        // Konstruktor Shipment sudah mengatur status awal ke PENDING dan membuat log awal.
-        return shipmentRepository.save(newShipment);
+        // ✅ Save and return
+        Shipment savedShipment = shipmentRepository.save(newShipment);
+        
+        System.out.println("✅ Saved shipment:");
+        System.out.println("  - ID: " + savedShipment.getShipmentID());
+        System.out.println("  - Parcel count: " + savedShipment.getItemList().size());
+        System.out.println("  - Assigned courier: " + (savedShipment.hasAssignedCourier() ? savedShipment.getAssignedCourierId() : "None"));
+        
+        return savedShipment;
+    }
+
+    //  Keep the original method and delegate to new method
+    @Override
+    public Shipment createNewShipment(String shipmentID, String noResi, String destAddress, ShipmentType type,
+    String senderName, String senderPhone, String receiverName, String receiverPhone,
+    List<String> parcelIds, CustomsData customsData) {
+        
+        // Delegate to the overloaded method with null courier
+        return createNewShipment(shipmentID, noResi, destAddress, type, 
+                            senderName, senderPhone, receiverName, receiverPhone, 
+                            parcelIds, customsData, null);
     }
 
     @Override
@@ -140,7 +230,8 @@ public class ShipmentService implements IShipmentService {
         if (currentUserRole == UserRole.COURIER) {
             // Pastikan actorId yang melakukan aksi adalah kurir yang ter-assign ke shipment ini
             // atau jika statusnya adalah MENUNGGU_KURIR, kurir boleh mengambilnya.
-            if (shipment.getStatus() == ShipmentStatus.SHIPMENT_AWAITING_COURIER && newStatus == ShipmentStatus.SHIPMENT_SHIPPED) {
+            // ini kalo dia cuma bisa ubah ke SHIPPED.. gabisa ganti ke PROCESSING
+            if (shipment.getStatus() == ShipmentStatus.SHIPMENT_AWAITING_COURIER || shipment.getStatus() == ShipmentStatus.SHIPMENT_PROCESSING) {
                 // Kurir "mengambil" tugas ini. Set assignedCourierId.
                 // Pastikan actorId adalah ID dari currentUser yang merupakan Courier.
                 if (!authenticatedActorId.equals(shipment.getAssignedCourierId()) && shipment.getAssignedCourierId() != null && !shipment.getAssignedCourierId().isEmpty()) {
@@ -244,10 +335,176 @@ public class ShipmentService implements IShipmentService {
         // Idealnya, ini menjadi query di IShipmentRepository untuk efisiensi:
         // return shipmentRepository.findByAssignedCourierIdAndStatus(courierId, ShipmentStatus.SHIPMENT_AWAITING_COURIER);
         // Untuk saat ini, filter di service layer:
+
+        // Gua ubah biar yg diambil tuh yg gk pending karena basically klo beres, etc tuh bisa diliat kurir.
         return shipmentRepository.findAll().stream()
-                .filter(s -> s.getStatus() == ShipmentStatus.SHIPMENT_AWAITING_COURIER &&
+                .filter(s -> s.getStatus() != ShipmentStatus.SHIPMENT_PENDING &&
                              courierId.equals(s.getAssignedCourierId()))
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public Optional<Shipment> updateShipment(String shipmentId, String noResi, String destAddress, ShipmentType type,
+                                            String senderName, String senderPhone, String receiverName, String receiverPhone,
+                                            List<String> parcelIds, CustomsData customsData, String assignedCourierId) {
+        ensureAdminPrivileges("mengupdate pengiriman");
+        
+        System.out.println("🔍 updateShipment called for: " + shipmentId);
+        System.out.println("  - parcelIds: " + (parcelIds != null ? parcelIds : "null"));
+        System.out.println("  - parcelIds size: " + (parcelIds != null ? parcelIds.size() : "N/A"));
+        System.out.println("  - assignedCourierId: " + (assignedCourierId != null ? assignedCourierId : "null"));
+        
+        // ✅ Validate courier if provided
+        if (assignedCourierId != null && !assignedCourierId.trim().isEmpty()) {
+            try {
+                Optional<Courier> courierOpt = courierService.getCourierById(assignedCourierId);
+                if (!courierOpt.isPresent() || !courierOpt.get().isActive()) {
+                    throw new IllegalArgumentException("Courier tidak ditemukan atau tidak aktif: " + assignedCourierId);
+                }
+                System.out.println("✅ Validated courier: " + courierOpt.get().getFullname());
+            } catch (Exception e) {
+                throw new IllegalArgumentException("Gagal memvalidasi courier: " + e.getMessage());
+            }
+        }
+        
+        Optional<Shipment> shipmentOpt = shipmentRepository.findById(shipmentId);
+        if (!shipmentOpt.isPresent()) {
+            return Optional.empty();
+        }
+        
+        Shipment shipment = shipmentOpt.get();
+        
+        if (shipment.getStatus() != ShipmentStatus.SHIPMENT_PENDING && shipment.getStatus() != ShipmentStatus.SHIPMENT_PROCESSING) {
+            throw new IllegalStateException("Detail pengiriman tidak dapat diubah. Status saat ini: " + shipment.getStatus().getDisplayName());
+        }
+        
+        boolean changed = false;
+        
+        // ✅ Update basic fields
+        if (noResi != null && !noResi.trim().isEmpty()) {
+            shipment.setNoResi(noResi);
+            changed = true;
+        }
+        
+        if (destAddress != null && !destAddress.trim().isEmpty()) {
+            shipment.setDestAddress(destAddress);
+            changed = true;
+        }
+        
+        if (senderName != null && !senderName.trim().isEmpty() && senderName.trim().length() >= 3) {
+            shipment.setSender(senderName);
+            changed = true;
+        }
+        
+        if (senderPhone != null && !senderPhone.trim().isEmpty() && senderPhone.trim().length() >= 10 && senderPhone.trim().length() <= 15) {
+            shipment.setSenderTelephone(senderPhone);
+            changed = true;
+        }
+        
+        if (receiverName != null && !receiverName.trim().isEmpty() && receiverName.trim().length() >= 3) {
+            shipment.setReceiver(receiverName);
+            changed = true;
+        }
+        
+        if (receiverPhone != null && !receiverPhone.trim().isEmpty() && receiverPhone.trim().length() >= 10 && receiverPhone.trim().length() <= 15) {
+            shipment.setReceiverTelephone(receiverPhone);
+            changed = true;
+        }
+        
+        // ✅ Update customs data for international shipments
+        if (shipment instanceof InternationalShipment && customsData != null) {
+            InternationalShipment internationalShip = (InternationalShipment) shipment;
+            internationalShip.setCustomsData(customsData);
+            changed = true;
+        }
+        
+        // ✅ NEW: Update courier assignment
+        String currentCourierId = shipment.getAssignedCourierId();
+        
+        // Handle courier assignment change
+        if (assignedCourierId == null || assignedCourierId.trim().isEmpty()) {
+            // Clear courier assignment
+            if (currentCourierId != null) {
+                shipment.setAssignedCourierId(null);
+                changed = true;
+                shipment.setStatus(ShipmentStatus.SHIPMENT_PENDING); // Reset status to PENDING
+                System.out.println("🔄 Cleared courier assignment (was: " + currentCourierId + ")");
+            }
+        } else {
+            // Set or change courier assignment
+            if (!assignedCourierId.equals(currentCourierId)) {
+                shipment.setAssignedCourierId(assignedCourierId);
+                shipment.setStatus(ShipmentStatus.SHIPMENT_AWAITING_COURIER); // Set status to AWAITING_COURIER
+                changed = true;
+                System.out.println("✅ Updated courier assignment: " + currentCourierId + " → " + assignedCourierId);
+            }
+        }
+        
+        // ✅ Update parcels (existing logic)
+        if (parcelIds != null) {
+            System.out.println("🔍 Updating parcels for shipment");
+            
+            // Remove all current parcels (set their status back to UNREGISTERED)
+            List<Parcel> currentParcels = new ArrayList<>(shipment.getItemList());
+            for (Parcel parcel : currentParcels) {
+                System.out.println("🔍 Removing parcel: " + parcel.getID());
+                shipment.removeParcel(parcel);
+                parcelService.updateParcelStatus(parcel.getID(), ParcelSystemStatus.UNREGISTERED);
+            }
+            
+            // Add new parcels
+            List<Parcel> resolvedParcels = new ArrayList<>();
+            for (String parcelId : parcelIds) {
+                System.out.println("🔍 Processing parcel ID: " + parcelId);
+                
+                Optional<Parcel> parcelOpt = parcelService.getParcelById(parcelId);
+                if (!parcelOpt.isPresent()) {
+                    System.out.println("❌ Parcel not found: " + parcelId);
+                    throw new IllegalArgumentException("Parcel dengan ID '" + parcelId + "' tidak ditemukan.");
+                }
+                
+                Parcel parcel = parcelOpt.get();
+                System.out.println("✅ Found parcel: " + parcel.getID() + " with status: " + parcel.getStatus());
+                
+                if (parcel.getStatus() != ParcelSystemStatus.UNREGISTERED) {
+                    System.out.println("❌ Parcel has wrong status: " + parcel.getStatus());
+                    throw new IllegalArgumentException("Parcel dengan ID '" + parcelId + "' tidak tersedia (status: " + parcel.getStatus() + ").");
+                }
+                
+                resolvedParcels.add(parcel);
+            }
+            
+            // Add resolved parcels to shipment
+            for (Parcel parcel : resolvedParcels) {
+                System.out.println("🔍 Adding parcel to shipment: " + parcel.getID());
+                shipment.addParcel(parcel);
+            }
+            
+            changed = true;
+            System.out.println("✅ Updated shipment parcels: " + resolvedParcels.size() + " parcels");
+        }
+        
+        if (changed) {
+            shipment.updateStatus(shipment.getStatus(), "Detail pengiriman diperbarui.");
+            Shipment savedShipment = shipmentRepository.save(shipment);
+            System.out.println("✅ Shipment updated successfully");
+            System.out.println("  - Final courier: " + (savedShipment.hasAssignedCourier() ? savedShipment.getAssignedCourierId() : "None"));
+            return Optional.of(savedShipment);
+        }
+        
+        return Optional.of(shipment);
+    }
+
+    // ✅ Keep the original method for backward compatibility
+    @Override
+    public Optional<Shipment> updateShipment(String shipmentId, String noResi, String destAddress, ShipmentType type,
+                                            String senderName, String senderPhone, String receiverName, String receiverPhone,
+                                            List<String> parcelIds, CustomsData customsData) {
+        
+        // Delegate to the overloaded method with null courier (no change)
+        return updateShipment(shipmentId, noResi, destAddress, type, 
+                            senderName, senderPhone, receiverName, receiverPhone, 
+                            parcelIds, customsData, null);
     }
 
     @Override

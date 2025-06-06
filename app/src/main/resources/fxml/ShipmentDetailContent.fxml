@@ -6,18 +6,16 @@
 <ScrollPane xmlns="http://javafx.com/javafx/11.0.1" 
             xmlns:fx="http://javafx.com/fxml/1" 
             fx:controller="com.owca.logistics.controller.ShipmentDetailContentController"
-            fitToWidth="true" styleClass="detail-scroll-pane">
+            fitToWidth="true" styleClass="transparent-scroll-pane">
    
-   <VBox spacing="24" styleClass="detail-container">
-       <padding>
-           <Insets top="20" right="20" bottom="20" left="20"/>
-       </padding>
+   <VBox spacing="24" styleClass="dashboard-content">
        
        <!-- Header with Back Button -->
        <HBox alignment="CENTER_LEFT" spacing="20">
-           <Button text="← Back" onAction="#handleBackToShipments" styleClass="back-button"/>
+           <Button text="Back" onAction="#handleBackToShipments" styleClass="action-button, btn-medium"/>
            <Label fx:id="shipmentTitleLabel" text="Shipment Details" styleClass="page-title"/>
            <Region HBox.hgrow="ALWAYS"/>
+           <fx:include source="DigitalClock.fxml"/> 
            <!-- <Button text="Edit Shipment" onAction="#handleEditShipment" styleClass="primary-button"/> -->
        </HBox>
        

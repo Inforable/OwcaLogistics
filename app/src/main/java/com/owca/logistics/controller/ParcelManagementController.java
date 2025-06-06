@@ -7,8 +7,6 @@ import com.owca.logistics.model.Parcel;
 import com.owca.logistics.service.IParcelService;
 import com.owca.logistics.util.AlertUtil;
 
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -24,11 +22,11 @@ import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Callback;
-import javafx.util.Duration;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -39,6 +37,7 @@ public class ParcelManagementController {
     @FXML private TableColumn<Parcel, String> dimensionsColumn;
     @FXML private TableColumn<Parcel, Float> weightColumn;
     @FXML private TableColumn<Parcel, String> itemTypeColumn;
+    @FXML private TableColumn<Parcel, String> descriptionColumn;
     @FXML private TableColumn<Parcel, ParcelSystemStatus> statusColumn;
     @FXML private TableColumn<Parcel, Void> actionsColumn;
     
@@ -49,16 +48,29 @@ public class ParcelManagementController {
     @FXML private Label unassignedParcelsLabel;
     @FXML private Label assignedParcelsLabel;
     
+    // Pagination controls
+    @FXML private Button firstPageBtn;
+    @FXML private Button prevPageBtn;
+    @FXML private Button nextPageBtn;
+    @FXML private Button lastPageBtn;
+    @FXML private HBox pageNumbersContainer;
+    @FXML private Label pageInfoLabel;
+    @FXML private ComboBox<String> itemsPerPageCombo;
+    
     private IParcelService parcelService;
     private ObservableList<Parcel> allParcels;
     private FilteredList<Parcel> filteredParcels;
     
+    // Pagination variables
+    private int currentPage = 1;
+    private int itemsPerPage = 15;
+    private int totalPages = 1;
+    private int maxVisiblePageButtons = 5;
+    
     private enum ParcelStatusFilter {
         ALL("All Parcels"),
         REGISTERED("Registered"),
-        ASSIGNED("Assigned"),
-        IN_TRANSIT("In Transit"),
-        DELIVERED("Delivered");
+        UNREGISTERED("Unregistered");
         
         private final String displayName;
         
@@ -71,9 +83,6 @@ public class ParcelManagementController {
             return displayName;
         }
     }
-    
-    // Use a timeline for debouncing searches
-    private Timeline searchDebouncer = new Timeline();
 
     @FXML
     private void initialize() {
@@ -81,6 +90,34 @@ public class ParcelManagementController {
         parcelService = ServiceRegistry.getParcelService();
         
         // Setup table columns
+        setupTable();
+        
+        // Setup pagination
+        setupPagination();
+        
+        // Initialize data
+        allParcels = FXCollections.observableArrayList();
+        filteredParcels = new FilteredList<>(allParcels);
+        
+        // Setup status filter
+        statusFilter.getItems().addAll(ParcelStatusFilter.values());
+        statusFilter.setValue(ParcelStatusFilter.ALL);
+        statusFilter.setOnAction(e -> applyFilters());
+        
+        // Load initial data
+        loadParcels();
+        parcelsTable.setPlaceholder(new Label("No parcels available"));
+        
+        // Setup CSS after scene is fully initialized
+        Platform.runLater(this::loadCSS);
+        
+        // Setup search with pagination
+        searchField.textProperty().addListener((observable, oldValue, newValue) -> applyFilters());
+        
+        System.out.println("Parcel Management view initialized");
+    }
+    
+    private void setupTable() {
         parcelsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         idColumn.setCellValueFactory(new PropertyValueFactory<>("ID"));
         
@@ -94,55 +131,70 @@ public class ParcelManagementController {
         
         weightColumn.setCellValueFactory(new PropertyValueFactory<>("weight"));
         itemTypeColumn.setCellValueFactory(new PropertyValueFactory<>("itemType"));
+        descriptionColumn.setCellValueFactory(new PropertyValueFactory<>("description"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
-        
-        setupActionsColumn();
-        
-        // Initialize data
-        allParcels = FXCollections.observableArrayList();
-        filteredParcels = new FilteredList<>(allParcels);
-        parcelsTable.setItems(filteredParcels);
-        
-        // Setup status filter
-        statusFilter.getItems().addAll(ParcelStatusFilter.values());
-        statusFilter.setValue(ParcelStatusFilter.ALL);
-        
-        // Load initial data
-        loadParcels();
-        parcelsTable.setPlaceholder(new Label("No parcels available"));
-        
-        // Setup CSS after scene is fully initialized
-        Platform.runLater(this::loadCSS);
-        
-        // Setup search debouncer
-        searchDebouncer.getKeyFrames().add(
-            new KeyFrame(Duration.millis(300), e -> searchParcels())
-        );
-        searchDebouncer.setCycleCount(1);
-        
-        // Add listener with debouncing
-        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
-            searchDebouncer.stop();
-            searchDebouncer.playFromStart();
+        statusColumn.setCellFactory(column -> new TableCell<Parcel, ParcelSystemStatus>() {
+            @Override
+            protected void updateItem(ParcelSystemStatus item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setGraphic(null);
+                } else {
+                    Label statusLabel = new Label(item.toString());
+                    switch (item) {
+                        case UNREGISTERED:
+                            statusLabel.getStyleClass().add("parcel-status-unregistered"); // Amber
+                            break;
+                        case REGISTERED:
+                            statusLabel.getStyleClass().add("parcel-status-registered");; // Blue
+                            break;
+                        default:
+                            break;
+                    }
+                    setGraphic(statusLabel);
+                    setText(null);
+                }
+            }
         });
         
-        System.out.println("Parcel Management view initialized");
+        setupActionsColumn();
+    }
+    
+    private void setupPagination() {
+        // Setup items per page options
+        itemsPerPageCombo.setItems(FXCollections.observableArrayList("5", "10", "15", "25", "50"));
+        itemsPerPageCombo.setValue(String.valueOf(itemsPerPage));
+        itemsPerPageCombo.setOnAction(e -> {
+            try {
+                int newItemsPerPage = Integer.parseInt(itemsPerPageCombo.getValue());
+                if (newItemsPerPage != itemsPerPage) {
+                    itemsPerPage = newItemsPerPage;
+                    currentPage = 1; // Reset to first page
+                    updateTableWithPagination();
+                }
+            } catch (NumberFormatException ex) {
+                System.err.println("Invalid items per page value");
+            }
+        });
+        
+        // Initial pagination state
+        updatePaginationControls();
     }
     
     private void setupActionsColumn() {
-        Callback<TableColumn<Parcel, Void>, TableCell<Parcel, Void>> cellFactory = new Callback<>() {
+        Callback<TableColumn<Parcel, Void>, TableCell<Parcel, Void>> cellFactory = new Callback<TableColumn<Parcel, Void>, TableCell<Parcel, Void>>() {
             @Override
             public TableCell<Parcel, Void> call(final TableColumn<Parcel, Void> param) {
-                return new TableCell<>() {
-                    // Create buttons with ImageView icons instead of text
+                return new TableCell<Parcel, Void>() {
                     private final Button viewBtn = createIconButton("/images/eye.png");
                     private final Button editBtn = createIconButton("/images/edit-button.png");
                     private final Button deleteBtn = createIconButton("/images/delete-button.png");
+                    private final HBox buttonsContainer = new HBox(5);
                     
                     {
-                        viewBtn.setOnAction(e -> showParcelDetails(getTableView().getItems().get(getIndex())));
-                        editBtn.setOnAction(e -> showEditParcelDialog(getTableView().getItems().get(getIndex())));
-                        deleteBtn.setOnAction(e -> confirmDelete(getTableView().getItems().get(getIndex())));
+                        buttonsContainer.getChildren().addAll(viewBtn, editBtn, deleteBtn);
+                        buttonsContainer.setAlignment(javafx.geometry.Pos.CENTER);
                         
                         // Add tooltips for accessibility
                         viewBtn.setTooltip(new Tooltip("View Details"));
@@ -153,25 +205,54 @@ public class ParcelManagementController {
                     @Override
                     public void updateItem(Void item, boolean empty) {
                         super.updateItem(item, empty);
-                        if (empty) {
+                        
+                        if (empty || getIndex() < 0 || getTableView() == null || 
+                            getTableView().getItems() == null || 
+                            getIndex() >= getTableView().getItems().size()) {
                             setGraphic(null);
+                            viewBtn.setOnAction(null);
+                            editBtn.setOnAction(null);
+                            deleteBtn.setOnAction(null);
                         } else {
-                            HBox buttons = new HBox(5);
+                            // Get the actual parcel from current table items
+                            ObservableList<Parcel> items = getTableView().getItems();
+                            int currentIndex = getIndex();
                             
-                            // Add all buttons
-                            buttons.getChildren().addAll(viewBtn, editBtn, deleteBtn);
-                            
-                            // Disable edit/delete based on status
-                            Parcel parcel = getTableView().getItems().get(getIndex());
-                            boolean canModify = parcel.getStatus() == ParcelSystemStatus.REGISTERED;
-                            editBtn.setDisable(!canModify);
-                            deleteBtn.setDisable(!canModify);
-                            
-                            // Make disabled buttons appear grayed out
-                            editBtn.setOpacity(canModify ? 1.0 : 0.4);
-                            deleteBtn.setOpacity(canModify ? 1.0 : 0.4);
-                            
-                            setGraphic(buttons);
+                            if (currentIndex >= 0 && currentIndex < items.size()) {
+                                Parcel parcel = items.get(currentIndex);
+                                
+                                // Set up event handlers with the correct parcel
+                                viewBtn.setOnAction(e -> {
+                                    if (parcel != null) {
+                                        showParcelDetails(parcel);
+                                    }
+                                });
+                                
+                                editBtn.setOnAction(e -> {
+                                    if (parcel != null) {
+                                        showEditParcelDialog(parcel);
+                                    }
+                                });
+                                
+                                deleteBtn.setOnAction(e -> {
+                                    if (parcel != null) {
+                                        confirmDelete(parcel);
+                                    }
+                                });
+                                
+                                // Disable edit/delete based on status
+                                boolean canModify = parcel.getStatus() == ParcelSystemStatus.UNREGISTERED;
+                                editBtn.setDisable(!canModify);
+                                deleteBtn.setDisable(!canModify);
+                                
+                                // Make disabled buttons appear grayed out
+                                editBtn.setOpacity(canModify ? 1.0 : 0.4);
+                                deleteBtn.setOpacity(canModify ? 1.0 : 0.4);
+                                
+                                setGraphic(buttonsContainer);
+                            } else {
+                                setGraphic(null);
+                            }
                         }
                     }
                 };
@@ -224,6 +305,13 @@ public class ParcelManagementController {
             allParcels.clear();
             allParcels.addAll(parcels);
             
+            // Setup filtered list
+            filteredParcels = new FilteredList<>(allParcels, p -> true);
+            
+            // Update pagination after loading data
+            currentPage = 1;
+            updateTableWithPagination();
+            
             // Update stats
             updateStats(parcels);
             
@@ -234,10 +322,164 @@ public class ParcelManagementController {
         }
     }
     
+    private void updateTableWithPagination() {
+        if (filteredParcels == null || filteredParcels.isEmpty()) {
+            parcelsTable.setItems(FXCollections.observableArrayList());
+            updatePaginationControls();
+            return;
+        }
+        
+        // Calculate total pages
+        int totalItems = filteredParcels.size();
+        totalPages = (int) Math.ceil((double) totalItems / itemsPerPage);
+        
+        // Ensure current page is valid
+        if (currentPage > totalPages) {
+            currentPage = Math.max(1, totalPages);
+        }
+        
+        // Calculate start and end index for current page
+        int startIndex = (currentPage - 1) * itemsPerPage;
+        int endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+        
+        // Create sublist for current page
+        List<Parcel> pageItems = new ArrayList<>();
+        for (int i = startIndex; i < endIndex; i++) {
+            pageItems.add(filteredParcels.get(i));
+        }
+        
+        // Update table with new data
+        ObservableList<Parcel> pageData = FXCollections.observableArrayList(pageItems);
+        parcelsTable.setItems(pageData);
+        
+        // Force refresh the table to properly update cell factories
+        parcelsTable.refresh();
+        
+        // Update pagination controls
+        updatePaginationControls();
+    }
+    
+    private void updatePaginationControls() {
+        // Update page info label
+        if (totalPages == 0) {
+            pageInfoLabel.setText("No items");
+        } else {
+            int totalItems = filteredParcels != null ? filteredParcels.size() : 0;
+            int startItem = ((currentPage - 1) * itemsPerPage) + 1;
+            int endItem = Math.min(currentPage * itemsPerPage, totalItems);
+            pageInfoLabel.setText(String.format("Showing %d-%d of %d items (Page %d of %d)", 
+                startItem, endItem, totalItems, currentPage, totalPages));
+        }
+        
+        // Update navigation buttons
+        firstPageBtn.setDisable(currentPage <= 1);
+        prevPageBtn.setDisable(currentPage <= 1);
+        nextPageBtn.setDisable(currentPage >= totalPages);
+        lastPageBtn.setDisable(currentPage >= totalPages);
+        
+        // Update page number buttons
+        updatePageNumberButtons();
+    }
+    
+    private void updatePageNumberButtons() {
+        pageNumbersContainer.getChildren().clear();
+        
+        if (totalPages <= 1) {
+            return;
+        }
+        
+        // Calculate visible page range
+        int startPage = Math.max(1, currentPage - maxVisiblePageButtons / 2);
+        int endPage = Math.min(totalPages, startPage + maxVisiblePageButtons - 1);
+        
+        // Adjust start if we're near the end
+        if (endPage - startPage + 1 < maxVisiblePageButtons) {
+            startPage = Math.max(1, endPage - maxVisiblePageButtons + 1);
+        }
+        
+        // Add ellipsis if needed at start
+        if (startPage > 1) {
+            Button pageBtn = createPageButton(1);
+            pageNumbersContainer.getChildren().add(pageBtn);
+            
+            if (startPage > 2) {
+                Label ellipsis = new Label("...");
+                ellipsis.getStyleClass().add("pagination-ellipsis");
+                pageNumbersContainer.getChildren().add(ellipsis);
+            }
+        }
+        
+        // Add page number buttons
+        for (int i = startPage; i <= endPage; i++) {
+            Button pageBtn = createPageButton(i);
+            pageNumbersContainer.getChildren().add(pageBtn);
+        }
+        
+        // Add ellipsis if needed at end
+        if (endPage < totalPages) {
+            if (endPage < totalPages - 1) {
+                Label ellipsis = new Label("...");
+                ellipsis.getStyleClass().add("pagination-ellipsis");
+                pageNumbersContainer.getChildren().add(ellipsis);
+            }
+            
+            Button pageBtn = createPageButton(totalPages);
+            pageNumbersContainer.getChildren().add(pageBtn);
+        }
+    }
+    
+    private Button createPageButton(int pageNumber) {
+        Button button = new Button(String.valueOf(pageNumber));
+        button.getStyleClass().add("pagination-page-button");
+        
+        if (pageNumber == currentPage) {
+            button.getStyleClass().add("pagination-page-button-active");
+        }
+        
+        button.setOnAction(e -> {
+            currentPage = pageNumber;
+            updateTableWithPagination();
+        });
+        
+        return button;
+    }
+    
+    @FXML
+    private void goToFirstPage() {
+        if (currentPage > 1) {
+            currentPage = 1;
+            updateTableWithPagination();
+        }
+    }
+    
+    @FXML
+    private void goToPreviousPage() {
+        if (currentPage > 1) {
+            currentPage--;
+            updateTableWithPagination();
+        }
+    }
+    
+    @FXML
+    private void goToNextPage() {
+        if (currentPage < totalPages) {
+            currentPage++;
+            updateTableWithPagination();
+        }
+    }
+    
+    @FXML
+    private void goToLastPage() {
+        if (currentPage < totalPages) {
+            currentPage = totalPages;
+            updateTableWithPagination();
+        }
+    }
+    
     private void updateStats(List<Parcel> parcels) {
         int total = parcels.size();
         int unassigned = (int) parcels.stream()
-            .filter(p -> p.getStatus() == ParcelSystemStatus.REGISTERED)
+            .filter(p -> p.getStatus() == ParcelSystemStatus.UNREGISTERED)
             .count();
         int assigned = total - unassigned;
         
@@ -246,25 +488,38 @@ public class ParcelManagementController {
         assignedParcelsLabel.setText(String.valueOf(assigned));
     }
     
-    @FXML
-    private void searchParcels() {
-        String searchText = searchField.getText().toLowerCase();
-        
+    private void applyFilters() {
         filteredParcels.setPredicate(parcel -> {
-            if (searchText == null || searchText.isEmpty()) {
-                return applyStatusFilter(parcel);
+            // Search filter
+            String searchText = searchField.getText();
+            boolean matchesSearch = true;
+            
+            if (searchText != null && !searchText.isEmpty()) {
+                String lowerCaseFilter = searchText.toLowerCase();
+                matchesSearch = parcel.getID().toLowerCase().contains(lowerCaseFilter) ||
+                               parcel.getItemType().toLowerCase().contains(lowerCaseFilter) ||
+                               parcel.getDescription().toLowerCase().contains(lowerCaseFilter);
             }
             
-            boolean matches = parcel.getID().toLowerCase().contains(searchText) ||
-                              parcel.getItemType().toLowerCase().contains(searchText);
+            // Status filter
+            boolean matchesStatus = applyStatusFilter(parcel);
             
-            return matches && applyStatusFilter(parcel);
+            return matchesSearch && matchesStatus;
         });
+        
+        // Reset to first page and update pagination after filtering
+        currentPage = 1;
+        updateTableWithPagination();
+    }
+    
+    @FXML
+    private void searchParcels() {
+        applyFilters();
     }
     
     @FXML
     private void filterByStatus() {
-        searchParcels(); // Re-apply search with new filter
+        applyFilters();
     }
     
     private boolean applyStatusFilter(Parcel parcel) {
@@ -277,15 +532,8 @@ public class ParcelManagementController {
         switch (filter) {
             case REGISTERED:
                 return status == ParcelSystemStatus.REGISTERED;
-            case ASSIGNED:
-                // All statuses where parcel is assigned to a shipment but not shipped yet
-                return status == ParcelSystemStatus.SHIPMENT_PENDING ||
-                    status == ParcelSystemStatus.SHIPMENT_PROCESSING ||
-                    status == ParcelSystemStatus.SHIPMENT_AWAITING_COURIER;
-            case IN_TRANSIT:
-                return status == ParcelSystemStatus.SHIPMENT_SHIPPED;
-            case DELIVERED:
-                return status == ParcelSystemStatus.SHIPMENT_ARRIVED;
+            case UNREGISTERED:
+                return status == ParcelSystemStatus.UNREGISTERED;
             default:
                 return true;
         }
@@ -294,7 +542,7 @@ public class ParcelManagementController {
     @FXML
     private void refreshParcels() {
         loadParcels();
-        searchParcels(); // Reapply filters after refresh
+        applyFilters(); // Reapply filters after refresh
     }
     
     @FXML
@@ -324,9 +572,9 @@ public class ParcelManagementController {
     }
     
     private void showEditParcelDialog(Parcel parcel) {
-        if (parcel.getStatus() != ParcelSystemStatus.REGISTERED) {
+        if (parcel.getStatus() != ParcelSystemStatus.UNREGISTERED) {
             AlertUtil.showWarning("Cannot Edit", 
-                "Only parcels with REGISTERED status can be edited.", 
+                "Only parcels with UNREGISTERED status can be edited.", 
                 "This parcel is already assigned to a shipment.");
             return;
         }
@@ -367,10 +615,12 @@ public class ParcelManagementController {
             "Dimensions: %.2f x %.2f x %.2f %s\n" +
             "Weight: %.2f kg\n" +
             "Item Type: %s\n" +
+            "Description: %s\n" +
             "Status: %s",
             dim.getP(), dim.getL(), dim.getT(), dim.getUnit(),
             parcel.getWeight(),
             parcel.getItemType(),
+            parcel.getDescription() != null ? parcel.getDescription() : "N/A",
             parcel.getStatus()
         );
         
@@ -379,9 +629,9 @@ public class ParcelManagementController {
     }
     
     private void confirmDelete(Parcel parcel) {
-        if (parcel.getStatus() != ParcelSystemStatus.REGISTERED) {
+        if (parcel.getStatus() != ParcelSystemStatus.UNREGISTERED) {
             AlertUtil.showWarning("Cannot Delete", 
-                "Only parcels with REGISTERED status can be deleted.", 
+                "Only parcels with UNREGISTERED status can be deleted.", 
                 "This parcel is already assigned to a shipment.");
             return;
         }

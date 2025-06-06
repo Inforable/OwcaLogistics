@@ -1,27 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.geometry.Insets?>
 
 <BorderPane xmlns="http://javafx.com/javafx/11.0.1" 
             xmlns:fx="http://javafx.com/fxml/1" 
-            fx:controller="com.owca.logistics.controller.NewShipmentContentController"
-            styleClass="dashboard-container">
+            fx:controller="com.owca.logistics.controller.NewShipmentContentController">
    
    <center>
-       <ScrollPane fitToWidth="true" styleClass="form-scroll">
-           <VBox spacing="20" styleClass="form-container">
-               <padding>
-                   <Insets top="20" right="40" bottom="20" left="40"/>
-               </padding>
-               
+       <ScrollPane fitToWidth="true" styleClass="transparent-scroll-pane">
+           <VBox spacing="20" styleClass="dashboard-content">
                <!-- Form Header -->
-               <HBox alignment="CENTER_LEFT" spacing="20">
-                   <Label text="Create New Shipment" styleClass="page-title"/>
+               <HBox alignment="CENTER_LEFT" spacing="20" styleClass="dashboard-header">
+                   <Label text="Create New Shipment" styleClass="heading-2"/>
+
+                     <Region HBox.hgrow="ALWAYS"/>
+                     <fx:include source="DigitalClock.fxml"/> 
                </HBox>
                
                <!-- Basic Information -->
-               <VBox spacing="15" styleClass="form-section">
+               <VBox spacing="15" styleClass="dashboard-subcontent">
                    <HBox spacing="20">
                        <VBox spacing="5" HBox.hgrow="ALWAYS">
                            <Label text="Shipment ID*" styleClass="field-label"/>
@@ -40,7 +39,7 @@
                </VBox>
                
                <!-- Sender Information -->
-               <VBox spacing="15" styleClass="form-section">
+               <VBox spacing="15" styleClass="dashboard-subcontent">
                    <Label text="Sender Information" styleClass="section-title"/>
                    
                    <HBox spacing="20">
@@ -56,7 +55,7 @@
                </VBox>
                
                <!-- Receiver Information -->
-               <VBox spacing="15" styleClass="form-section">
+               <VBox spacing="15" styleClass="dashboard-subcontent">
                    <Label text="Receiver Information" styleClass="section-title"/>
                    
                    <HBox spacing="20">
@@ -77,13 +76,12 @@
                </VBox>
 
                <!-- Parcel Selection Section -->
-                <VBox spacing="16" styleClass="form-section">
-                    <Label text="📦 Parcel Selection" styleClass="section-title"/>
+                <VBox spacing="16" styleClass="dashboard-subcontent">
+                    <Label text="Parcel Selection" styleClass="section-title"/>
                     <Label text="Select parcels to include in this shipment (optional)" styleClass="section-subtitle"/>
                     
                     <HBox spacing="15" alignment="CENTER_LEFT">
                         <TextField fx:id="parcelSearchField" promptText="Search parcels..." prefWidth="200"/>
-                        <Button text="🔄 Refresh Parcels" onAction="#handleRefreshParcels" styleClass="secondary-button"/>
                     </HBox>
                     
                     <!-- Available Parcels Table -->
@@ -116,7 +114,7 @@
                 </VBox>
                
                <!-- Customs Information (for International) -->
-               <VBox spacing="15" styleClass="form-section" fx:id="customsSection" visible="false">
+               <VBox spacing="15" styleClass="dashboard-subcontent" fx:id="customsSection" visible="false">
                    <Label text="Customs Information" styleClass="section-title"/>
                    
                    <HBox spacing="20">
@@ -130,11 +128,56 @@
                        </VBox>
                    </HBox>
                </VBox>
+
+               <!-- Courier Assignment Section -->
+                <VBox spacing="16" styleClass="dashboard-subcontent">
+                    <Label text="Courier Assignment (Optional)" styleClass="section-title"/>
+                    <Label text="Assign a courier to this shipment or leave unassigned for later assignment" styleClass="section-subtitle"/>
+                    
+                    <!-- Search and Filter for Couriers -->
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <TextField fx:id="courierSearchField" promptText="Search couriers..." prefWidth="200"/>
+                        <ComboBox fx:id="courierGenderFilter" promptText="All Genders" prefWidth="120"/>
+                        <Button text="" onAction="#handleRefreshCouriers" styleClass="action-button, btn-medium">
+                            <graphic>
+                                <ImageView fitHeight="12.0" fitWidth="12.0">
+                                    <image>
+                                        <Image url="@/images/refresh-white.png" />
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                        </Button>
+                    </HBox>
+                    
+                    <!-- Couriers Table -->
+                    <VBox spacing="8">
+                        <Label text="Available Couriers:" styleClass="field-label"/>
+                        <TableView fx:id="availableCouriersTable" prefHeight="200" styleClass="couriers-selection-table">
+                            <columns>
+                                <TableColumn fx:id="selectCourierColumn" text="Select" prefWidth="60"/>
+                                <TableColumn fx:id="courierIdColumn" text="Courier ID" prefWidth="100"/>
+                                <TableColumn fx:id="courierNameColumn" text="Full Name" prefWidth="150"/>
+                                <TableColumn fx:id="courierGenderColumn" text="Gender" prefWidth="80"/>
+                                <TableColumn fx:id="courierStatusColumn" text="Status" prefWidth="80"/>
+                            </columns>
+                            <placeholder>
+                                <Label text="No available couriers found" />
+                            </placeholder>
+                        </TableView>
+                    </VBox>
+                    
+                    <!-- Selected Courier Display -->
+                    <VBox spacing="8">
+                        <Label text="Selected Courier:" styleClass="field-label"/>
+                        <TextField fx:id="selectedCourierDisplay" promptText="No courier selected" disable="true"/>
+                        <Button text="Clear Selection" onAction="#handleClearCourierSelection" styleClass="danger-button, btn-medium"/>
+                    </VBox>
+                </VBox>
                
                <!-- Action Buttons -->
                <HBox spacing="15" alignment="CENTER">
-                   <Button text="Cancel" onAction="#handleCancel" styleClass="secondary-button"/>
-                   <Button text="Create Shipment" onAction="#handleCreateShipment" styleClass="primary-button"/>
+                   <Button text="Cancel" onAction="#handleCancel" styleClass="danger-button, btn-medium"/>
+                   <Button text="Create Shipment" onAction="#handleCreateShipment" styleClass="action-button, btn-medium"/>
                </HBox>
                
            </VBox>

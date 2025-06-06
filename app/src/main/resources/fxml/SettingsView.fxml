@@ -23,6 +23,8 @@
                 <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
                     <Label text="Settings" styleClass="heading-2"/>
                 </VBox>
+
+                <fx:include source="DigitalClock.fxml"/> 
             </HBox>
             
             <!-- Settings Content -->
@@ -35,7 +37,7 @@
 
                         <Region HBox.hgrow="ALWAYS" />
                         
-                        <Button fx:id="refreshButton" onAction="#refreshSettings" text="Refresh" styleClass="refresh-button, btn-medium">
+                        <Button fx:id="refreshButton" onAction="#refreshSettings" text="" styleClass="refresh-button, btn-medium">
                            <graphic>
                                  <ImageView fitHeight="12.0" fitWidth="12.0">
                                     <image>
@@ -114,8 +116,8 @@
                         <Label text="About" styleClass="section-header"/>
                         
                         <VBox spacing="10">
-                            <Label text="OWCA Logistics Management System" styleClass="about-title"/>
-                            <Label text="© 2025 OWCA Logistics Inc." styleClass="about-copyright"/>
+                            <Label text="O.W.C.A Logistics Management System" styleClass="about-title"/>
+                            <Label text="© 2025 O.W.C.A Logistics Inc." styleClass="about-copyright"/>
                             <Label text="All rights reserved. Unauthorized use is prohibited." styleClass="about-legal"/>
                             
                             <HBox spacing="10" styleClass="about-links">

@@ -29,6 +29,7 @@
             <TableColumn fx:id="dimensionsColumn" text="Dimensions" prefWidth="120" />
             <TableColumn fx:id="weightColumn" text="Weight" prefWidth="100" />
             <TableColumn fx:id="itemTypeColumn" text="Item Type" prefWidth="150" />
+            <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="200" />
         </columns>
     </TableView>
     

@@ -33,6 +33,7 @@ public class AppProperties {
     public static final String FXML_COURIER_DASHBOARD = "/fxml/CourierDashboardView.fxml";
     public static final String FXML_SHIPMENT_MANAGEMENT = "/fxml/ShipmentManagementView.fxml";
     public static final String FXML_NEW_SHIPMENT = "/fxml/NewShipmentView.fxml";
+    public static final String FXML_COURIER_MANAGEMENT = "/fxml/CourierManagementView.fxml";
     
     private AppProperties() {
         // Utility class - prevent instantiation

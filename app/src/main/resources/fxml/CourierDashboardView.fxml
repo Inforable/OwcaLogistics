@@ -31,36 +31,58 @@
                     </image>
                 </ImageView>
                 <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
-                    <Label text="Courier Dashboard" />
+                    <Label text="Courier Dashboard" styleClass="heading-2"/>
                 </VBox>
-                <Button onAction="#refreshData" text="Refresh" styleClass="refresh-button">
-                    <graphic>
-                        <ImageView fitHeight="12.0" fitWidth="12.0">
-                            <image>
-                                <Image url="@/images/refresh-white.png" />
-                            </image>
-                        </ImageView>
-                    </graphic>
-                </Button>
 
+                <fx:include source="DigitalClock.fxml"/> 
+                
             </HBox>
             <VBox VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
-                <Label text="My Assigned Shipments" styleClass="content-title"/>
-                <TableView fx:id="shipmentTable" VBox.vgrow="ALWAYS">
+                <HBox spacing="15" alignment="CENTER_LEFT" styleClass="dashboard-subcontent">
+                    <Label text="My Assigned Shipments" styleClass="content-title"/>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button onAction="#refreshData" text="" styleClass="refresh-button, btn-medium">
+                        <graphic>
+                            <ImageView fitHeight="12.0" fitWidth="12.0">
+                                <image>
+                                    <Image url="@/images/refresh-white.png" />
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                </HBox>
+                
+                <!-- Shipments Table -->
+                <TableView fx:id="shipmentTable" styleClass="shipments-table" prefHeight="400">
                     <columns>
                         <TableColumn fx:id="trackingNumberColumn" text="Tracking Number" prefWidth="150"/>
                         <TableColumn fx:id="receiverColumn" text="Recipient" prefWidth="150"/>
                         <TableColumn fx:id="addressColumn" text="Address" prefWidth="200"/>
-                        <TableColumn fx:id="statusColumn" text="Status" prefWidth="120"/>
-                        <TableColumn fx:id="actionColumn" text="Action" prefWidth="180"/>
+                        <TableColumn fx:id="statusColumn" text="Status" prefWidth="80"/>
+                        <TableColumn fx:id="actionColumn" text="Action" prefWidth="200"/>
                     </columns>
                     <placeholder>
-                        <Label text="No shipments assigned to you" />
+                        <Label text="No shipments assigned to you yet" />
                     </placeholder>
                 </TableView>
+                
+                <!-- Pagination Controls -->
+                <HBox alignment="CENTER" spacing="10" styleClass="pagination-container">
+                    <Button fx:id="firstPageBtn" text="First" onAction="#goToFirstPage" styleClass="pagination-nav-button"/>
+                    <Button fx:id="prevPageBtn" text="◀" onAction="#goToPreviousPage" styleClass="pagination-nav-button"/>
+                    
+                    <!-- Page number buttons container -->
+                    <HBox fx:id="pageNumbersContainer" alignment="CENTER" spacing="5"/>
+                    
+                    <Button fx:id="nextPageBtn" text="▶" onAction="#goToNextPage" styleClass="pagination-nav-button"/>
+                    <Button fx:id="lastPageBtn" text="Last" onAction="#goToLastPage" styleClass="pagination-nav-button"/>
+                    
+                    <!-- Page info -->
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="pageInfoLabel" text="Page 1 of 1" styleClass="pagination-info"/>
+                    <ComboBox fx:id="itemsPerPageCombo" prefWidth="80" styleClass="pagination-combo"/>
+                </HBox>
             </VBox>
-           
-           <!-- Add your courier-specific content here -->
        </VBox>
    </center>
 </BorderPane>

@@ -15,7 +15,6 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.FileChooser;
@@ -186,7 +185,7 @@ public class SettingsController {
             File selectedDir = dirChooser.showDialog(stage);
             
             if (selectedDir != null) {
-                String newPath = selectedDir.getAbsolutePath();
+                String newPath = selectedDir.getAbsolutePath() + File.separator;
                 
                 // Update path in service
                 settingsService.updateDataStorePath(newPath);

@@ -122,6 +122,13 @@ public interface IShipmentService {
                                           String receiverName, String receiverPhone,
                                           CustomsData customsData);
 
+    /**
+     * Create new shipment with optional courier assignment (overloaded method)
+     */
+    Shipment createNewShipment(String shipmentID, String noResi, String destAddress, ShipmentType type,
+                            String senderName, String senderPhone, String receiverName, String receiverPhone,
+                            List<String> parcelIds, CustomsData customsData, String assignedCourierId);
+
   /**
    * Menghapus pengiriman.
    * Perlu dipertimbangkan aturan bisnisnya (misalnya, apakah boleh dihapus jika sudah dikirim).
@@ -131,4 +138,15 @@ public interface IShipmentService {
    * @throws IllegalStateException jika pengiriman tidak bisa dihapus.
    */
   boolean deleteShipment(String shipmentId);
+
+  Optional<Shipment> updateShipment(String shipmentId, String noResi, String destAddress, ShipmentType type,
+                                 String senderName, String senderPhone, String receiverName, String receiverPhone,
+                                 List<String> parcelIds, CustomsData customsData);
+
+    /**
+     * Update shipment with optional courier assignment
+     */
+    Optional<Shipment> updateShipment(String shipmentId, String noResi, String destAddress, ShipmentType type,
+    String senderName, String senderPhone, String receiverName, String receiverPhone,
+    List<String> parcelIds, CustomsData customsData, String assignedCourierId);
 }

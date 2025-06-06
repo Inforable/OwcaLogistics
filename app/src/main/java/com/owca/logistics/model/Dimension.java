@@ -3,7 +3,7 @@ package com.owca.logistics.model;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.xml.bind.annotation.XmlRootElement;
 
-@XmlRootElement
+@XmlRootElement(name = "dimension")
 public class Dimension {
     @JsonProperty("p")
     private final float p; // length

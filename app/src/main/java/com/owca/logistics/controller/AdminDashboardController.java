@@ -12,6 +12,8 @@ import com.owca.logistics.component.SidebarController;
 import com.owca.logistics.model.Shipment;
 import java.io.IOException;
 
+import com.owca.logistics.controller.NavigationController;
+
 public class AdminDashboardController implements NavigationController {
     
     @FXML private HeaderController headerController;
@@ -159,7 +161,7 @@ public class AdminDashboardController implements NavigationController {
     }
 
     /**
-     * ✅ Navigate to new shipment form (implements NavigationController)
+     * Navigate to new shipment form (implements NavigationController)
      */
     @Override
     public void showNewShipment() {
@@ -167,7 +169,7 @@ public class AdminDashboardController implements NavigationController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/NewShipmentContent.fxml"));
             Node newShipmentContent = loader.load();
             
-            // ✅ Get controller and set navigation reference
+            // Get controller and set navigation reference
             NewShipmentContentController newShipmentController = loader.getController();
             newShipmentController.setNavigationController(this);
             
@@ -175,11 +177,34 @@ public class AdminDashboardController implements NavigationController {
             contentArea.getChildren().clear();
             contentArea.getChildren().add(newShipmentContent);
             
-            System.out.println("✅ New Shipment content loaded");
+            System.out.println("New Shipment content loaded");
         } catch (IOException e) {
-            System.err.println("❌ Failed to load New Shipment content: " + e.getMessage());
+            System.err.println("Failed to load New Shipment content: " + e.getMessage());
             e.printStackTrace();
             showAlert("Error", "Failed to load New Shipment form");
+        }
+    }
+
+    @Override
+    public void showEditShipment(Shipment shipment) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/EditShipmentContent.fxml"));
+            Node editShipmentContent = loader.load();
+            
+            // ✅ Get controller and set shipment + navigation
+            EditShipmentContentController editController = loader.getController();
+            editController.setNavigationController(this);
+            editController.setShipment(shipment); // ✅ Pass the shipment to edit
+            
+            // Replace content area
+            contentArea.getChildren().clear();
+            contentArea.getChildren().add(editShipmentContent);
+            
+            System.out.println("✅ Edit Shipment content loaded for: " + shipment.getShipmentID());
+        } catch (IOException e) {
+            System.err.println("❌ Failed to load Edit Shipment content: " + e.getMessage());
+            e.printStackTrace();
+            showAlert("Error", "Failed to load Edit Shipment form");
         }
     }
     
@@ -192,8 +217,23 @@ public class AdminDashboardController implements NavigationController {
     }
     
     private void showCourierManagement() {
-        // TODO: Implement courier management content loading
-        showAlert("Coming Soon", "Courier Management will be available soon!");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CourierManagementView.fxml"));
+            Node courierView = loader.load();
+            
+            // Get controller and set navigation reference
+            CourierManagementController courierController = loader.getController();
+            
+            // Replace content area
+            contentArea.getChildren().clear();
+            contentArea.getChildren().add(courierView);
+            
+            System.out.println("Courier Management view loaded");
+        } catch (IOException e) {
+            System.err.println("Failed to load Courier Management view: " + e.getMessage());
+            e.printStackTrace();
+            showAlert("Error", "Failed to load Courier Management");
+        }
     }
     
     private void showRouteManagement() {

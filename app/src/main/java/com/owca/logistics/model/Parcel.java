@@ -1,8 +1,11 @@
 package com.owca.logistics.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.owca.logistics.datastore.DimensionAdapter;
 import com.owca.logistics.enums.ParcelSystemStatus;
 import jakarta.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.annotation.XmlTransient;
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
 
 @XmlRootElement
 public class Parcel {
@@ -10,6 +13,7 @@ public class Parcel {
     private String parcelID;
     
     @JsonProperty("dimension")
+    @XmlJavaTypeAdapter(DimensionAdapter.class)
     private Dimension dimension;
     
     @JsonProperty("weight")
@@ -57,6 +61,7 @@ public class Parcel {
     }
 
     @JsonProperty("dimension")
+    @XmlTransient 
     public Dimension getDimension() {
         return dimension;
     }

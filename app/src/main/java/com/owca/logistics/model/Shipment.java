@@ -168,6 +168,13 @@ public abstract class Shipment {
 
     // Getters and Setters with @JsonProperty annotations
 
+    @JsonProperty("shipmentConcreteType")
+    public String getShipmentConcreteType() {
+        if (this instanceof DomesticShipment) return "domestic";
+        if (this instanceof InternationalShipment) return "international";
+        return null;
+    }
+
     @JsonProperty("shipmentID")
     public String getShipmentID() {
         return shipmentID;
@@ -400,20 +407,20 @@ public abstract class Shipment {
      * Map ShipmentStatus to ParcelSystemStatus
      */
     private ParcelSystemStatus mapShipmentStatusToParcelStatus(ShipmentStatus shipmentStatus) {
-        if (shipmentStatus == null) return ParcelSystemStatus.REGISTERED; // Default jika status shipment null
+        if (shipmentStatus == null) return ParcelSystemStatus.UNREGISTERED; // Default jika status shipment null
         switch (shipmentStatus) {
             case SHIPMENT_PENDING:
-                return ParcelSystemStatus.SHIPMENT_PENDING; // Disesuaikan dengan enum ParcelSystemStatus
+                return ParcelSystemStatus.REGISTERED; // No shit everything is registerd (cuz specs)
             case SHIPMENT_PROCESSING:
-                return ParcelSystemStatus.SHIPMENT_PROCESSING;
+                return ParcelSystemStatus.REGISTERED;
             case SHIPMENT_AWAITING_COURIER:
-                return ParcelSystemStatus.SHIPMENT_AWAITING_COURIER;
+                return ParcelSystemStatus.REGISTERED;
             case SHIPMENT_SHIPPED:
-                return ParcelSystemStatus.SHIPMENT_SHIPPED;
+                return ParcelSystemStatus.REGISTERED;
             case SHIPMENT_ARRIVED:
-                return ParcelSystemStatus.SHIPMENT_ARRIVED;
+                return ParcelSystemStatus.REGISTERED;
             case SHIPMENT_FAILED:
-                return ParcelSystemStatus.SHIPMENT_FAILED;
+                return ParcelSystemStatus.REGISTERED;
             default:
                 throw new IllegalArgumentException("Status pengiriman tidak dikenal: " + shipmentStatus);
         }

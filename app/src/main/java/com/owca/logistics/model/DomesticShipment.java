@@ -7,8 +7,8 @@ import com.owca.logistics.enums.ShipmentStatus;
 import com.owca.logistics.enums.ShipmentType;
 import jakarta.xml.bind.annotation.XmlRootElement;
 
-@JsonTypeName("domestic")
 @XmlRootElement
+@JsonTypeName("domestic")
 public class DomesticShipment extends Shipment {
 
     // Default constructor for Jackson/JAXB

@@ -6,16 +6,21 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import com.owca.logistics.component.HeaderController;
+import com.owca.logistics.config.ServiceRegistry;
 import com.owca.logistics.datastore.IDataStoreAdapter;
 import com.owca.logistics.datastore.JsonDataStoreAdapter;
 import com.owca.logistics.model.*;
 import com.owca.logistics.repository.*;
 import com.owca.logistics.service.*;
+import com.owca.logistics.enums.ParcelSystemStatus;
 import com.owca.logistics.enums.ShipmentType;
 
 import java.util.stream.Collectors;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Optional;
+import java.util.Set;
+import java.util.HashSet;
 
 public class NewShipmentContentController {
     
@@ -47,8 +52,25 @@ public class NewShipmentContentController {
 
     // Data for parcel selection
     private ObservableList<Parcel> availableParcels;
-    private ObservableList<String> selectedParcels;
+    private Set<String> selectedParcelIds;
+    private ObservableList<String> selectedParcelsDisplay; // For ListView display only
     private IParcelService parcelService;
+
+    // Courier selection fields
+    @FXML private TextField courierSearchField;
+    @FXML private ComboBox<String> courierGenderFilter;
+    @FXML private TableView<Courier> availableCouriersTable;
+    @FXML private TableColumn<Courier, Boolean> selectCourierColumn;
+    @FXML private TableColumn<Courier, String> courierIdColumn;
+    @FXML private TableColumn<Courier, String> courierNameColumn;
+    @FXML private TableColumn<Courier, String> courierGenderColumn;
+    @FXML private TableColumn<Courier, String> courierStatusColumn;
+    @FXML private TextField selectedCourierDisplay;
+    
+    // Courier data
+    private ObservableList<Courier> availableCouriers;
+    private String selectedCourierId = null;
+    private ICourierService courierService;
     
     // Services
     private IShipmentService shipmentService;
@@ -58,20 +80,20 @@ public class NewShipmentContentController {
     private void initialize() {
         // Set header title
         if (headerController != null) {
-            headerController.setDashboardTitle("📦 New Shipment");
+            headerController.setDashboardTitle("Create New Shipment");
         }
         
-        // Initialize services
         initializeServices();
-        
-        // Setup form
         setupForm();
-
-        setupParcelSelection();
-
+        setupParcelSelection();    // This creates availableParcels
+        setupCourierSelection();
         setupRealTimeValidation();
         
-        System.out.println("✅ NewShipmentController initialized");
+        // Move loadAvailableParcels() to AFTER setupParcelSelection()
+        loadAvailableParcels();
+        loadAvailableCouriers();
+        
+        System.out.println("NewShipmentContentController initialized");
     }
 
     public void setNavigationController(NavigationController navigationController) {
@@ -81,25 +103,11 @@ public class NewShipmentContentController {
     private void initializeServices() {
         try {
             // Initialize adapters and repositories
-            IDataStoreAdapter<Shipment> shipmentAdapter = new JsonDataStoreAdapter<>();
-            IDataStoreAdapter<User> userAdapter = new JsonDataStoreAdapter<>();
-            IDataStoreAdapter<Parcel> parcelAdapter = new JsonDataStoreAdapter<>();
-            
-            IShipmentRepository shipmentRepository = new ShipmentRepository(shipmentAdapter);
-            IUserRepository userRepository = new UserRepository(userAdapter);
-            IParcelRepository parcelRepository = new ParcelRepository(parcelAdapter);
-            
-            // ✅ Use real ParcelService instead of mock
-            IParcelService parcelService = new ParcelService(parcelRepository);
-            
-            IAuthenticationService authService = AuthenticationService.getInstance(userRepository);
-            shipmentService = new ShipmentService(shipmentRepository, parcelService, userRepository, authService);
-            
-            // ✅ Load available parcels for selection
-            loadAvailableParcels();
-            
+            shipmentService = ServiceRegistry.getShipmentService();
+            parcelService = ServiceRegistry.getParcelService();
+            courierService = ServiceRegistry.getCourierService();
         } catch (Exception e) {
-            System.err.println("❌ Failed to initialize services: " + e.getMessage());
+            System.err.println("Failed to initialize services: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -113,7 +121,7 @@ public class NewShipmentContentController {
         String autoResi = "SPX" + String.format("%05d", (int)(Math.random() * 100000));
         noResiField.setText(autoResi);
         
-        // ✅ Populate ComboBox items in controller instead of FXML
+        // Populate ComboBox items in controller instead of FXML
         typeComboBox.getItems().addAll("DOMESTIC", "INTERNATIONAL");
         
         // Listen to type changes
@@ -123,6 +131,147 @@ public class NewShipmentContentController {
             customsSection.setManaged(isInternational);
         });
     }
+
+    private void setupCourierSelection() {
+        // Initialize collections
+        availableCouriers = FXCollections.observableArrayList();
+        
+        // Setup courier filter
+        courierGenderFilter.getItems().addAll("All Genders", "MALE", "FEMALE");
+        courierGenderFilter.setValue("All Genders");
+        
+        // Setup table columns
+        courierIdColumn.setCellValueFactory(cellData -> 
+            new javafx.beans.property.SimpleStringProperty(cellData.getValue().getUserId()));
+        courierNameColumn.setCellValueFactory(cellData -> 
+            new javafx.beans.property.SimpleStringProperty(cellData.getValue().getFullname()));
+        courierGenderColumn.setCellValueFactory(cellData -> 
+            new javafx.beans.property.SimpleStringProperty(cellData.getValue().getGender().toString()));
+        courierStatusColumn.setCellValueFactory(cellData -> 
+            new javafx.beans.property.SimpleStringProperty(cellData.getValue().isActive() ? "Active" : "Inactive"));
+        
+        // ✅ Setup selection column with radio buttons (single selection)
+        selectCourierColumn.setCellFactory(column -> new TableCell<Courier, Boolean>() {
+            private final RadioButton radioButton = new RadioButton();
+            
+            @Override
+            protected void updateItem(Boolean item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || getTableRow() == null || getTableRow().getItem() == null) {
+                    setGraphic(null);
+                } else {
+                    Courier courier = getTableRow().getItem();
+                    
+                    radioButton.setSelected(courier.getUserId().equals(selectedCourierId));
+                    
+                    radioButton.setOnAction(e -> {
+                        if (radioButton.isSelected()) {
+                            selectedCourierId = courier.getUserId();
+                            updateSelectedCourierDisplay();
+                            
+                            System.out.println("✅ Selected courier: " + courier.getUserId() + " - " + courier.getFullname());
+                            
+                            // Clear other radio buttons
+                            availableCouriersTable.refresh();
+                        }
+                    });
+                    
+                    setGraphic(radioButton);
+                }
+            }
+        });
+        
+        // Bind table to data
+        availableCouriersTable.setItems(availableCouriers);
+        
+        // Setup search and filter
+        courierSearchField.textProperty().addListener((obs, oldVal, newVal) -> filterCouriers());
+        courierGenderFilter.setOnAction(e -> filterCouriers());
+        
+        System.out.println("✅ Courier selection setup completed");
+    }
+
+    private void loadAvailableCouriers() {
+        try {
+            System.out.println("🔍 Loading available couriers...");
+            
+            List<Courier> allCouriers = courierService.getAllActiveCouriers();
+            System.out.println("👤 Found " + allCouriers.size() + " active couriers");
+            
+            availableCouriers.clear();
+            availableCouriers.addAll(allCouriers);
+            
+            System.out.println("✅ Added to table: " + availableCouriers.size() + " couriers");
+            
+        } catch (Exception e) {
+            System.err.println("❌ Failed to load couriers: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    private void filterCouriers() {
+        String searchText = courierSearchField.getText();
+        String selectedGender = courierGenderFilter.getValue();
+        
+        try {
+            List<Courier> allCouriers = courierService.getAllActiveCouriers();
+            List<Courier> filtered = allCouriers.stream()
+                .filter(courier -> {
+                    // Text search
+                    boolean matchesSearch = searchText == null || searchText.trim().isEmpty() ||
+                        courier.getUserId().toLowerCase().contains(searchText.toLowerCase()) ||
+                        courier.getFullname().toLowerCase().contains(searchText.toLowerCase());
+                    
+                    // Gender filter
+                    boolean matchesGender = selectedGender == null || "All Genders".equals(selectedGender) ||
+                        courier.getGender().toString().equals(selectedGender);
+                    
+                    return matchesSearch && matchesGender;
+                })
+                .collect(Collectors.toList());
+            
+            availableCouriers.clear();
+            availableCouriers.addAll(filtered);
+            
+        } catch (Exception e) {
+            System.err.println("❌ Failed to filter couriers: " + e.getMessage());
+        }
+    }
+
+    private void updateSelectedCourierDisplay() {
+        if (selectedCourierId != null) {
+            Optional<Courier> courier = availableCouriers.stream()
+                .filter(c -> c.getUserId().equals(selectedCourierId))
+                .findFirst();
+            
+            if (courier.isPresent()) {
+                selectedCourierDisplay.setText(
+                    courier.get().getUserId() + " - " + courier.get().getFullname());
+            }
+        } else {
+            selectedCourierDisplay.setText("No courier selected");
+        }
+    }
+
+    @FXML
+    private void handleRefreshCouriers() {
+        loadAvailableCouriers();
+        showAlert("Success", "Couriers refreshed successfully!");
+    }
+    
+    @FXML
+    private void handleClearCourierSelection() {
+        selectedCourierId = null;
+        updateSelectedCourierDisplay();
+        availableCouriersTable.refresh();
+        System.out.println("🔄 Cleared courier selection");
+    }
+
+    private String getSelectedCourierId() {
+        System.out.println("🔍 getSelectedCourierId() called");
+        System.out.println("🔍 selectedCourierId: " + selectedCourierId);
+        return selectedCourierId;
+    }
     
     @FXML
     private void handleCreateShipment() {
@@ -131,16 +280,24 @@ public class NewShipmentContentController {
         try {
             // Get form data
             String shipmentId = shipmentIdField.getText().trim();
-            String noResi = noResiField.getText().trim(); // ✅ Add this
+            String noResi = noResiField.getText().trim();
             String destination = destinationField.getText().trim();
             ShipmentType type = ShipmentType.valueOf(typeComboBox.getValue());
             String senderName = senderNameField.getText().trim();
             String senderPhone = senderPhoneField.getText().trim();
             String receiverName = receiverNameField.getText().trim();
             String receiverPhone = receiverPhoneField.getText().trim();
+            List<String> selectedParcelIds = getSelectedParcelIds();
+            String selectedCourierId = getSelectedCourierId(); // ✅ Get courier
+    
+            System.out.println("🔍 Creating shipment with " + selectedParcelIds.size() + " parcels");
+            System.out.println("🔍 Selected courier: " + (selectedCourierId != null ? selectedCourierId : "None"));
             
-            // Get selected parcels (we'll implement this)
-            List<String> selectedParcelIds = getSelectedParcelIds(); // ✅ Add this
+            if (selectedParcelIds.isEmpty()) {
+                System.out.println("⚠️ No parcels selected in UI");
+            } else {
+                System.out.println("Parcels selected: " + String.join(", ", selectedParcelIds));
+            }
             
             // Create customs data if international
             CustomsData customsData = null;
@@ -150,23 +307,49 @@ public class NewShipmentContentController {
                 customsData = new CustomsData(taxCode, taxDocPath);
             }
             
-            // ✅ Fix the service call with correct parameters
+            // Debug before service call
+            System.out.println("🔍 Calling service with " + selectedParcelIds.size() + " parcel IDs");
+            System.out.println("🔍 Calling service with courier: " + (selectedCourierId != null ? selectedCourierId : "null"));
+            
+            // ✅ UPDATED: Use the overloaded method with courier parameter
             Shipment newShipment = shipmentService.createNewShipment(
                 shipmentId,           // shipmentID
-                noResi,              // noResi - ✅ Add this parameter
+                noResi,              // noResi
                 destination,          // destAddress
                 type,                // type
                 senderName,          // senderName
                 senderPhone,         // senderPhone
                 receiverName,        // receiverName
                 receiverPhone,       // receiverPhone
-                selectedParcelIds,   // parcelIds - ✅ Real parcel selection
-                customsData          // customsData
+                selectedParcelIds,   // parcelIds
+                customsData,         // customsData
+                selectedCourierId    // ✅ ADD: assignedCourierId parameter
             );
             
+            // Debug after shipment creation
             System.out.println("✅ Created shipment: " + newShipment.getShipmentID());
+            System.out.println("🔍 Shipment has " + newShipment.getItemList().size() + " parcels");
+            System.out.println("🔍 Shipment status: " + newShipment.getStatus());
+            System.out.println("🔍 Assigned courier: " + (newShipment.hasAssignedCourier() ? newShipment.getAssignedCourierId() : "None"));
+            
+            if (newShipment.getItemList().isEmpty()) {
+                System.out.println("⚠️ WARNING: Shipment was created but has no parcels!");
+            } else {
+                System.out.println("📦 Parcels in shipment:");
+                for (Parcel p : newShipment.getItemList()) {
+                    System.out.println("  - " + p.getID() + " (" + p.getStatus() + ")");
+                }
+            }
+            
+            // ✅ UPDATED: Show actual courier assignment status
+            String courierInfo = newShipment.hasAssignedCourier() ? 
+                               "\nCourier: " + newShipment.getAssignedCourierId() + " (Assigned)" : 
+                               "\nCourier: Unassigned";
+            
             showAlert("Success", "Shipment " + shipmentId + " created successfully!\n\nStatus: " + 
-                     newShipment.getStatus().getDisplayName());
+                     newShipment.getStatus().getDisplayName() + 
+                     "\nParcels: " + newShipment.getItemList().size() + 
+                     courierInfo);
             
             // Navigate back to shipment management
             handleBackToShipments();
@@ -191,7 +374,7 @@ public class NewShipmentContentController {
         
         confirmAlert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                handleBackToShipments(); // ✅ Use navigation controller
+                handleBackToShipments(); // Use navigation controller
             }
         });
     }
@@ -204,11 +387,11 @@ public class NewShipmentContentController {
             if (navigationController != null) {
                 navigationController.showShipmentManagement();
             } else {
-                System.err.println("❌ NavigationController not set!");
+                System.err.println("NavigationController not set!");
             }
             
         } catch (Exception e) {
-            System.err.println("❌ Failed to navigate back: " + e.getMessage());
+            System.err.println("Failed to navigate back: " + e.getMessage());
         }
     }
     
@@ -223,7 +406,8 @@ public class NewShipmentContentController {
     private void setupParcelSelection() {
         // Initialize collections
         availableParcels = FXCollections.observableArrayList();
-        selectedParcels = FXCollections.observableArrayList();
+        selectedParcelIds = new HashSet<>(); // Use HashSet
+        selectedParcelsDisplay = FXCollections.observableArrayList(); // For display only
         
         // Setup table columns
         parcelIdColumn.setCellValueFactory(cellData -> 
@@ -237,28 +421,44 @@ public class NewShipmentContentController {
         parcelStatusColumn.setCellValueFactory(cellData -> 
             new javafx.beans.property.SimpleStringProperty(cellData.getValue().getStatus().toString()));
         
-        // Setup selection column with checkboxes
+        // FIXED: Setup selection column with checkboxes
         selectParcelColumn.setCellFactory(column -> new TableCell<Parcel, Boolean>() {
             private final CheckBox checkBox = new CheckBox();
             
             @Override
             protected void updateItem(Boolean item, boolean empty) {
                 super.updateItem(item, empty);
-                if (empty) {
+                if (empty || getTableRow() == null || getTableRow().getItem() == null) {
                     setGraphic(null);
                 } else {
-                    Parcel parcel = getTableView().getItems().get(getIndex());
-                    checkBox.setSelected(selectedParcels.contains(parcel.getID()));
+                    Parcel parcel = getTableRow().getItem();
+                    
+                    // Set initial state based on current selection
+                    checkBox.setSelected(selectedParcelIds.contains(parcel.getID()));
+                    
+                    // Clear previous listeners to avoid duplicates
+                    checkBox.setOnAction(null);
+                    
+                    // FIXED: Simple add/remove logic
                     checkBox.setOnAction(e -> {
+                        String parcelId = parcel.getID();
+                        
                         if (checkBox.isSelected()) {
-                            if (!selectedParcels.contains(parcel.getID())) {
-                                selectedParcels.add(parcel.getID());
-                            }
+                            selectedParcelIds.add(parcelId);
+                            System.out.println("Added parcel to selection: " + parcelId);
                         } else {
-                            selectedParcels.remove(parcel.getID());
+                            selectedParcelIds.remove(parcelId);
+                            System.out.println("Removed parcel from selection: " + parcelId);
                         }
-                        updateSelectedParcelsList();
+                        
+                        // Update display
+                        updateSelectedParcelsDisplay();
+                        
+                        // Debug final state
+                        System.out.println("Final selection count: " + selectedParcelIds.size());
+                        System.out.println("Selected parcels: " + selectedParcelIds);
                     });
+                    
                     setGraphic(checkBox);
                 }
             }
@@ -266,27 +466,73 @@ public class NewShipmentContentController {
         
         // Bind table to data
         availableParcelsTable.setItems(availableParcels);
-        selectedParcelsList.setItems(selectedParcels);
+        selectedParcelsList.setItems(selectedParcelsDisplay); // Use display list
         
         // Setup search
         parcelSearchField.textProperty().addListener((obs, oldVal, newVal) -> filterParcels());
+        
+        System.out.println("Parcel selection setup completed");
+    }
+
+    private void updateSelectedParcelsDisplay() {
+        System.out.println("updateSelectedParcelsDisplay() called");
+        System.out.println("selectedParcelIds size: " + selectedParcelIds.size());
+        System.out.println("selectedParcelIds contents: " + selectedParcelIds);
+        
+        // Clear display list
+        selectedParcelsDisplay.clear();
+        
+        // Add display items
+        for (String parcelId : selectedParcelIds) {
+            Optional<Parcel> foundParcel = availableParcels.stream()
+                .filter(p -> p.getID().equals(parcelId))
+                .findFirst();
+                
+            if (foundParcel.isPresent()) {
+                Parcel parcel = foundParcel.get();
+                String displayText = String.format("%s - %s (%.0fg)", 
+                    parcel.getID(), 
+                    parcel.getItemType(), 
+                    parcel.getWeight());
+                selectedParcelsDisplay.add(displayText);
+                System.out.println("Added to display: " + displayText);
+            }
+        }
+        
+        System.out.println("Display list size: " + selectedParcelsDisplay.size());
     }
     
     private void loadAvailableParcels() {
         try {
-            // ✅ Get parcel service from shipment service initialization
-            // For now, we'll load it separately since we need to refactor initialization
+            System.out.println("Loading available parcels...");
+            
+            // Let's try the direct repository approach first
             IDataStoreAdapter<Parcel> parcelAdapter = new JsonDataStoreAdapter<>();
             IParcelRepository parcelRepository = new ParcelRepository(parcelAdapter);
-            parcelService = new ParcelService(parcelRepository);
             
-            List<Parcel> unassignedParcels = parcelService.getUnassignedParcels();
+            // Debug: Test direct repository access
+            List<Parcel> allParcelsFromRepo = parcelRepository.findAll();
+            System.out.println("📦 Direct from repository - Total parcels: " + allParcelsFromRepo.size());
+            
+            for (Parcel parcel : allParcelsFromRepo) {
+                System.out.println("  " + parcel.getID() + " - Status: " + parcel.getStatus());
+            }
+            
+            // Filter UNREGISTERED parcels manually (like we do in ShipmentDetail)
+            List<Parcel> unregisteredParcels = allParcelsFromRepo.stream()
+                .filter(parcel -> parcel.getStatus() == ParcelSystemStatus.UNREGISTERED)
+                .collect(Collectors.toList());
+            
+            System.out.println("UNREGISTERED parcels found: " + unregisteredParcels.size());
+            
+            // Add to table (same pattern as ShipmentDetail)
             availableParcels.clear();
-            availableParcels.addAll(unassignedParcels);
+            availableParcels.addAll(unregisteredParcels);
             
-            System.out.println("✅ Loaded " + unassignedParcels.size() + " available parcels");
+            System.out.println("Added to table: " + availableParcels.size() + " parcels");
+            
         } catch (Exception e) {
-            System.err.println("❌ Failed to load parcels: " + e.getMessage());
+            System.err.println("Failed to load parcels: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -311,43 +557,33 @@ public class NewShipmentContentController {
             availableParcels.clear();
             availableParcels.addAll(filtered);
         } catch (Exception e) {
-            System.err.println("❌ Failed to filter parcels: " + e.getMessage());
+            System.err.println("Failed to filter parcels: " + e.getMessage());
         }
     }
-    
-    private void updateSelectedParcelsList() {
-        // Update the ListView to show selected parcel details
-        selectedParcelsList.getItems().clear();
-        for (String parcelId : selectedParcels) {
-            availableParcels.stream()
-                .filter(p -> p.getID().equals(parcelId))
-                .findFirst()
-                .ifPresent(parcel -> {
-                    String displayText = String.format("%s - %s (%.0fg)", 
-                        parcel.getID(), 
-                        parcel.getItemType(), 
-                        parcel.getWeight());
-                    selectedParcelsList.getItems().add(displayText);
-                });
-        }
-    }
-    
+
     private List<String> getSelectedParcelIds() {
-        return new ArrayList<>(selectedParcels);
+        List<String> result = new ArrayList<>(selectedParcelIds);
+        
+        System.out.println("getSelectedParcelIds() called");
+        System.out.println("selectedParcelIds size: " + selectedParcelIds.size());
+        System.out.println("selectedParcelIds contents: " + selectedParcelIds);
+        System.out.println("Returning list size: " + result.size());
+        
+        return result;
     }
     
     @FXML
     private void handleRefreshParcels() {
         loadAvailableParcels();
-        selectedParcels.clear();
-        updateSelectedParcelsList();
+        selectedParcelIds.clear(); // Fixed variable name
+        updateSelectedParcelsDisplay(); // Fixed method name
         showAlert("Success", "Parcels refreshed successfully!");
     }
 
     private boolean validateForm() {
         StringBuilder errors = new StringBuilder();
         
-        // ✅ Basic required field validation
+        // Basic required field validation
         String shipmentId = shipmentIdField.getText().trim();
         if (shipmentId.isEmpty()) {
             errors.append("• Shipment ID is required\n");
@@ -391,7 +627,7 @@ public class NewShipmentContentController {
             errors.append("• Destination address is required\n");
         }
         
-        // ✅ International shipment customs validation (simple)
+        // International shipment customs validation (simple)
         if ("INTERNATIONAL".equals(typeComboBox.getValue())) {
             String taxCode = taxCodeField.getText().trim();
             if (taxCode.isEmpty()) {
@@ -408,7 +644,7 @@ public class NewShipmentContentController {
     }
     
     /**
-     * ✅ Simple phone number validation
+     * Simple phone number validation
      * Just check if it contains digits and reasonable length
      */
     private boolean isValidPhoneNumber(String phone) {
@@ -424,7 +660,7 @@ public class NewShipmentContentController {
     }
     
     /**
-     * ✅ Simple real-time validation feedback
+     * Simple real-time validation feedback
      */
     private void setupRealTimeValidation() {
         // Show/hide customs section based on type

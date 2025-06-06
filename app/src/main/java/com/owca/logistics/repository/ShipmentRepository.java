@@ -1,7 +1,11 @@
 package com.owca.logistics.repository;
 
+import java.util.ArrayList;
+import java.util.List; // Pastikan import ini benar
+import java.util.stream.Collectors;
+
 import com.owca.logistics.datastore.IDataStoreAdapter;
-import com.owca.logistics.model.Shipment; // Pastikan import ini benar
+import com.owca.logistics.model.Shipment;
 
 /**
  * Repository implementation for Shipment entities.
@@ -49,6 +53,18 @@ public class ShipmentRepository extends AbstractFileRepository<Shipment, String>
             throw new IllegalArgumentException("Objek Shipment tidak boleh null untuk mendapatkan ID.");
         }
         return shipment.getShipmentID(); // Menggunakan getShipmentID() dari kelas Shipment
+    }
+
+    @Override
+    public List<Shipment> findByCourierId(String courierId) {
+        try {
+            return findAll().stream()
+                .filter(shipment -> courierId.equals(shipment.getAssignedCourierId()))
+                .collect(Collectors.toList());
+        } catch (Exception e) {
+            System.err.println("Failed to find shipments by courier ID: " + e.getMessage());
+            return new ArrayList<>();
+        }
     }
 
     // Catatan Penting untuk Serialisasi/Deserialisasi Polymorphic:
