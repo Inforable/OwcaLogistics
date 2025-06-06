@@ -56,63 +56,55 @@ public class PieChartGenerator {
 
     private Label createTitleLabel() {
         Label titleLabel = new Label("Shipment Analytics Dashboard");
-        titleLabel.setFont(javafx.scene.text.Font.font("System", FontWeight.BOLD, 18));
+        titleLabel.setFont(Font.font("System", FontWeight.BOLD, 18));
         titleLabel.setStyle("-fx-text-fill: #2c3e50;");
-        titleLabel.setAlignment(Pos.CENTER);
         return titleLabel;
     }
 
     private HBox createStatsContainer() {
-        HBox statsContainer = new HBox(15);
-        statsContainer.setStyle("-fx-padding: 15; -fx-background-color: white; " +
-                               "-fx-background-radius: 8; -fx-border-color: #ddd; " +
-                               "-fx-border-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 3, 0, 0, 1);");
-        statsContainer.setAlignment(Pos.CENTER);
-        
         Map<String, Integer> stats = analyticsService.getShipmentStatusStats();
         int total = analyticsService.getTotalShipments();
         double successRate = analyticsService.getSuccessRate();
-
-        // Total shipments
-        VBox totalBox = createStatBox("Total", String.valueOf(total), "#3498db");
         
-        // Success rate
-        VBox successBox = createStatBox("Success Rate", String.format("%.1f%%", successRate), "#27ae60");
+        HBox statsContainer = new HBox(20);
+        statsContainer.setAlignment(Pos.CENTER);
         
-        // Delivered count
-        VBox deliveredBox = createStatBox("Delivered", String.valueOf(stats.get("DELIVERED")), "#2ecc71");
-        
-        // Pending count
+        VBox totalBox = createStatBox("Total Shipments", String.valueOf(total), "#3498db");
+        VBox deliveredBox = createStatBox("Delivered", String.valueOf(stats.get("DELIVERED")), "#27ae60");
         VBox pendingBox = createStatBox("Pending", String.valueOf(stats.get("PENDING")), "#f39c12");
+        VBox successRateBox = createStatBox("Success Rate", String.format("%.1f%%", successRate), "#9b59b6");
         
-        statsContainer.getChildren().addAll(totalBox, successBox, deliveredBox, pendingBox);
+        statsContainer.getChildren().addAll(totalBox, deliveredBox, pendingBox, successRateBox);
+        
         return statsContainer;
     }
 
     private VBox createStatBox(String label, String value, String color) {
-        VBox box = new VBox(5);
-        box.setAlignment(Pos.CENTER);
-        box.setStyle("-fx-alignment: center;");
+        VBox statBox = new VBox(5);
+        statBox.setAlignment(Pos.CENTER);
+        statBox.setStyle("-fx-padding: 10; -fx-border-color: " + color + "; " +
+                        "-fx-border-radius: 5; -fx-background-radius: 5; " +
+                        "-fx-background-color: rgba(255,255,255,0.8);");
         
         Label valueLabel = new Label(value);
-        valueLabel.setFont(javafx.scene.text.Font.font("System", FontWeight.BOLD, 20));
+        valueLabel.setFont(Font.font("System", FontWeight.BOLD, 16));
         valueLabel.setStyle("-fx-text-fill: " + color + ";");
         
         Label labelText = new Label(label);
-        labelText.setFont(javafx.scene.text.Font.font("System", FontWeight.NORMAL, 11));
+        labelText.setFont(Font.font("System", 12));
         labelText.setStyle("-fx-text-fill: #7f8c8d;");
         
-        box.getChildren().addAll(valueLabel, labelText);
-        return box;
+        statBox.getChildren().addAll(valueLabel, labelText);
+        
+        return statBox;
     }
 
-    // ✅ GANTI METHOD INI - Pure JavaFX PieChart
     private Node createJavaFXPieChart() {
         Map<String, Integer> stats = analyticsService.getShipmentStatusStats();
         
         ObservableList<PieChart.Data> pieChartData = FXCollections.observableArrayList();
         
-        // Add data dengan emoji untuk visual yang menarik
+        // Add data only if value > 0
         if (stats.get("DELIVERED") > 0) {
             pieChartData.add(new PieChart.Data("Delivered (" + stats.get("DELIVERED") + ")", stats.get("DELIVERED")));
         }
@@ -128,33 +120,24 @@ public class PieChartGenerator {
         
         PieChart pieChart = new PieChart(pieChartData);
         pieChart.setTitle("Shipment Status Distribution");
-        pieChart.setPrefSize(350, 250);
-        pieChart.setLegendVisible(true);
-        pieChart.setLabelsVisible(true);
-        pieChart.setStartAngle(90);
+        pieChart.setLabelLineLength(10);
+        pieChart.setLegendSide(javafx.geometry.Side.BOTTOM);
+        pieChart.setPrefSize(350, 300);
         
-        // Styling untuk pie chart
-        pieChart.setStyle("-fx-background-color: transparent;");
-        
-        // Custom CSS untuk colors (akan diterapkan via CSS)
-        pieChart.applyCss();
-        
-        // Apply custom colors untuk setiap slice
+        // Apply custom colors
         applyPieChartColors(pieChart);
         
         return pieChart;
     }
     
     private void applyPieChartColors(PieChart chart) {
-        // Apply colors untuk setiap slice
-        int colorIndex = 0;
-        String[] colors = {
-            "#2ecc71",  // Green untuk Delivered
-            "#3498db",  // Blue untuk In Transit  
-            "#f39c12",  // Orange untuk Pending
-            "#e74c3c"   // Red untuk Failed
-        };
+        String[] colors = {"#27ae60", "#3498db", "#f39c12", "#e74c3c"};
         
+        // Apply colors after chart is rendered
+        chart.applyCss();
+        chart.layout();
+        
+        int colorIndex = 0;
         for (PieChart.Data data : chart.getData()) {
             if (colorIndex < colors.length) {
                 data.getNode().setStyle("-fx-pie-color: " + colors[colorIndex] + ";");
@@ -164,9 +147,9 @@ public class PieChartGenerator {
     }
 
     private Label createRefreshInfoLabel() {
-        Label refreshInfo = new Label("Data refreshes automatically when plugin restarts");
-        refreshInfo.setFont(Font.font("System", FontWeight.NORMAL, 10));
-        refreshInfo.setStyle("-fx-text-fill: #95a5a6;");
+        Label refreshInfo = new Label("Data refreshed automatically when analytics service is running");
+        refreshInfo.setFont(Font.font("System", 10));
+        refreshInfo.setStyle("-fx-text-fill: #95a5a6; -fx-font-style: italic;");
         refreshInfo.setAlignment(Pos.CENTER);
         return refreshInfo;
     }
@@ -175,7 +158,10 @@ public class PieChartGenerator {
      * Method untuk refresh chart (bisa dipanggil dari luar)
      */
     public Node refreshChart() {
+        // Refresh analytics data first
         analyticsService.refreshData();
+        
+        // Return new dashboard widget with updated data
         return createAnalyticsDashboardWidget();
     }
 }

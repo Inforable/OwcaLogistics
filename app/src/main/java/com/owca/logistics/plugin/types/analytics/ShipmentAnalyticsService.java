@@ -40,7 +40,6 @@ public class ShipmentAnalyticsService {
         shipmentStats.put("FAILED", 0);
     }
     
-    @SuppressWarnings("deprecation")
     private void loadShipmentData() {
         try {
             File shipmentsFile = new File("data/shipments.json");
@@ -50,28 +49,43 @@ public class ShipmentAnalyticsService {
                 // Reset stats
                 initializeStats();
                 
+                // Process shipment data
                 if (rootNode.isArray()) {
-                    for (JsonNode shipment : rootNode) {
-                        String status = shipment.get("status").asText("PENDING");
-                        
-                        // Map status dari JSON ke stats categories
-                        switch (status) {
-                            case "SHIPMENT_ARRIVED" -> shipmentStats.merge("DELIVERED", 1, Integer::sum);
-                            case "SHIPMENT_SHIPPED", "SHIPMENT_PROCESSING" -> shipmentStats.merge("IN_TRANSIT", 1, Integer::sum);
-                            case "SHIPMENT_PENDING", "SHIPMENT_AWAITING_COURIER" -> shipmentStats.merge("PENDING", 1, Integer::sum);
-                            default -> shipmentStats.merge("FAILED", 1, Integer::sum);
-                        }
+                    for (JsonNode shipmentNode : rootNode) {
+                        String status = shipmentNode.path("status").asText();
+                        updateStatsFromStatus(status);
+                    }
+                } else if (rootNode.has("shipments")) {
+                    JsonNode shipmentsArray = rootNode.get("shipments");
+                    for (JsonNode shipmentNode : shipmentsArray) {
+                        String status = shipmentNode.path("status").asText();
+                        updateStatsFromStatus(status);
                     }
                 }
-                System.out.println("Loaded shipment data from file");
             } else {
-                // Set default
+                System.out.println("Shipments file not found, using default data");
                 setDefaultData();
-                System.out.println("Using demo data for analytics");
             }
         } catch (IOException e) {
             System.err.println("Error loading shipment data: " + e.getMessage());
             setDefaultData(); // default data
+        }
+    }
+    
+    private void updateStatsFromStatus(String status) {
+        switch (status.toUpperCase()) {
+            case "DELIVERED", "SHIPMENT_ARRIVED", "COMPLETED" -> 
+                shipmentStats.merge("DELIVERED", 1, Integer::sum);
+            case "IN_TRANSIT", "SHIPPING", "ON_DELIVERY" -> 
+                shipmentStats.merge("IN_TRANSIT", 1, Integer::sum);
+            case "PENDING", "PROCESSING", "AWAITING" -> 
+                shipmentStats.merge("PENDING", 1, Integer::sum);
+            case "FAILED", "CANCELLED", "ERROR" -> 
+                shipmentStats.merge("FAILED", 1, Integer::sum);
+            default -> {
+                // Unknown status, default to pending
+                shipmentStats.merge("PENDING", 1, Integer::sum);
+            }
         }
     }
     
