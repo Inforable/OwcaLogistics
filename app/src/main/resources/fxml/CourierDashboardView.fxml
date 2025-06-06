@@ -41,7 +41,7 @@
                 <HBox spacing="15" alignment="CENTER_LEFT" styleClass="dashboard-subcontent">
                     <Label text="My Assigned Shipments" styleClass="content-title"/>
                     <Region HBox.hgrow="ALWAYS" />
-                    <Button onAction="#refreshData" text="Refresh" styleClass="refresh-button, btn-medium">
+                    <Button onAction="#refreshData" text="" styleClass="refresh-button, btn-medium">
                         <graphic>
                             <ImageView fitHeight="12.0" fitWidth="12.0">
                                 <image>
