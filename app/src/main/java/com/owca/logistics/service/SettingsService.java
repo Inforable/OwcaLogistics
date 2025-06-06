@@ -89,6 +89,8 @@ public class SettingsService {
         settingsToUpdate.setDataStorePath(newDataStorePath);
         settingsRepository.saveSettings(settingsToUpdate); // Simpan objek yang sudah dimodifikasi
         this.currentAppSettings = settingsToUpdate; // Update cache
+        RepositoryRefreshService refreshService = new RepositoryRefreshService();
+        refreshService.refreshRepositoriesWithNewPath(newDataStorePath);
         System.out.println("Path data store berhasil diubah ke: " + newDataStorePath);
     }
 

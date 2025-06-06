@@ -186,7 +186,7 @@ public class SettingsController {
             File selectedDir = dirChooser.showDialog(stage);
             
             if (selectedDir != null) {
-                String newPath = selectedDir.getAbsolutePath();
+                String newPath = selectedDir.getAbsolutePath() + File.separator;
                 
                 // Update path in service
                 settingsService.updateDataStorePath(newPath);

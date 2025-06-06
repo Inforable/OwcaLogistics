@@ -24,7 +24,7 @@ public interface IParcelService {
    * @throws IllegalArgumentException jika input tidak valid (misalnya ID kosong, dimensi/berat tidak positif)
    * atau parcelId sudah ada.
    */
-  Parcel registerNewParcel(String parcelId, float p, float l, float t, String unit, float weight, String itemType);
+  Parcel registerNewParcel(String parcelId, float p, float l, float t, String unit, float weight, String itemType, String description);
 
   /**
    * Mengambil data parsel berdasarkan ID-nya.
@@ -53,7 +53,7 @@ public interface IParcelService {
    * @throws IllegalArgumentException jika input untuk pembaruan tidak valid (misalnya berat negatif).
    * @throws IllegalStateException jika parsel sudah dalam status yang tidak memungkinkan pembaruan detail.
    */
-  Optional<Parcel> updateParcelDetails(String parcelId, Dimension newDimension, Float newWeight, String newItemType);
+  Optional<Parcel> updateParcelDetails(String parcelId, Dimension newDimension, Float newWeight, String newItemType, String description);
 
   /**
    * Menghapus parsel dari sistem.

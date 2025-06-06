@@ -45,7 +45,7 @@ public class ServiceRegistry {
     public static DigitalClockService getDigitalClockService() {
         return digitalClockService;
     }
-    
+
     public static IShipmentRepository getShipmentRepository() {
         return shipmentRepository;
     }
@@ -101,5 +101,17 @@ public class ServiceRegistry {
     
     public static void setSettingsRepository(ISettingsRepository repository) {
         settingsRepository = repository;
+    }
+
+    public static void registerUserRepository(UserRepository newRepository) {
+        userRepository = newRepository;
+    }
+
+    public static void registerParcelRepository(ParcelRepository newRepository) {
+        parcelRepository = newRepository;
+    }
+
+    public static void registerShipmentRepository(ShipmentRepository newRepository) {
+        shipmentRepository = newRepository;
     }
 }

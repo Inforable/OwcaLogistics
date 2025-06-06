@@ -11,6 +11,7 @@ public class ParcelBuilder {
   private String unit;    
   private float weight;    // Berat dalam gram
   private String itemType;
+  private String description; // Deskripsi barang dalam parsel
 
   /**
    * Konstruktor untuk ParcelBuilder.
@@ -73,6 +74,11 @@ public class ParcelBuilder {
    */
   public ParcelBuilder withItemType(String itemType) {
     this.itemType = itemType;
+    return this;
+  }
+
+  public ParcelBuilder withDescription(String description) {
+    this.description = description;
     return this;
   }
 

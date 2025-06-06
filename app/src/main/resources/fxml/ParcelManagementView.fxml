@@ -60,6 +60,7 @@
                    <TableColumn fx:id="dimensionsColumn" text="Dimensions" prefWidth="190" />
                    <TableColumn fx:id="weightColumn" text="Weight (kg)" prefWidth="100" />
                    <TableColumn fx:id="itemTypeColumn" text="Item Type" prefWidth="150" />
+                   <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="200" />
                    <TableColumn fx:id="statusColumn" text="Status" prefWidth="150" />
                    <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="150" />
                </columns>

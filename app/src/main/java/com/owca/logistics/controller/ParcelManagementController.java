@@ -39,6 +39,7 @@ public class ParcelManagementController {
     @FXML private TableColumn<Parcel, String> dimensionsColumn;
     @FXML private TableColumn<Parcel, Float> weightColumn;
     @FXML private TableColumn<Parcel, String> itemTypeColumn;
+    @FXML private TableColumn<Parcel, String> descriptionColumn;
     @FXML private TableColumn<Parcel, ParcelSystemStatus> statusColumn;
     @FXML private TableColumn<Parcel, Void> actionsColumn;
     
@@ -94,6 +95,7 @@ public class ParcelManagementController {
         
         weightColumn.setCellValueFactory(new PropertyValueFactory<>("weight"));
         itemTypeColumn.setCellValueFactory(new PropertyValueFactory<>("itemType"));
+        descriptionColumn.setCellValueFactory(new PropertyValueFactory<>("description"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
         
         setupActionsColumn();
@@ -256,7 +258,8 @@ public class ParcelManagementController {
             }
             
             boolean matches = parcel.getID().toLowerCase().contains(searchText) ||
-                              parcel.getItemType().toLowerCase().contains(searchText);
+                              parcel.getItemType().toLowerCase().contains(searchText) ||
+                              parcel.getDescription().toLowerCase().contains(searchText);
             
             return matches && applyStatusFilter(parcel);
         });
@@ -367,10 +370,12 @@ public class ParcelManagementController {
             "Dimensions: %.2f x %.2f x %.2f %s\n" +
             "Weight: %.2f kg\n" +
             "Item Type: %s\n" +
+            "Description: %s\n" +
             "Status: %s",
             dim.getP(), dim.getL(), dim.getT(), dim.getUnit(),
             parcel.getWeight(),
             parcel.getItemType(),
+            parcel.getDescription() != null ? parcel.getDescription() : "N/A",
             parcel.getStatus()
         );
         

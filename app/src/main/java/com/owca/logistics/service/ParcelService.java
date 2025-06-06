@@ -23,7 +23,7 @@ public class ParcelService implements IParcelService {
     }
 
     @Override
-    public Parcel registerNewParcel(String parcelId, float p, float l, float t, String unit, float weight, String itemType) {
+    public Parcel registerNewParcel(String parcelId, float p, float l, float t, String unit, float weight, String itemType, String description) {
         // Validasi dasar untuk ID (builder juga melakukan validasi, tapi service bisa menambah lapisan)
         if (parcelId == null || parcelId.trim().isEmpty()) {
             throw new IllegalArgumentException("Parcel ID tidak boleh kosong.");
@@ -41,6 +41,10 @@ public class ParcelService implements IParcelService {
 
         if (unit != null && !unit.trim().isEmpty()) {
             builder.withUnit(unit);
+        }
+
+        if (description != null && !description.trim().isEmpty()) {
+            builder.withDescription(description);
         }
 
         Parcel newParcel = builder.build();
@@ -62,7 +66,7 @@ public class ParcelService implements IParcelService {
     }
 
     @Override
-    public Optional<Parcel> updateParcelDetails(String parcelId, Dimension newDimension, Float newWeight, String newItemType) {
+    public Optional<Parcel> updateParcelDetails(String parcelId, Dimension newDimension, Float newWeight, String newItemType, String newDescription) {
         // ensureAdminPrivileges(); // Hanya admin yang boleh update? Tergantung aturan bisnis.
 
         if (parcelId == null || parcelId.trim().isEmpty()) {
@@ -104,6 +108,10 @@ public class ParcelService implements IParcelService {
              throw new IllegalArgumentException("Jenis barang tidak boleh string kosong jika diubah.");
         }
 
+        if (newDescription != null && !newDescription.trim().isEmpty()) {
+            parcelToUpdate.setDescription(newDescription);
+            changed = true;
+        } // Kalo kosong brati gk ngubah desc
 
         if (changed) {
             return Optional.of(parcelRepository.save(parcelToUpdate));
