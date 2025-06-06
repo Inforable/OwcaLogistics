@@ -17,6 +17,11 @@
     <!-- Page Header -->
     <HBox alignment="CENTER_LEFT" spacing="20">
         <Label text="👥 Courier Management" styleClass="page-title"/>
+        
+        <!-- Spacer to push clock to the right -->
+        <Region HBox.hgrow="ALWAYS"/>
+        
+        <fx:include source="DigitalClock.fxml"/>
     </HBox>
     
     <!-- Search and Filter Section -->
