@@ -26,6 +26,7 @@ import com.owca.logistics.repository.IUserRepository;
 import com.owca.logistics.repository.UserRepository;
 import com.owca.logistics.repository.IParcelRepository;
 import com.owca.logistics.repository.ParcelRepository;
+import com.owca.logistics.config.ServiceRegistry;
 import com.owca.logistics.service.IShipmentService;
 import com.owca.logistics.service.ShipmentService;
 import com.owca.logistics.service.IParcelService;
@@ -95,22 +96,8 @@ public class ShipmentManagementContentController {
     
     private void initializeServices() {
         try {
-            // Initialize data adapters
-            IDataStoreAdapter<Shipment> shipmentAdapter = new JsonDataStoreAdapter<>();
-            IDataStoreAdapter<User> userAdapter = new JsonDataStoreAdapter<>();
-            IDataStoreAdapter<Parcel> parcelAdapter = new JsonDataStoreAdapter<>();
-            
-            // Initialize repositories
-            IShipmentRepository shipmentRepository = new ShipmentRepository(shipmentAdapter);
-            userRepository = new UserRepository(userAdapter);
-            IParcelRepository parcelRepository = new ParcelRepository(parcelAdapter);
-            
-            // Initialize services with proper dependencies
-            IParcelService parcelService = new ParcelService(parcelRepository);
-            IAuthenticationService authService = AuthenticationService.getInstance(userRepository);
-            
             // Initialize shipment service with all 4 required parameters
-            shipmentService = new ShipmentService(shipmentRepository, parcelService, userRepository, authService);
+            shipmentService = ServiceRegistry.getShipmentService();
             
             System.out.println("Services initialized successfully");
         } catch (Exception e) {
