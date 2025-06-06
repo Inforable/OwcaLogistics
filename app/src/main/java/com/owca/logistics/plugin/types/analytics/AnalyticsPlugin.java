@@ -1,14 +1,14 @@
 package com.owca.logistics.plugin.types.analytics;
 
 import com.owca.logistics.plugin.core.IPlugin;
-import com.owca.logistics.plugin.core.PluginContext;
 import com.owca.logistics.plugin.core.PluginDescriptor;
+import com.owca.logistics.service.ServiceFacade;
 
 public class AnalyticsPlugin implements IPlugin {
     // Analytics plugin implementation
     
     @Override
-    public void initialize(PluginContext context) {
+    public void initialize(ServiceFacade serviceFacade) {
         // Initialize analytics plugin
     }
     
