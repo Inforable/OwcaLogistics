@@ -313,6 +313,121 @@ public class ShipmentService implements IShipmentService {
     }
 
     @Override
+    public Optional<Shipment> updateShipment(String shipmentId, String noResi, String destAddress, ShipmentType type,
+                                            String senderName, String senderPhone, String receiverName, String receiverPhone,
+                                            List<String> parcelIds, CustomsData customsData) {
+        ensureAdminPrivileges("mengupdate pengiriman");
+        
+        System.out.println("🔍 updateShipment called for: " + shipmentId);
+        System.out.println("  - parcelIds: " + (parcelIds != null ? parcelIds : "null"));
+        System.out.println("  - parcelIds size: " + (parcelIds != null ? parcelIds.size() : "N/A"));
+        
+        Optional<Shipment> shipmentOpt = shipmentRepository.findById(shipmentId);
+        if (!shipmentOpt.isPresent()) {
+            return Optional.empty();
+        }
+        
+        Shipment shipment = shipmentOpt.get();
+        
+        if (shipment.getStatus() != ShipmentStatus.SHIPMENT_PENDING && shipment.getStatus() != ShipmentStatus.SHIPMENT_PROCESSING) {
+            throw new IllegalStateException("Detail pengiriman tidak dapat diubah. Status saat ini: " + shipment.getStatus().getDisplayName());
+        }
+        
+        boolean changed = false;
+        
+        // ✅ Update basic fields
+        if (noResi != null && !noResi.trim().isEmpty()) {
+            shipment.setNoResi(noResi);
+            changed = true;
+        }
+        
+        if (destAddress != null && !destAddress.trim().isEmpty()) {
+            shipment.setDestAddress(destAddress);
+            changed = true;
+        }
+        
+        if (senderName != null && !senderName.trim().isEmpty() && senderName.trim().length() >= 3) {
+            shipment.setSender(senderName);
+            changed = true;
+        }
+        
+        if (senderPhone != null && !senderPhone.trim().isEmpty() && senderPhone.trim().length() >= 10 && senderPhone.trim().length() <= 15) {
+            shipment.setSenderTelephone(senderPhone);
+            changed = true;
+        }
+        
+        if (receiverName != null && !receiverName.trim().isEmpty() && receiverName.trim().length() >= 3) {
+            shipment.setReceiver(receiverName);
+            changed = true;
+        }
+        
+        if (receiverPhone != null && !receiverPhone.trim().isEmpty() && receiverPhone.trim().length() >= 10 && receiverPhone.trim().length() <= 15) {
+            shipment.setReceiverTelephone(receiverPhone);
+            changed = true;
+        }
+        
+        // ✅ Update customs data for international shipments
+        if (shipment instanceof InternationalShipment && customsData != null) {
+            InternationalShipment internationalShip = (InternationalShipment) shipment;
+            internationalShip.setCustomsData(customsData);
+            changed = true;
+        }
+        
+        // ✅ Update parcels (remove old, add new)
+        if (parcelIds != null) {
+            System.out.println("🔍 Updating parcels for shipment");
+            
+            // Remove all current parcels (set their status back to REGISTERED)
+            List<Parcel> currentParcels = new ArrayList<>(shipment.getItemList());
+            for (Parcel parcel : currentParcels) {
+                System.out.println("🔍 Removing parcel: " + parcel.getID());
+                shipment.removeParcel(parcel);
+                parcelService.updateParcelStatus(parcel.getID(), ParcelSystemStatus.REGISTERED);
+            }
+            
+            // Add new parcels
+            List<Parcel> resolvedParcels = new ArrayList<>();
+            for (String parcelId : parcelIds) {
+                System.out.println("🔍 Processing parcel ID: " + parcelId);
+                
+                Optional<Parcel> parcelOpt = parcelService.getParcelById(parcelId);
+                if (!parcelOpt.isPresent()) {
+                    System.out.println("❌ Parcel not found: " + parcelId);
+                    throw new IllegalArgumentException("Parcel dengan ID '" + parcelId + "' tidak ditemukan.");
+                }
+                
+                Parcel parcel = parcelOpt.get();
+                System.out.println("✅ Found parcel: " + parcel.getID() + " with status: " + parcel.getStatus());
+                
+                if (parcel.getStatus() != ParcelSystemStatus.REGISTERED) {
+                    System.out.println("❌ Parcel has wrong status: " + parcel.getStatus());
+                    throw new IllegalArgumentException("Parcel dengan ID '" + parcelId + "' tidak tersedia (status: " + parcel.getStatus() + ").");
+                }
+                
+                resolvedParcels.add(parcel);
+            }
+            
+            // Add resolved parcels to shipment
+            for (Parcel parcel : resolvedParcels) {
+                System.out.println("🔍 Adding parcel to shipment: " + parcel.getID());
+                shipment.addParcel(parcel);
+            }
+            
+            changed = true;
+            System.out.println("✅ Updated shipment parcels: " + resolvedParcels.size() + " parcels");
+        }
+        
+        if (changed) {
+            shipment.updateStatus(shipment.getStatus(), "Detail pengiriman diperbarui.");
+            Shipment savedShipment = shipmentRepository.save(shipment);
+            System.out.println("✅ Shipment updated successfully");
+            return Optional.of(savedShipment);
+        }
+        
+        return Optional.of(shipment);
+    }
+
+    @Override
     public Optional<Shipment> editShipmentDetails(String shipmentId, String destAddress, String senderName, String senderPhone, String receiverName, String receiverPhone, CustomsData customsData) {
         ensureAdminPrivileges("mengedit detail pengiriman");
         Optional<Shipment> shipmentOpt = shipmentRepository.findById(shipmentId);

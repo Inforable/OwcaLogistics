@@ -131,4 +131,8 @@ public interface IShipmentService {
    * @throws IllegalStateException jika pengiriman tidak bisa dihapus.
    */
   boolean deleteShipment(String shipmentId);
+
+  Optional<Shipment> updateShipment(String shipmentId, String noResi, String destAddress, ShipmentType type,
+                                 String senderName, String senderPhone, String receiverName, String receiverPhone,
+                                 List<String> parcelIds, CustomsData customsData);
 }
