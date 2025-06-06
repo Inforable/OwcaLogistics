@@ -168,6 +168,13 @@ public abstract class Shipment {
 
     // Getters and Setters with @JsonProperty annotations
 
+    @JsonProperty("shipmentConcreteType")
+    public String getShipmentConcreteType() {
+        if (this instanceof DomesticShipment) return "domestic";
+        if (this instanceof InternationalShipment) return "international";
+        return null;
+    }
+
     @JsonProperty("shipmentID")
     public String getShipmentID() {
         return shipmentID;

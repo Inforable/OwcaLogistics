@@ -11,11 +11,16 @@ import com.owca.logistics.datastore.JsonDataStoreAdapter;
 import com.owca.logistics.model.*;
 import com.owca.logistics.repository.*;
 import com.owca.logistics.service.*;
+import com.owca.logistics.enums.ParcelSystemStatus;
 import com.owca.logistics.enums.ShipmentType;
 
 import java.util.stream.Collectors;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Optional;
+import java.util.Set;
+import java.util.Set;
+import java.util.HashSet;
 
 public class NewShipmentContentController {
     
@@ -47,7 +52,8 @@ public class NewShipmentContentController {
 
     // Data for parcel selection
     private ObservableList<Parcel> availableParcels;
-    private ObservableList<String> selectedParcels;
+    private Set<String> selectedParcelIds;
+    private ObservableList<String> selectedParcelsDisplay; // For ListView display only
     private IParcelService parcelService;
     
     // Services
@@ -58,20 +64,18 @@ public class NewShipmentContentController {
     private void initialize() {
         // Set header title
         if (headerController != null) {
-            headerController.setDashboardTitle("📦 New Shipment");
+            headerController.setDashboardTitle("Create New Shipment");
         }
         
-        // Initialize services
         initializeServices();
-        
-        // Setup form
         setupForm();
-
-        setupParcelSelection();
-
+        setupParcelSelection();    // ✅ This creates availableParcels
         setupRealTimeValidation();
         
-        System.out.println("✅ NewShipmentController initialized");
+        // ✅ Move loadAvailableParcels() to AFTER setupParcelSelection()
+        loadAvailableParcels();
+        
+        System.out.println("✅ NewShipmentContentController initialized");
     }
 
     public void setNavigationController(NavigationController navigationController) {
@@ -94,9 +98,6 @@ public class NewShipmentContentController {
             
             IAuthenticationService authService = AuthenticationService.getInstance(userRepository);
             shipmentService = new ShipmentService(shipmentRepository, parcelService, userRepository, authService);
-            
-            // ✅ Load available parcels for selection
-            loadAvailableParcels();
             
         } catch (Exception e) {
             System.err.println("❌ Failed to initialize services: " + e.getMessage());
@@ -131,7 +132,7 @@ public class NewShipmentContentController {
         try {
             // Get form data
             String shipmentId = shipmentIdField.getText().trim();
-            String noResi = noResiField.getText().trim(); // ✅ Add this
+            String noResi = noResiField.getText().trim();
             String destination = destinationField.getText().trim();
             ShipmentType type = ShipmentType.valueOf(typeComboBox.getValue());
             String senderName = senderNameField.getText().trim();
@@ -139,8 +140,16 @@ public class NewShipmentContentController {
             String receiverName = receiverNameField.getText().trim();
             String receiverPhone = receiverPhoneField.getText().trim();
             
-            // Get selected parcels (we'll implement this)
-            List<String> selectedParcelIds = getSelectedParcelIds(); // ✅ Add this
+            // ✅ DEBUG: Check parcel selection
+            List<String> selectedParcelIds = getSelectedParcelIds();
+            System.out.println("🔍 Selected parcel IDs from UI: " + selectedParcelIds);
+            System.out.println("🔍 Selected parcels count: " + selectedParcelIds.size());
+            
+            if (selectedParcelIds.isEmpty()) {
+                System.out.println("⚠️ No parcels selected in UI");
+            } else {
+                System.out.println("✅ Parcels selected: " + String.join(", ", selectedParcelIds));
+            }
             
             // Create customs data if international
             CustomsData customsData = null;
@@ -150,23 +159,37 @@ public class NewShipmentContentController {
                 customsData = new CustomsData(taxCode, taxDocPath);
             }
             
-            // ✅ Fix the service call with correct parameters
+            // ✅ Debug before service call
+            System.out.println("🔍 Calling service with " + selectedParcelIds.size() + " parcel IDs");
+            
             Shipment newShipment = shipmentService.createNewShipment(
                 shipmentId,           // shipmentID
-                noResi,              // noResi - ✅ Add this parameter
+                noResi,              // noResi
                 destination,          // destAddress
                 type,                // type
                 senderName,          // senderName
                 senderPhone,         // senderPhone
                 receiverName,        // receiverName
                 receiverPhone,       // receiverPhone
-                selectedParcelIds,   // parcelIds - ✅ Real parcel selection
+                selectedParcelIds,   // parcelIds
                 customsData          // customsData
             );
             
+            // ✅ Debug after shipment creation
             System.out.println("✅ Created shipment: " + newShipment.getShipmentID());
+            System.out.println("🔍 Shipment has " + newShipment.getItemList().size() + " parcels");
+            
+            if (newShipment.getItemList().isEmpty()) {
+                System.out.println("⚠️ WARNING: Shipment was created but has no parcels!");
+            } else {
+                System.out.println("✅ Parcels in shipment:");
+                for (Parcel p : newShipment.getItemList()) {
+                    System.out.println("  - " + p.getID() + " (" + p.getStatus() + ")");
+                }
+            }
+            
             showAlert("Success", "Shipment " + shipmentId + " created successfully!\n\nStatus: " + 
-                     newShipment.getStatus().getDisplayName());
+                     newShipment.getStatus().getDisplayName() + "\nParcels: " + newShipment.getItemList().size());
             
             // Navigate back to shipment management
             handleBackToShipments();
@@ -223,7 +246,8 @@ public class NewShipmentContentController {
     private void setupParcelSelection() {
         // Initialize collections
         availableParcels = FXCollections.observableArrayList();
-        selectedParcels = FXCollections.observableArrayList();
+        selectedParcelIds = new HashSet<>(); // ✅ Use HashSet
+        selectedParcelsDisplay = FXCollections.observableArrayList(); // ✅ For display only
         
         // Setup table columns
         parcelIdColumn.setCellValueFactory(cellData -> 
@@ -237,28 +261,44 @@ public class NewShipmentContentController {
         parcelStatusColumn.setCellValueFactory(cellData -> 
             new javafx.beans.property.SimpleStringProperty(cellData.getValue().getStatus().toString()));
         
-        // Setup selection column with checkboxes
+        // ✅ FIXED: Setup selection column with checkboxes
         selectParcelColumn.setCellFactory(column -> new TableCell<Parcel, Boolean>() {
             private final CheckBox checkBox = new CheckBox();
             
             @Override
             protected void updateItem(Boolean item, boolean empty) {
                 super.updateItem(item, empty);
-                if (empty) {
+                if (empty || getTableRow() == null || getTableRow().getItem() == null) {
                     setGraphic(null);
                 } else {
-                    Parcel parcel = getTableView().getItems().get(getIndex());
-                    checkBox.setSelected(selectedParcels.contains(parcel.getID()));
+                    Parcel parcel = getTableRow().getItem();
+                    
+                    // ✅ Set initial state based on current selection
+                    checkBox.setSelected(selectedParcelIds.contains(parcel.getID()));
+                    
+                    // ✅ Clear previous listeners to avoid duplicates
+                    checkBox.setOnAction(null);
+                    
+                    // ✅ FIXED: Simple add/remove logic
                     checkBox.setOnAction(e -> {
+                        String parcelId = parcel.getID();
+                        
                         if (checkBox.isSelected()) {
-                            if (!selectedParcels.contains(parcel.getID())) {
-                                selectedParcels.add(parcel.getID());
-                            }
+                            selectedParcelIds.add(parcelId);
+                            System.out.println("✅ Added parcel to selection: " + parcelId);
                         } else {
-                            selectedParcels.remove(parcel.getID());
+                            selectedParcelIds.remove(parcelId);
+                            System.out.println("❌ Removed parcel from selection: " + parcelId);
                         }
-                        updateSelectedParcelsList();
+                        
+                        // ✅ Update display
+                        updateSelectedParcelsDisplay();
+                        
+                        // ✅ Debug final state
+                        System.out.println("🔍 Final selection count: " + selectedParcelIds.size());
+                        System.out.println("🔍 Selected parcels: " + selectedParcelIds);
                     });
+                    
                     setGraphic(checkBox);
                 }
             }
@@ -266,25 +306,71 @@ public class NewShipmentContentController {
         
         // Bind table to data
         availableParcelsTable.setItems(availableParcels);
-        selectedParcelsList.setItems(selectedParcels);
+        selectedParcelsList.setItems(selectedParcelsDisplay); // ✅ Use display list
         
         // Setup search
         parcelSearchField.textProperty().addListener((obs, oldVal, newVal) -> filterParcels());
+        
+        System.out.println("✅ Parcel selection setup completed");
+    }
+
+    private void updateSelectedParcelsDisplay() {
+        System.out.println("🔍 updateSelectedParcelsDisplay() called");
+        System.out.println("🔍 selectedParcelIds size: " + selectedParcelIds.size());
+        System.out.println("🔍 selectedParcelIds contents: " + selectedParcelIds);
+        
+        // Clear display list
+        selectedParcelsDisplay.clear();
+        
+        // Add display items
+        for (String parcelId : selectedParcelIds) {
+            Optional<Parcel> foundParcel = availableParcels.stream()
+                .filter(p -> p.getID().equals(parcelId))
+                .findFirst();
+                
+            if (foundParcel.isPresent()) {
+                Parcel parcel = foundParcel.get();
+                String displayText = String.format("%s - %s (%.0fg)", 
+                    parcel.getID(), 
+                    parcel.getItemType(), 
+                    parcel.getWeight());
+                selectedParcelsDisplay.add(displayText);
+                System.out.println("✅ Added to display: " + displayText);
+            }
+        }
+        
+        System.out.println("🔍 Display list size: " + selectedParcelsDisplay.size());
     }
     
     private void loadAvailableParcels() {
         try {
-            // ✅ Get parcel service from shipment service initialization
-            // For now, we'll load it separately since we need to refactor initialization
+            System.out.println("🔍 Loading available parcels...");
+            
+            // ✅ Let's try the direct repository approach first
             IDataStoreAdapter<Parcel> parcelAdapter = new JsonDataStoreAdapter<>();
             IParcelRepository parcelRepository = new ParcelRepository(parcelAdapter);
-            parcelService = new ParcelService(parcelRepository);
             
-            List<Parcel> unassignedParcels = parcelService.getUnassignedParcels();
+            // Debug: Test direct repository access
+            List<Parcel> allParcelsFromRepo = parcelRepository.findAll();
+            System.out.println("📦 Direct from repository - Total parcels: " + allParcelsFromRepo.size());
+            
+            for (Parcel parcel : allParcelsFromRepo) {
+                System.out.println("  " + parcel.getID() + " - Status: " + parcel.getStatus());
+            }
+            
+            // Filter REGISTERED parcels manually (like we do in ShipmentDetail)
+            List<Parcel> registeredParcels = allParcelsFromRepo.stream()
+                .filter(parcel -> parcel.getStatus() == ParcelSystemStatus.REGISTERED)
+                .collect(Collectors.toList());
+            
+            System.out.println("✅ REGISTERED parcels found: " + registeredParcels.size());
+            
+            // Add to table (same pattern as ShipmentDetail)
             availableParcels.clear();
-            availableParcels.addAll(unassignedParcels);
+            availableParcels.addAll(registeredParcels);
             
-            System.out.println("✅ Loaded " + unassignedParcels.size() + " available parcels");
+            System.out.println("✅ Added to table: " + availableParcels.size() + " parcels");
+            
         } catch (Exception e) {
             System.err.println("❌ Failed to load parcels: " + e.getMessage());
             e.printStackTrace();
@@ -314,33 +400,23 @@ public class NewShipmentContentController {
             System.err.println("❌ Failed to filter parcels: " + e.getMessage());
         }
     }
-    
-    private void updateSelectedParcelsList() {
-        // Update the ListView to show selected parcel details
-        selectedParcelsList.getItems().clear();
-        for (String parcelId : selectedParcels) {
-            availableParcels.stream()
-                .filter(p -> p.getID().equals(parcelId))
-                .findFirst()
-                .ifPresent(parcel -> {
-                    String displayText = String.format("%s - %s (%.0fg)", 
-                        parcel.getID(), 
-                        parcel.getItemType(), 
-                        parcel.getWeight());
-                    selectedParcelsList.getItems().add(displayText);
-                });
-        }
-    }
-    
+
     private List<String> getSelectedParcelIds() {
-        return new ArrayList<>(selectedParcels);
+        List<String> result = new ArrayList<>(selectedParcelIds);
+        
+        System.out.println("🔍 getSelectedParcelIds() called");
+        System.out.println("🔍 selectedParcelIds size: " + selectedParcelIds.size());
+        System.out.println("🔍 selectedParcelIds contents: " + selectedParcelIds);
+        System.out.println("🔍 Returning list size: " + result.size());
+        
+        return result;
     }
     
     @FXML
     private void handleRefreshParcels() {
         loadAvailableParcels();
-        selectedParcels.clear();
-        updateSelectedParcelsList();
+        selectedParcelIds.clear(); // ✅ Fixed variable name
+        updateSelectedParcelsDisplay(); // ✅ Fixed method name
         showAlert("Success", "Parcels refreshed successfully!");
     }
 

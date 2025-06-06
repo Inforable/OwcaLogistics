@@ -8,8 +8,8 @@ import com.owca.logistics.enums.ShipmentStatus;
 import com.owca.logistics.enums.ShipmentType;
 import jakarta.xml.bind.annotation.XmlRootElement;
 
-@JsonTypeName("international")
 @XmlRootElement
+@JsonTypeName("international")
 public class InternationalShipment extends Shipment {
     
     @JsonProperty("customsData")
