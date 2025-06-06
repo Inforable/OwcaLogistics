@@ -252,6 +252,36 @@
   -fx-border-width: 1;
 }
 
+/* Parcels Table Styles */
+.parcels-table {
+  -fx-background-color: white;
+  -fx-background-radius: 8px;
+  -fx-effect: dropshadow(one-pass-box, rgba(0, 0, 0, 0.1), 5, 0, 0, 2);
+}
+
+.parcels-table .column-header {
+  -fx-background-color: #f8f9fa;
+  -fx-font-weight: bold;
+  -fx-text-fill: #495057;
+  -fx-border-color: #dee2e6;
+  -fx-border-width: 0 0 1 0;
+}
+
+.parcels-table .table-row-cell {
+  -fx-border-color: #dee2e6;
+  -fx-border-width: 0 0 1 0;
+}
+
+.parcels-table .table-row-cell:hover {
+  -fx-background-color: #f8f9fa;
+}
+
+.parcels-table .table-row-cell:selected {
+  -fx-background-color: rgba(33, 150, 243, 0.1);
+  -fx-border-color: #2196f3;
+  -fx-border-width: 1;
+}
+
 /* Button Styles */
 .primary-button {
   -fx-background-color: #2196f3;
