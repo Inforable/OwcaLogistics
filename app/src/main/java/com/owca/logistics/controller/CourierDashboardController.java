@@ -9,6 +9,7 @@ import com.owca.logistics.service.IShipmentService;
 
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -19,7 +20,9 @@ import javafx.scene.layout.HBox;
 import javafx.util.Callback;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 public class CourierDashboardController {
@@ -45,6 +48,8 @@ public class CourierDashboardController {
     @FXML private ComboBox<String> itemsPerPageCombo;
     
     private IShipmentService shipmentService;
+    // ✅ BETTER SOLUTION: Store ComboBox references in a map
+    private Map<Shipment, ComboBox<ShipmentStatus>> statusComboBoxMap = new HashMap<>();
     private ObservableList<Shipment> allShipments = FXCollections.observableArrayList();
     private ObservableList<Shipment> shipmentList = FXCollections.observableArrayList();
     private String courierId;
@@ -111,10 +116,50 @@ public class CourierDashboardController {
             new SimpleStringProperty(data.getValue().getReceiver()));
         addressColumn.setCellValueFactory(data -> 
             new SimpleStringProperty(data.getValue().getDestAddress()));
+    
+        // ✅ Status column shows just the status display name as text
         statusColumn.setCellValueFactory(data -> 
             new SimpleStringProperty(data.getValue().getStatus().getDisplayName()));
-        
-        // Setup action column
+        statusColumn.setCellFactory(column -> new TableCell<Shipment, String>() {
+            @Override
+            protected void updateItem(String status, boolean empty) {
+                super.updateItem(status, empty);
+                if (empty || status == null) {
+                    setText(null);
+                    setGraphic(null);
+                } else {
+                    Label statusLabel = new Label(status);
+                    switch (status) {
+                        case "PENDING":
+                            statusLabel.getStyleClass().add("status-pending");
+                            break;
+                        case "PROCESSING":
+                            statusLabel.getStyleClass().add("status-processing");
+                            break;
+                        case "AWAITING COURIER":
+                            statusLabel.getStyleClass().add("status-awaiting-courier");
+                            break;
+                        case "SHIPPED":
+                            statusLabel.getStyleClass().add("status-shipped");
+                            break;
+                        case "ARRIVED":
+                            statusLabel.getStyleClass().add("status-arrived");
+                            break;
+                        case "FAILED":
+                            statusLabel.getStyleClass().add("status-failed");
+                            break;
+                        default:
+                            break;
+                    }
+                    setGraphic(statusLabel);
+                    setText(null);
+                }
+            }
+        });
+    
+        // ✅ Action column has ComboBox + Update button
+        actionColumn.setCellValueFactory(data -> 
+            new SimpleObjectProperty<>(data.getValue()));
         actionColumn.setCellFactory(createActionCellFactory());
         
         // Set items
@@ -123,104 +168,169 @@ public class CourierDashboardController {
         System.out.println("✅ Table setup completed");
     }
     
+    // ✅ UPDATED: Action column with ComboBox and Update button
     private Callback<TableColumn<Shipment, Shipment>, TableCell<Shipment, Shipment>> createActionCellFactory() {
-        return new Callback<TableColumn<Shipment, Shipment>, TableCell<Shipment, Shipment>>() {
-            @Override
-            public TableCell<Shipment, Shipment> call(TableColumn<Shipment, Shipment> column) {
-                return new TableCell<Shipment, Shipment>() {
-                    private final ComboBox<ShipmentStatus> statusComboBox = new ComboBox<>();
-                    private final Button saveButton = new Button("Update");
-                    private final HBox container = new HBox(5);
-                    
-                    {
-                        // Setup components
-                        container.getChildren().addAll(statusComboBox, saveButton);
-                        
-                        saveButton.getStyleClass().add("save-button");
-                        saveButton.setOnAction(event -> updateShipmentStatus(getItem()));
-                    }
-                    
+        return column -> new TableCell<Shipment, Shipment>() {
+            private final ComboBox<ShipmentStatus> statusComboBox = new ComboBox<>();
+            private final Button saveButton = new Button("Update");
+            private final HBox container = new HBox(5);
+            
+            {
+                // Setup ComboBox to show display names
+                statusComboBox.setPrefWidth(150);
+                
+                // ✅ Custom cell factory to show display names in dropdown
+                statusComboBox.setCellFactory(listView -> new ListCell<ShipmentStatus>() {
                     @Override
-                    protected void updateItem(Shipment shipment, boolean empty) {
-                        super.updateItem(shipment, empty);
-                        
-                        if (empty || shipment == null) {
-                            setGraphic(null);
+                    protected void updateItem(ShipmentStatus status, boolean empty) {
+                        super.updateItem(status, empty);
+                        if (empty || status == null) {
+                            setText(null);
                         } else {
-                            // Clear and populate status options based on current status
-                            populateStatusOptions(shipment);
-                            
-                            // Set current status as selected
-                            statusComboBox.setValue(shipment.getStatus());
-                            
-                            setGraphic(container);
+                            setText(status.getDisplayName()); // Show display name
                         }
                     }
-                    
-                    private void populateStatusOptions(Shipment shipment) {
-                        statusComboBox.getItems().clear();
-                        
-                        // Add available statuses based on current status
-                        ShipmentStatus currentStatus = shipment.getStatus();
-                        
-                        switch (currentStatus) {
-                            case SHIPMENT_AWAITING_COURIER:
-                                statusComboBox.getItems().addAll(
-                                    ShipmentStatus.SHIPMENT_AWAITING_COURIER,
-                                    ShipmentStatus.SHIPMENT_SHIPPED
-                                );
-                                break;
-                                
-                            case SHIPMENT_SHIPPED:
-                                statusComboBox.getItems().addAll(
-                                    ShipmentStatus.SHIPMENT_SHIPPED,
-                                    ShipmentStatus.SHIPMENT_ARRIVED,
-                                    ShipmentStatus.SHIPMENT_FAILED
-                                );
-                                break;
-                                
-                            default:
-                                // For other statuses, only show the current status (can't change)
-                                statusComboBox.getItems().add(currentStatus);
-                                saveButton.setDisable(true);
-                                break;
+                });
+                
+                // ✅ Custom button cell to show display name when selected
+                statusComboBox.setButtonCell(new ListCell<ShipmentStatus>() {
+                    @Override
+                    protected void updateItem(ShipmentStatus status, boolean empty) {
+                        super.updateItem(status, empty);
+                        if (empty || status == null) {
+                            setText(null);
+                        } else {
+                            setText(status.getDisplayName()); // Show display name
                         }
                     }
+                });
+
+                statusComboBox.getStyleClass().add("text-sm");
+                
+                // Setup button
+                saveButton.getStyleClass().addAll("action-button", "btn-medium");
+                saveButton.setOnAction(event -> updateShipmentStatus(getItem()));
+                
+                // Setup container
+                container.getChildren().addAll(statusComboBox, saveButton);
+                container.setStyle("-fx-alignment: center-left;");
+            }
+            
+            @Override
+            protected void updateItem(Shipment shipment, boolean empty) {
+                super.updateItem(shipment, empty);
+                
+                if (empty || shipment == null) {
+                    setGraphic(null);
+                    setText(null);
+                    // Remove from map if exists
+                    statusComboBoxMap.entrySet().removeIf(entry -> entry.getValue() == statusComboBox);
+                } else {
+                    // Store ComboBox reference for this shipment
+                    statusComboBoxMap.put(shipment, statusComboBox);
                     
-                    private void updateShipmentStatus(Shipment shipment) {
-                        ShipmentStatus newStatus = statusComboBox.getValue();
-                        if (newStatus != shipment.getStatus()) {
-                            try {
-                                String message = "Status updated by courier";
-                                Optional<Shipment> updatedShipment = shipmentService.updateShipmentStatus(
-                                    shipment.getShipmentID(), newStatus, message, courierId);
-                                    
-                                if (updatedShipment.isPresent()) {
-                                    // Update in both collections
-                                    int allIndex = allShipments.indexOf(shipment);
-                                    if (allIndex >= 0) {
-                                        allShipments.set(allIndex, updatedShipment.get());
-                                    }
-                                    
-                                    int tableIndex = shipmentList.indexOf(shipment);
-                                    if (tableIndex >= 0) {
-                                        shipmentList.set(tableIndex, updatedShipment.get());
-                                    }
-                                    
-                                    shipmentTable.refresh();
-                                    
-                                    showAlert(Alert.AlertType.INFORMATION, "Success", 
-                                        "Status updated successfully to: " + newStatus.getDisplayName());
-                                } else {
-                                    showAlert(Alert.AlertType.ERROR, "Update Failed", 
-                                        "Failed to update status. Please try again.");
-                                }
-                            } catch (IllegalStateException | IllegalArgumentException e) {
-                                showAlert(Alert.AlertType.ERROR, "Error", e.getMessage());
+                    // Clear and populate status options based on current status
+                    populateStatusOptions(shipment);
+                    
+                    // Set current status as selected
+                    statusComboBox.setValue(shipment.getStatus());
+                    
+                    // Enable/disable button based on whether shipment can be updated
+                    boolean canUpdate = canUpdateShipmentStatus(shipment);
+                    saveButton.setDisable(!canUpdate);
+                    
+                    setGraphic(container);
+                    setText(null);
+                }
+            }
+            
+            private void populateStatusOptions(Shipment shipment) {
+                statusComboBox.getItems().clear();
+                
+                // Add available statuses based on current status
+                ShipmentStatus currentStatus = shipment.getStatus();
+                
+                switch (currentStatus) {
+                    case SHIPMENT_AWAITING_COURIER:
+                        statusComboBox.getItems().addAll(
+                            ShipmentStatus.SHIPMENT_AWAITING_COURIER,
+                            ShipmentStatus.SHIPMENT_PROCESSING,
+                            ShipmentStatus.SHIPMENT_SHIPPED
+                        );
+                        break;
+                    case SHIPMENT_PROCESSING:
+                        statusComboBox.getItems().addAll(
+                            ShipmentStatus.SHIPMENT_PROCESSING,
+                            ShipmentStatus.SHIPMENT_SHIPPED
+                        );
+                        break;
+                    case SHIPMENT_SHIPPED:
+                        statusComboBox.getItems().addAll(
+                            ShipmentStatus.SHIPMENT_SHIPPED,
+                            ShipmentStatus.SHIPMENT_ARRIVED,
+                            ShipmentStatus.SHIPMENT_FAILED
+                        );
+                        break;
+                        
+                    default:
+                        // For other statuses, only show the current status (read-only)
+                        statusComboBox.getItems().add(currentStatus);
+                        statusComboBox.setDisable(true);
+                        break;
+                }
+                
+                // Enable/disable ComboBox based on available options
+                if (statusComboBox.getItems().size() <= 1) {
+                    statusComboBox.setDisable(true);
+                } else {
+                    statusComboBox.setDisable(false);
+                }
+            }
+            
+            private boolean canUpdateShipmentStatus(Shipment shipment) {
+                ShipmentStatus currentStatus = shipment.getStatus();
+                return currentStatus == ShipmentStatus.SHIPMENT_AWAITING_COURIER ||
+                        currentStatus == ShipmentStatus.SHIPMENT_PROCESSING ||
+                       currentStatus == ShipmentStatus.SHIPMENT_SHIPPED;
+            }
+            
+            private void updateShipmentStatus(Shipment shipment) {
+                // Get the new status from the ComboBox
+                ShipmentStatus newStatus = statusComboBox.getValue();
+                
+                if (newStatus != null && newStatus != shipment.getStatus()) {
+                    try {
+                        String message = "Status updated by courier";
+                        Optional<Shipment> updatedShipment = shipmentService.updateShipmentStatus(
+                            shipment.getShipmentID(), newStatus, message, courierId);
+                            
+                        if (updatedShipment.isPresent()) {
+                            // Update in both collections
+                            int allIndex = allShipments.indexOf(shipment);
+                            if (allIndex >= 0) {
+                                allShipments.set(allIndex, updatedShipment.get());
                             }
+                            
+                            int tableIndex = shipmentList.indexOf(shipment);
+                            if (tableIndex >= 0) {
+                                shipmentList.set(tableIndex, updatedShipment.get());
+                            }
+                            
+                            shipmentTable.refresh();
+                            
+                            showAlert(Alert.AlertType.INFORMATION, "Success", 
+                                "Status updated successfully to: " + newStatus.getDisplayName());
+                        } else {
+                            showAlert(Alert.AlertType.ERROR, "Update Failed", 
+                                "Failed to update status. Please try again.");
                         }
+                    } catch (IllegalStateException | IllegalArgumentException e) {
+                        showAlert(Alert.AlertType.ERROR, "Error", e.getMessage());
                     }
-                };
+                } else {
+                    showAlert(Alert.AlertType.WARNING, "No Change", 
+                        "Please select a different status before updating.");
+                }
             }
         };
     }

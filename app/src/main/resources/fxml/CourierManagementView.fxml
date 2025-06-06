@@ -8,24 +8,24 @@
 <VBox xmlns="http://javafx.com/javafx/11.0.1" 
       xmlns:fx="http://javafx.com/fxml/1" 
       fx:controller="com.owca.logistics.controller.CourierManagementController"
-      spacing="20" styleClass="content-container">
-    
-    <padding>
-        <Insets top="20" right="20" bottom="20" left="20"/>
-    </padding>
+      spacing="20">
     
     <!-- Page Header -->
-    <HBox alignment="CENTER_LEFT" spacing="20">
-        <Label text="👥 Courier Management" styleClass="page-title"/>
-        
-        <!-- Spacer to push clock to the right -->
-        <Region HBox.hgrow="ALWAYS"/>
+    <HBox alignment="CENTER_LEFT" spacing="20" styleClass="dashboard-header">
+        <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@/images/users.png" />
+            </image>
+        </ImageView>
+        <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+            <Label text="Courier Management" styleClass="heading-2"/>
+        </VBox>
         
         <fx:include source="DigitalClock.fxml"/>
     </HBox>
     
     <!-- Search and Filter Section -->
-    <HBox spacing="15" alignment="CENTER_LEFT" styleClass="filter-section">
+    <HBox spacing="15" alignment="CENTER_LEFT" styleClass="dashboard-subcontent">
         <!-- <Label text="Search:" styleClass="filter-label"/> -->
         <TextField fx:id="searchField" promptText="Search by name or ID..." prefWidth="200"/>
         
@@ -37,7 +37,7 @@
         
         <Region HBox.hgrow="ALWAYS"/>
         
-        <Button text="Add New Courier" onAction="#showAddCourierDialog" styleClass="action-button, btn-medium">
+        <Button text="Courier" onAction="#showAddCourierDialog" styleClass="action-button, btn-medium">
             <graphic>
                 <ImageView fitHeight="12.0" fitWidth="12.0">
                     <image>
@@ -46,7 +46,7 @@
                 </ImageView>
             </graphic>
         </Button>
-        <Button text="Refresh" onAction="#handleRefresh" styleClass="action-button, btn-medium">
+        <Button text="" onAction="#handleRefresh" styleClass="action-button, btn-medium">
             <graphic>
                 <ImageView fitHeight="12.0" fitWidth="12.0">
                     <image>

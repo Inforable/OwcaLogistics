@@ -438,6 +438,81 @@
   -fx-font-weight: bold;
 }
 
+/* Primary Status Colors - More vibrant and distinct */
+.status-pending {
+  -fx-background-color: #fef3c7; /* Warm amber background */
+  -fx-text-fill: #92400e; /* Dark amber text */
+  -fx-background-radius: 12px;
+  -fx-padding: 4px 12px;
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+}
+
+.status-awaiting-courier {
+  -fx-background-color: #dbeafe; /* Light blue background */
+  -fx-text-fill: #1e40af; /* Deep blue text */
+  -fx-background-radius: 12px;
+  -fx-padding: 4px 12px;
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+}
+
+.status-processing {
+  -fx-background-color: #fef7cd; /* Light yellow background */
+  -fx-text-fill: #a16207; /* Dark yellow/orange text */
+  -fx-background-radius: 12px;
+  -fx-padding: 4px 12px;
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+}
+
+.status-shipped {
+  -fx-background-color: #dcfce7; /* Light green background */
+  -fx-text-fill: #166534; /* Dark green text */
+  -fx-background-radius: 12px;
+  -fx-padding: 4px 12px;
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+}
+
+.status-arrived {
+  -fx-background-color: #d1fae5; /* Emerald green background */
+  -fx-text-fill: #047857; /* Dark emerald text */
+  -fx-background-radius: 12px;
+  -fx-padding: 4px 12px;
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+}
+
+.status-failed {
+  -fx-background-color: #fee2e2; /* Light red background */
+  -fx-text-fill: #dc2626; /* Red text */
+  -fx-background-radius: 12px;
+  -fx-padding: 4px 12px;
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+}
+
+/* ==================== PARCEL STATUS COLORS ==================== */
+
+.parcel-status-unregistered {
+  -fx-background-color: #e0f2fe; /* Light cyan */
+  -fx-text-fill: #0e7490; /* Dark cyan */
+  -fx-background-radius: 12px;
+  -fx-padding: 4px 12px;
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+}
+
+.parcel-status-registered {
+  -fx-background-color: #f3e8ff; /* Light purple */
+  -fx-text-fill: #7c3aed; /* Purple */
+  -fx-background-radius: 12px;
+  -fx-padding: 4px 12px;
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+}
+
 /* ==================== DIALOG STYLES ==================== */
 
 .dialog-container {
@@ -609,7 +684,7 @@
 .action-button {
   -fx-background-color: #2196f3;
   -fx-text-fill: white;
-  -fx-background-radius: 3px;
+  -fx-background-radius: 6px;
 }
 
 .action-button:hover {
@@ -619,7 +694,7 @@
 .danger-button {
   -fx-background-color: #f44336;
   -fx-text-fill: white;
-  -fx-background-radius: 3px;
+  -fx-background-radius: 6px;
 }
 
 .danger-button:hover {

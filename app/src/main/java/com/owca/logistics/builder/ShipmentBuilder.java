@@ -22,6 +22,7 @@ public class ShipmentBuilder {
     private String receiver;
     private String receiverTelephone;
     private String assignedCourierId;
+    private ShipmentStatus status = ShipmentStatus.SHIPMENT_PENDING; // Default status
 
     // Atribut tambahan atau koleksi
     private List<Parcel> itemList;
@@ -82,6 +83,14 @@ public class ShipmentBuilder {
         return this;
     }
 
+    public ShipmentBuilder withStatus(ShipmentStatus status) {
+        if (status == null) {
+            throw new IllegalArgumentException("Shipment status tidak boleh null.");
+        }
+        this.status = status;
+        return this;
+    }
+
     // Updated method name to match CustomsData
     public ShipmentBuilder withCustomsData(CustomsData customsData) {
         this.customsData = customsData;
@@ -110,6 +119,8 @@ public class ShipmentBuilder {
         if (receiver == null || receiver.trim().isEmpty() || receiverTelephone == null || receiverTelephone.trim().isEmpty()) {
             throw new IllegalStateException("Informasi penerima (nama dan telepon) tidak boleh kosong.");
         }
+
+
 
         Shipment shipment;
 
@@ -146,8 +157,10 @@ public class ShipmentBuilder {
         if (this.assignedCourierId != null && !this.assignedCourierId.trim().isEmpty()) {
             // Set courier ID
             shipment.setAssignedCourierId(this.assignedCourierId);
+            shipment.updateStatus(ShipmentStatus.SHIPMENT_AWAITING_COURIER, 
+                                  "Pengiriman telah ditugaskan ke kurir dengan ID: " + this.assignedCourierId);
             
-            System.out.println("✅ Shipment created with courier assignment - Status: PENDING");
+            System.out.println("✅ Shipment created with courier assignment - Status: AWAITING COURIER");
         } else {
             // ✅ Default status is already PENDING from constructor
             System.out.println("✅ Shipment created without courier - Status: PENDING");

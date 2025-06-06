@@ -14,7 +14,7 @@
            <HBox styleClass="dashboard-header" maxHeight="20">
                <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                    <image>
-                       <Image url="@/images/package.png" />
+                       <Image url="@/images/package-2.png" />
                    </image>
                </ImageView>
                <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
@@ -41,7 +41,7 @@
                    </graphic>
                </Button>
 
-               <Button onAction="#refreshParcels" text="Refresh" styleClass="refresh-button, btn-medium">
+               <Button onAction="#refreshParcels" text="" styleClass="refresh-button, btn-medium">
                    <graphic>
                        <ImageView fitHeight="12.0" fitWidth="12.0">
                            <image>
@@ -51,6 +51,24 @@
                    </graphic>
                </Button>
                
+           </HBox>
+
+           <!-- Parcel Stats -->
+           <HBox spacing="15" alignment="CENTER_LEFT">
+               <VBox styleClass="stat-card" alignment="CENTER" minWidth="150">
+                   <Label fx:id="totalParcelsLabel" text="0" styleClass="stat-number"/>
+                   <Label text="Total Parcels" styleClass="stat-label"/>
+               </VBox>
+               
+               <VBox styleClass="stat-card" alignment="CENTER" minWidth="150">
+                   <Label fx:id="unassignedParcelsLabel" text="0" styleClass="stat-number"/>
+                   <Label text="Unassigned" styleClass="stat-label"/>
+               </VBox>
+               
+               <VBox styleClass="stat-card" alignment="CENTER" minWidth="150">
+                   <Label fx:id="assignedParcelsLabel" text="0" styleClass="stat-number"/>
+                   <Label text="In Shipment" styleClass="stat-label"/>
+               </VBox>
            </HBox>
            
            <!-- Parcels Table with Pagination -->
@@ -86,24 +104,6 @@
                    <ComboBox fx:id="itemsPerPageCombo" prefWidth="80" styleClass="pagination-combo"/>
                </HBox>
            </VBox>
-           
-           <!-- Parcel Stats -->
-           <HBox spacing="15" alignment="CENTER_LEFT">
-               <VBox styleClass="stat-box" alignment="CENTER" minWidth="150">
-                   <Label fx:id="totalParcelsLabel" text="0" styleClass="stat-number"/>
-                   <Label text="Total Parcels" styleClass="stat-label"/>
-               </VBox>
-               
-               <VBox styleClass="stat-box" alignment="CENTER" minWidth="150">
-                   <Label fx:id="unassignedParcelsLabel" text="0" styleClass="stat-number"/>
-                   <Label text="Unassigned" styleClass="stat-label"/>
-               </VBox>
-               
-               <VBox styleClass="stat-box" alignment="CENTER" minWidth="150">
-                   <Label fx:id="assignedParcelsLabel" text="0" styleClass="stat-number"/>
-                   <Label text="In Shipment" styleClass="stat-label"/>
-               </VBox>
-           </HBox>
        </VBox>
    </center>
 </BorderPane>

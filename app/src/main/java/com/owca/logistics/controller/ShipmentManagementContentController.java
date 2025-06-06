@@ -6,41 +6,18 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
-import javafx.collections.transformation.SortedList;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
 import javafx.util.Callback;
 import javafx.scene.image.ImageView; // Add this import
 import javafx.scene.image.Image;     // Add this import
 
-import com.owca.logistics.component.HeaderController;
-import com.owca.logistics.datastore.IDataStoreAdapter;
-import com.owca.logistics.datastore.JsonDataStoreAdapter;
 import com.owca.logistics.model.Shipment;
-import com.owca.logistics.model.User;
-import com.owca.logistics.model.Parcel;
-import com.owca.logistics.repository.IShipmentRepository;
-import com.owca.logistics.repository.ShipmentRepository;
-import com.owca.logistics.repository.IUserRepository;
-import com.owca.logistics.repository.UserRepository;
-import com.owca.logistics.repository.IParcelRepository;
-import com.owca.logistics.repository.ParcelRepository;
 import com.owca.logistics.config.ServiceRegistry;
 import com.owca.logistics.service.IShipmentService;
-import com.owca.logistics.service.ShipmentService;
-import com.owca.logistics.service.IParcelService;
-import com.owca.logistics.service.ParcelService;
-import com.owca.logistics.service.IAuthenticationService;
-import com.owca.logistics.service.AuthenticationService;
 import com.owca.logistics.enums.ShipmentStatus;
-import com.owca.logistics.enums.ShipmentType;
-import com.owca.logistics.config.FXMLSceneManager;
-import com.owca.logistics.App;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.function.Predicate;
 import java.util.ArrayList;
 
 public class ShipmentManagementContentController {
@@ -80,7 +57,6 @@ public class ShipmentManagementContentController {
     
     // Services
     private IShipmentService shipmentService;
-    private IUserRepository userRepository;
     
     // Data
     private ObservableList<Shipment> allShipments;
@@ -126,7 +102,7 @@ public class ShipmentManagementContentController {
     private void setupFilters() {
         // Setup status filter
         statusFilter.setItems(FXCollections.observableArrayList(
-            "All Status", "PENDING", "PROCESSING", "AWAITING_COURIER", 
+            "All Status", "PENDING", "PROCESSING", "AWAITING COURIER", 
             "SHIPPED", "ARRIVED", "FAILED"
         ));
         statusFilter.setValue("All Status");
@@ -327,24 +303,33 @@ public class ShipmentManagementContentController {
                 super.updateItem(status, empty);
                 if (empty || status == null) {
                     setText(null);
-                    setStyle("");
+                    setGraphic(null);
                 } else {
-                    setText(status);
-                    // Add status-based styling
-                    getStyleClass().removeAll("status-pending", "status-processing", "status-shipped", 
-                                            "status-delivered", "status-failed");
-                    
-                    if (status.contains("PENDING")) {
-                        getStyleClass().add("status-pending");
-                    } else if (status.contains("PROCESSING") || status.contains("AWAITING")) {
-                        getStyleClass().add("status-processing");
-                    } else if (status.contains("SHIPPED")) {
-                        getStyleClass().add("status-shipped");
-                    } else if (status.contains("ARRIVED")) {
-                        getStyleClass().add("status-delivered");
-                    } else if (status.contains("FAILED")) {
-                        getStyleClass().add("status-failed");
+                    Label statusLabel = new Label(status);
+                    switch (status) {
+                        case "PENDING":
+                            statusLabel.getStyleClass().add("status-pending");
+                            break;
+                        case "PROCESSING":
+                            statusLabel.getStyleClass().add("status-processing");
+                            break;
+                        case "AWAITING COURIER":
+                            statusLabel.getStyleClass().add("status-awaiting-courier");
+                            break;
+                        case "SHIPPED":
+                            statusLabel.getStyleClass().add("status-shipped");
+                            break;
+                        case "ARRIVED":
+                            statusLabel.getStyleClass().add("status-arrived");
+                            break;
+                        case "FAILED":
+                            statusLabel.getStyleClass().add("status-failed");
+                            break;
+                        default:
+                            break;
                     }
+                    setGraphic(statusLabel);
+                    setText(null);
                 }
             }
         });
@@ -616,11 +601,6 @@ public class ShipmentManagementContentController {
         applyFilters();
     }
     
-    private void handleViewShipment(Shipment shipment) {
-        // TODO: Navigate to shipment details view
-        showAlert("Info", "Viewing shipment: " + shipment.getShipmentID());
-    }
-    
     @FXML
     private void handleEditShipment(Shipment shipment) {
         try {
@@ -699,20 +679,6 @@ public class ShipmentManagementContentController {
     private String truncateText(String text, int maxLength) {
         if (text == null) return "";
         return text.length() > maxLength ? text.substring(0, maxLength) + "..." : text;
-    }
-    
-    private String getCourierName(String courierId) {
-        if (courierId == null || courierId.isEmpty()) {
-            return "Unassigned";
-        }
-        
-        try {
-            return userRepository.findCourierById(courierId)
-                .map(User::getFullname)
-                .orElse("Unknown");
-        } catch (Exception e) {
-            return "Unknown";
-        }
     }
     
     private void showAlert(String title, String message) {

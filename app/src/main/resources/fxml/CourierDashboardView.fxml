@@ -58,8 +58,8 @@
                         <TableColumn fx:id="trackingNumberColumn" text="Tracking Number" prefWidth="150"/>
                         <TableColumn fx:id="receiverColumn" text="Recipient" prefWidth="150"/>
                         <TableColumn fx:id="addressColumn" text="Address" prefWidth="200"/>
-                        <TableColumn fx:id="statusColumn" text="Status" prefWidth="120"/>
-                        <TableColumn fx:id="actionColumn" text="Action" prefWidth="180"/>
+                        <TableColumn fx:id="statusColumn" text="Status" prefWidth="80"/>
+                        <TableColumn fx:id="actionColumn" text="Action" prefWidth="200"/>
                     </columns>
                     <placeholder>
                         <Label text="No shipments assigned to you yet" />

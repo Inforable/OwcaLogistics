@@ -7,8 +7,6 @@ import com.owca.logistics.model.Parcel;
 import com.owca.logistics.service.IParcelService;
 import com.owca.logistics.util.AlertUtil;
 
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -24,7 +22,6 @@ import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Callback;
-import javafx.util.Duration;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -86,9 +83,6 @@ public class ParcelManagementController {
             return displayName;
         }
     }
-    
-    // Use a timeline for debouncing searches
-    private Timeline searchDebouncer = new Timeline();
 
     @FXML
     private void initialize() {
@@ -139,6 +133,30 @@ public class ParcelManagementController {
         itemTypeColumn.setCellValueFactory(new PropertyValueFactory<>("itemType"));
         descriptionColumn.setCellValueFactory(new PropertyValueFactory<>("description"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+        statusColumn.setCellFactory(column -> new TableCell<Parcel, ParcelSystemStatus>() {
+            @Override
+            protected void updateItem(ParcelSystemStatus item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setGraphic(null);
+                } else {
+                    Label statusLabel = new Label(item.toString());
+                    switch (item) {
+                        case UNREGISTERED:
+                            statusLabel.getStyleClass().add("parcel-status-unregistered"); // Amber
+                            break;
+                        case REGISTERED:
+                            statusLabel.getStyleClass().add("parcel-status-registered");; // Blue
+                            break;
+                        default:
+                            break;
+                    }
+                    setGraphic(statusLabel);
+                    setText(null);
+                }
+            }
+        });
         
         setupActionsColumn();
     }
@@ -223,7 +241,7 @@ public class ParcelManagementController {
                                 });
                                 
                                 // Disable edit/delete based on status
-                                boolean canModify = parcel.getStatus() == ParcelSystemStatus.REGISTERED;
+                                boolean canModify = parcel.getStatus() == ParcelSystemStatus.UNREGISTERED;
                                 editBtn.setDisable(!canModify);
                                 deleteBtn.setDisable(!canModify);
                                 
@@ -461,7 +479,7 @@ public class ParcelManagementController {
     private void updateStats(List<Parcel> parcels) {
         int total = parcels.size();
         int unassigned = (int) parcels.stream()
-            .filter(p -> p.getStatus() == ParcelSystemStatus.REGISTERED)
+            .filter(p -> p.getStatus() == ParcelSystemStatus.UNREGISTERED)
             .count();
         int assigned = total - unassigned;
         
@@ -554,9 +572,9 @@ public class ParcelManagementController {
     }
     
     private void showEditParcelDialog(Parcel parcel) {
-        if (parcel.getStatus() != ParcelSystemStatus.REGISTERED) {
+        if (parcel.getStatus() != ParcelSystemStatus.UNREGISTERED) {
             AlertUtil.showWarning("Cannot Edit", 
-                "Only parcels with REGISTERED status can be edited.", 
+                "Only parcels with UNREGISTERED status can be edited.", 
                 "This parcel is already assigned to a shipment.");
             return;
         }
@@ -611,9 +629,9 @@ public class ParcelManagementController {
     }
     
     private void confirmDelete(Parcel parcel) {
-        if (parcel.getStatus() != ParcelSystemStatus.REGISTERED) {
+        if (parcel.getStatus() != ParcelSystemStatus.UNREGISTERED) {
             AlertUtil.showWarning("Cannot Delete", 
-                "Only parcels with REGISTERED status can be deleted.", 
+                "Only parcels with UNREGISTERED status can be deleted.", 
                 "This parcel is already assigned to a shipment.");
             return;
         }

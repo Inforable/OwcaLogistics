@@ -20,7 +20,6 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Optional;
 import java.util.Set;
-import java.util.Set;
 import java.util.HashSet;
 
 public class NewShipmentContentController {
@@ -519,16 +518,16 @@ public class NewShipmentContentController {
                 System.out.println("  " + parcel.getID() + " - Status: " + parcel.getStatus());
             }
             
-            // Filter REGISTERED parcels manually (like we do in ShipmentDetail)
-            List<Parcel> registeredParcels = allParcelsFromRepo.stream()
-                .filter(parcel -> parcel.getStatus() == ParcelSystemStatus.REGISTERED)
+            // Filter UNREGISTERED parcels manually (like we do in ShipmentDetail)
+            List<Parcel> unregisteredParcels = allParcelsFromRepo.stream()
+                .filter(parcel -> parcel.getStatus() == ParcelSystemStatus.UNREGISTERED)
                 .collect(Collectors.toList());
             
-            System.out.println("REGISTERED parcels found: " + registeredParcels.size());
+            System.out.println("UNREGISTERED parcels found: " + unregisteredParcels.size());
             
             // Add to table (same pattern as ShipmentDetail)
             availableParcels.clear();
-            availableParcels.addAll(registeredParcels);
+            availableParcels.addAll(unregisteredParcels);
             
             System.out.println("Added to table: " + availableParcels.size() + " parcels");
             

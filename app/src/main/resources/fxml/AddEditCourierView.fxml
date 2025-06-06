@@ -2,7 +2,65 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
 
-<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.owca.logistics.controller.AddEditCourierController">
-   <!-- Add/Edit courier view implementation -->
-</BorderPane>
+<VBox xmlns="http://javafx.com/javafx/11.0.1" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.owca.logistics.controller.AddEditCourierController"
+      spacing="20" styleClass="dialog-content">
+      
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <Label fx:id="dialogTitle" text="Add New Courier" styleClass="heading-3"/>
+    
+    <GridPane vgap="15" hgap="15">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120" />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
+        
+        <!-- Courier ID -->
+        <Label text="Courier ID:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="form-label"/>
+        <TextField fx:id="courierIdField" promptText="Auto-generated" disable="true"
+                  GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="form-field"/>
+                  
+        <!-- Full Name -->
+        <Label text="Full Name:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="form-label"/>
+        <TextField fx:id="nameField" promptText="Enter full name" 
+                  GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="form-field"/>
+        
+        <!-- Gender -->
+        <Label text="Gender:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="form-label"/>
+        <ComboBox fx:id="genderComboBox" promptText="Select gender" 
+                 GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="200" styleClass="form-field"/>
+        
+        <!-- Date of Birth -->
+        <Label text="Date of Birth:" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="form-label"/>
+        <DatePicker fx:id="dobPicker" promptText="MM/DD/YYYY" 
+                   GridPane.rowIndex="3" GridPane.columnIndex="1" prefWidth="200" styleClass="form-field"/>
+        
+        <!-- Profile Picture -->
+        <Label text="Profile Picture:" GridPane.rowIndex="4" GridPane.columnIndex="0" styleClass="form-label"/>
+        <VBox spacing="10" GridPane.rowIndex="4" GridPane.columnIndex="1">
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <StackPane styleClass="avatar-container">
+                    <ImageView fx:id="courierPhoto" fitHeight="60" fitWidth="60" 
+                               pickOnBounds="true" preserveRatio="true"/>
+                </StackPane>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <TextField fx:id="photoUrlField" promptText="Enter image URL or path" styleClass="form-field"/>
+                    <Label text="Optional: URL to profile picture" styleClass="help-text"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </GridPane>
+    
+    <!-- Action Buttons -->
+    <HBox spacing="15" alignment="CENTER_RIGHT" styleClass="dialog-buttons">
+        <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancel" styleClass="danger-button, btn-medium"/>
+        <Button fx:id="saveButton" text="Save" onAction="#handleSave" styleClass="action-button, btn-medium"/>
+    </HBox>
+</VBox>
