@@ -131,29 +131,4 @@ public interface IShipmentService {
    * @throws IllegalStateException jika pengiriman tidak bisa dihapus.
    */
   boolean deleteShipment(String shipmentId);
-
-    /**
-     * Get all shipments assigned to a specific courier
-     */
-    List<Shipment> getShipmentsByCourier(String courierId);
-    
-    /**
-     * Update shipment status
-     */
-    Optional<Shipment> updateShipmentStatus(String shipmentId, ShipmentStatus newStatus);
-    
-    /**
-     * Unassign courier from shipment (set assignedCourierId to null)
-     */
-    Optional<Shipment> unassignCourier(String shipmentId);
-    
-    /**
-     * Reassign shipment to a new courier
-     */
-    Optional<Shipment> reassignCourier(String shipmentId, String newCourierId);
-    
-    /**
-     * Get all failed/unassigned shipments that can be reassigned
-     */
-    List<Shipment> getReassignableShipments();
 }

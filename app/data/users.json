@@ -9,6 +9,15 @@
   "profilPicPath" : null,
   "userConcreteType" : "courier"
 }, {
+  "userId" : "admin001",
+  "fullname" : "Administrator OWCA",
+  "role" : "ADMIN",
+  "lastLogin" : "2025-06-06T13:27:41.36753192",
+  "isActive" : true,
+  "username" : "admin",
+  "password" : "admin123",
+  "userConcreteType" : "admin"
+}, {
   "userId" : "courier002",
   "fullname" : "Syafiq Ganteng",
   "role" : "COURIER",
@@ -18,13 +27,4 @@
   "birthDate" : "1992-08-22",
   "profilPicPath" : null,
   "userConcreteType" : "courier"
-}, {
-  "userId" : "admin001",
-  "fullname" : "Administrator OWCA",
-  "role" : "ADMIN",
-  "lastLogin" : "2025-06-06T05:28:58.026216543",
-  "isActive" : true,
-  "username" : "admin",
-  "password" : "admin123",
-  "userConcreteType" : "admin"
 } ]

@@ -7,10 +7,7 @@ import java.util.Optional;
 
 import com.owca.logistics.config.ServiceRegistry;
 import com.owca.logistics.model.Courier;
-import com.owca.logistics.model.Shipment;
-import com.owca.logistics.enums.ShipmentStatus;
 import com.owca.logistics.service.ICourierService;
-import com.owca.logistics.service.IShipmentService;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -21,7 +18,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
@@ -39,7 +35,7 @@ import javafx.stage.StageStyle;
 
 public class CourierManagementController {
     
-    // FXML Components
+    // FXML Components - Updated to match new FXML structure
     @FXML private TextField searchField;
     @FXML private ComboBox<String> genderFilter;
     @FXML private ComboBox<String> statusFilter;
@@ -105,7 +101,7 @@ public class CourierManagementController {
     }
     
     private void setupTableColumns() {
-        // Setup basic columns
+        // Setup basic columns to match new FXML structure
         courierIdColumn.setCellValueFactory(new PropertyValueFactory<>("userId"));
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("fullname"));
         genderColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getGender().toString()));
@@ -141,21 +137,26 @@ public class CourierManagementController {
     private void setupActionsColumn() {
         actionsColumn.setCellFactory(param -> new TableCell<Courier, Void>() {
             private final Button editButton = new Button("Edit");
-            private final Button actionButton = new Button();
+            private final Button actionButton = new Button(); // Will be Delete or Rehire
+            private final HBox container = new HBox(5);
             
             {
-                // Set button sizes
+                // Set button sizes and heights to look like proper buttons
                 editButton.setPrefWidth(50);
                 editButton.setMaxWidth(50);
                 editButton.setMinWidth(50);
-                editButton.setPrefHeight(28);
-                editButton.setMinHeight(28);
+                editButton.setPrefHeight(25);
+                editButton.setMinHeight(25);
                 
                 actionButton.setPrefWidth(60);
                 actionButton.setMaxWidth(60);
                 actionButton.setMinWidth(60);
-                actionButton.setPrefHeight(28);
-                actionButton.setMinHeight(28);
+                actionButton.setPrefHeight(25);
+                actionButton.setMinHeight(25);
+                
+                // Set container alignment
+                container.setAlignment(javafx.geometry.Pos.CENTER);
+                container.getChildren().addAll(editButton, actionButton);
                 
                 editButton.setOnAction(event -> {
                     Courier courier = getTableView().getItems().get(getIndex());
@@ -175,37 +176,33 @@ public class CourierManagementController {
             @Override
             protected void updateItem(Void item, boolean empty) {
                 super.updateItem(item, empty);
-                if (empty) {
+                if (empty || getTableRow() == null || getTableRow().getItem() == null) {
                     setGraphic(null);
                 } else {
                     Courier courier = (Courier) getTableRow().getItem();
-                    if (courier != null) {
-                        // Configure buttons based on courier status
-                        if (courier.isActive()) {
-                            // Active courier: Enable Edit, Show Delete
-                            editButton.setDisable(false);
-                            editButton.getStyleClass().clear();
-                            editButton.getStyleClass().addAll("action-button", "edit-action");
-                            
-                            actionButton.setText("Delete");
-                            actionButton.getStyleClass().clear();
-                            actionButton.getStyleClass().addAll("action-button", "delete-action");
-                        } else {
-                            // Inactive courier: Disable Edit, Show Rehire
-                            editButton.setDisable(true);
-                            editButton.getStyleClass().clear();
-                            editButton.getStyleClass().addAll("action-button", "edit-action-disabled");
-                            
-                            actionButton.setText("Rehire");
-                            actionButton.getStyleClass().clear();
-                            actionButton.getStyleClass().addAll("action-button", "rehire-action");
-                        }
+                    
+                    // Configure buttons based on courier status
+                    if (courier.isActive()) {
+                        // Active courier: Enable Edit, Show Delete
+                        editButton.setDisable(false);
+                        editButton.getStyleClass().clear();
+                        editButton.getStyleClass().addAll("action-button", "edit-action");
                         
-                        HBox container = new HBox(5);
-                        container.setAlignment(javafx.geometry.Pos.CENTER);
-                        container.getChildren().addAll(editButton, actionButton);
-                        setGraphic(container);
+                        actionButton.setText("Delete");
+                        actionButton.getStyleClass().clear();
+                        actionButton.getStyleClass().addAll("action-button", "delete-action");
+                    } else {
+                        // Inactive courier: Disable Edit, Show Rehire
+                        editButton.setDisable(true);
+                        editButton.getStyleClass().clear();
+                        editButton.getStyleClass().addAll("action-button", "edit-action-disabled");
+                        
+                        actionButton.setText("Rehire");
+                        actionButton.getStyleClass().clear();
+                        actionButton.getStyleClass().addAll("action-button", "rehire-action");
                     }
+                    
+                    setGraphic(container);
                 }
             }
         });
@@ -378,56 +375,40 @@ public class CourierManagementController {
     
     private void showDeleteConfirmationDialog(Courier courier) {
         try {
-            // Check if courier has active shipments
-            List<Shipment> activeShipments = ServiceRegistry.getShipmentService()
-                .getShipmentsByCourier(courier.getUserId())
-                .stream()
-                .filter(s -> s.getStatus() != ShipmentStatus.SHIPMENT_ARRIVED && 
-                           s.getStatus() != ShipmentStatus.SHIPMENT_FAILED)
-                .collect(java.util.stream.Collectors.toList());
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/components/DeleteDialog.fxml"));
+            VBox dialogPane = loader.load();
             
-            String message = "Are you sure you want to deactivate this courier?";
-            if (!activeShipments.isEmpty()) {
-                message += "\n\nWarning: This courier has " + activeShipments.size() + 
-                          " active shipment(s). All active shipments will be marked as FAILED and can be reassigned to other couriers.";
-            }
+            Stage dialogStage = new Stage();
+            dialogStage.initModality(Modality.APPLICATION_MODAL);
+            dialogStage.initStyle(StageStyle.UNDECORATED);
+            dialogStage.setScene(new Scene(dialogPane));
+            dialogStage.setTitle("Delete Courier");
             
-            Alert confirmAlert = new Alert(Alert.AlertType.CONFIRMATION);
-            confirmAlert.setTitle("Confirm Courier Deactivation");
-            confirmAlert.setHeaderText("Deactivate Courier: " + courier.getFullname());
-            confirmAlert.setContentText(message);
+            Button cancelButton = (Button) dialogPane.lookup("#cancelButton");
+            Button deleteButton = (Button) dialogPane.lookup("#deleteButton");
             
-            confirmAlert.showAndWait().ifPresent(response -> {
-                if (response == ButtonType.OK) {
-                    try {
-                        // First, handle the shipments
-                        if (!activeShipments.isEmpty()) {
-                            handleCourierShipmentsOnDeactivation(courier.getUserId(), activeShipments);
-                        }
-                        
-                        // Then deactivate the courier
-                        boolean success = courierService.softDeleteCourier(courier.getUserId());
-                        if (success) {
-                            loadCouriersFromRepository();
-                            
-                            String successMessage = "Courier deactivated successfully!";
-                            if (!activeShipments.isEmpty()) {
-                                successMessage += "\n" + activeShipments.size() + " shipment(s) have been marked as failed and are now available for reassignment.";
-                            }
-                            
-                            showAlert(Alert.AlertType.INFORMATION, "Success", successMessage);
-                            System.out.println("✅ Deleted courier: " + courier.getFullname());
-                        } else {
-                            showAlert(Alert.AlertType.ERROR, "Error", "Failed to deactivate courier");
-                        }
-                    } catch (Exception ex) {
-                        System.err.println("❌ Failed to deactivate courier: " + ex.getMessage());
-                        showAlert(Alert.AlertType.ERROR, "Error", "Failed to deactivate courier: " + ex.getMessage());
+            cancelButton.setOnAction(e -> dialogStage.close());
+            deleteButton.setOnAction(e -> {
+                try {
+                    boolean success = courierService.softDeleteCourier(courier.getUserId());
+                    if (success) {
+                        // Remove from list or refresh to show updated status
+                        loadCouriersFromRepository();
+                        dialogStage.close();
+                        System.out.println("✅ Deleted courier: " + courier.getFullname());
+                        showAlert(Alert.AlertType.INFORMATION, "Success", "Courier deactivated successfully!");
+                    } else {
+                        showAlert(Alert.AlertType.ERROR, "Error", "Failed to delete courier");
                     }
+                } catch (Exception ex) {
+                    System.err.println("❌ Failed to delete courier: " + ex.getMessage());
+                    showAlert(Alert.AlertType.ERROR, "Error", "Failed to delete courier: " + ex.getMessage());
                 }
             });
             
-        } catch (Exception e) {
+            dialogStage.showAndWait();
+            
+        } catch (IOException e) {
             System.err.println("❌ Failed to open delete dialog: " + e.getMessage());
             showAlert(Alert.AlertType.ERROR, "Error", "Failed to open dialog: " + e.getMessage());
         }
@@ -435,63 +416,64 @@ public class CourierManagementController {
     
     private void showRehireConfirmationDialog(Courier courier) {
         try {
-            Alert confirmAlert = new Alert(Alert.AlertType.CONFIRMATION);
-            confirmAlert.setTitle("Confirm Courier Rehire");
-            confirmAlert.setHeaderText("Rehire Courier: " + courier.getFullname());
-            confirmAlert.setContentText("Are you sure you want to rehire this courier? This will reactivate the courier and they will be able to take deliveries again.");
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/components/DeleteDialog.fxml"));
+            VBox dialogPane = loader.load();
             
-            confirmAlert.showAndWait().ifPresent(response -> {
-                if (response == ButtonType.OK) {
-                    try {
-                        // Reactivate the courier by updating their status
-                        Optional<Courier> result = courierService.updateCourier(
-                            courier.getUserId(),
-                            courier.getFullname(),
-                            courier.getGender(),
-                            courier.getProfilPicPath(),
-                            courier.getBirthDate(),
-                            true // Set active to true
-                        );
-                        
-                        if (result.isPresent()) {
-                            loadCouriersFromRepository();
-                            System.out.println("✅ Rehired courier: " + courier.getFullname());
-                            showAlert(Alert.AlertType.INFORMATION, "Success", "Courier rehired successfully!");
-                        } else {
-                            showAlert(Alert.AlertType.ERROR, "Error", "Failed to rehire courier");
-                        }
-                    } catch (Exception ex) {
-                        System.err.println("❌ Failed to rehire courier: " + ex.getMessage());
-                        showAlert(Alert.AlertType.ERROR, "Error", "Failed to rehire courier: " + ex.getMessage());
+            Stage dialogStage = new Stage();
+            dialogStage.initModality(Modality.APPLICATION_MODAL);
+            dialogStage.initStyle(StageStyle.UNDECORATED);
+            dialogStage.setScene(new Scene(dialogPane));
+            dialogStage.setTitle("Rehire Courier");
+            
+            // Update dialog text for rehire
+            Label titleLabel = (Label) dialogPane.lookup(".dialog-title");
+            if (titleLabel != null) {
+                titleLabel.setText("✅ Confirm Rehire");
+            }
+            
+            Label messageLabel = (Label) dialogPane.getChildren().get(1);
+            messageLabel.setText("Are you sure you want to rehire this courier? This will reactivate the courier and they will be able to take deliveries again.");
+            
+            Button cancelButton = (Button) dialogPane.lookup("#cancelButton");
+            Button actionButton = (Button) dialogPane.lookup("#deleteButton");
+            
+            // Update button text and style
+            actionButton.setText("Rehire Courier");
+            actionButton.getStyleClass().clear();
+            actionButton.getStyleClass().add("primary-button");
+            
+            cancelButton.setOnAction(e -> dialogStage.close());
+            actionButton.setOnAction(e -> {
+                try {
+                    // Reactivate the courier by updating their status
+                    Optional<Courier> result = courierService.updateCourier(
+                        courier.getUserId(),
+                        courier.getFullname(),
+                        courier.getGender(),
+                        courier.getProfilPicPath(),
+                        courier.getBirthDate(),
+                        true // Set active to true
+                    );
+                    
+                    if (result.isPresent()) {
+                        loadCouriersFromRepository();
+                        dialogStage.close();
+                        System.out.println("✅ Rehired courier: " + courier.getFullname());
+                        showAlert(Alert.AlertType.INFORMATION, "Success", "Courier rehired successfully!");
+                    } else {
+                        showAlert(Alert.AlertType.ERROR, "Error", "Failed to rehire courier");
                     }
+                } catch (Exception ex) {
+                    System.err.println("❌ Failed to rehire courier: " + ex.getMessage());
+                    showAlert(Alert.AlertType.ERROR, "Error", "Failed to rehire courier: " + ex.getMessage());
                 }
             });
             
-        } catch (Exception e) {
+            dialogStage.showAndWait();
+            
+        } catch (IOException e) {
             System.err.println("❌ Failed to open rehire dialog: " + e.getMessage());
             showAlert(Alert.AlertType.ERROR, "Error", "Failed to open dialog: " + e.getMessage());
-        }
-    }
-    
-    private void handleCourierShipmentsOnDeactivation(String courierId, List<Shipment> activeShipments) {
-        try {
-            IShipmentService shipmentService = ServiceRegistry.getShipmentService();
-            
-            for (Shipment shipment : activeShipments) {
-                // Update shipment status to FAILED
-                shipmentService.updateShipmentStatus(shipment.getShipmentID(), ShipmentStatus.SHIPMENT_FAILED);
-                
-                // Clear the assigned courier
-                shipmentService.unassignCourier(shipment.getShipmentID());
-                
-                System.out.println("📦 Shipment " + shipment.getShipmentID() + " marked as FAILED and unassigned from courier " + courierId);
-            }
-            
-            System.out.println("✅ Successfully handled " + activeShipments.size() + " shipments for deactivated courier");
-            
-        } catch (Exception e) {
-            System.err.println("❌ Failed to handle courier shipments: " + e.getMessage());
-            throw new RuntimeException("Failed to process courier shipments during deactivation", e);
         }
     }
     
