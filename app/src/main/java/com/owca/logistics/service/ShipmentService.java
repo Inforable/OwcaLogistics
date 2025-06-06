@@ -12,6 +12,7 @@ import com.owca.logistics.enums.ShipmentType; // Untuk mengambil info Kurir
 import com.owca.logistics.enums.UserRole; // Jika diperlukan
 import com.owca.logistics.exception.OperationNotAllowedException;
 import com.owca.logistics.model.CustomsData;
+import com.owca.logistics.model.DomesticShipment;
 import com.owca.logistics.model.InternationalShipment;
 import com.owca.logistics.model.Parcel;
 import com.owca.logistics.model.SearchCriteria;
@@ -42,7 +43,7 @@ public class ShipmentService implements IShipmentService {
     String senderName, String senderPhone, String receiverName, String receiverPhone,
     List<String> parcelIds, CustomsData customsData) {
         // ensureAdminPrivileges("membuat pengiriman baru"); // Sebaiknya diaktifkan
-
+    
         if (shipmentID == null || shipmentID.trim().isEmpty()) {
             throw new IllegalArgumentException("Shipment ID tidak boleh kosong.");
         }
@@ -64,21 +65,24 @@ public class ShipmentService implements IShipmentService {
         if (type == ShipmentType.INTERNATIONAL && customsData == null) {
             throw new IllegalArgumentException("Pengiriman Internasional memerlukan informasi bea cukai.");
         }
-
-        // Untuk createNewShipment, assignedCourierId bisa null awalnya,
-        // atau di-assign nanti saat status menjadi MENUNGGU_KURIR
-        ShipmentBuilder builder = new ShipmentBuilder(shipmentID)
-                .withNoResi(noResi)
-                .withDestinationAddress(destAddress)
-                .withType(type)
-                .withSender(senderName, senderPhone)
-                .withReceiver(receiverName, receiverPhone);
-                // .withAssignedCourierId(null); // Builder perlu metode ini
-
-        if (type == ShipmentType.INTERNATIONAL) {
-            builder.withCustomsData(customsData);
+    
+        // ✅ Create the appropriate shipment type directly (bypass builder issues)
+        Shipment newShipment;
+        
+        if (type == ShipmentType.DOMESTIC) {
+            newShipment = new DomesticShipment(shipmentID, noResi, destAddress, 
+                                            senderName, senderPhone, 
+                                            receiverName, receiverPhone);
+            System.out.println("✅ Created DomesticShipment instance");
+        } else {
+            newShipment = new InternationalShipment(shipmentID, noResi, destAddress,
+                                                senderName, senderPhone,
+                                                receiverName, receiverPhone,
+                                                customsData);
+            System.out.println("✅ Created InternationalShipment instance");
         }
-
+    
+        // ✅ Handle parcels
         List<Parcel> resolvedParcels = new ArrayList<>();
         if (parcelIds != null && !parcelIds.isEmpty()) {
             for (String parcelId : parcelIds) {
@@ -88,20 +92,82 @@ public class ShipmentService implements IShipmentService {
                 }
                 resolvedParcels.add(parcelOpt.get());
             }
-            // Builder.withParcels akan memanggil shipment.addParcel() yang mengupdate status parsel
         }
-
-        Shipment newShipment = builder.build();
-        // Set parsel setelah objek shipment utama (Domestic/International) dibuat oleh builder
-        // agar metode addParcel di Shipment bisa dipanggil dengan benar
+        
+        // Add parcels to shipment
         if (!resolvedParcels.isEmpty()) {
             for(Parcel p : resolvedParcels) {
                 newShipment.addParcel(p);
             }
+            System.out.println("✅ Added " + resolvedParcels.size() + " parcels to shipment");
         }
         
-        // Konstruktor Shipment sudah mengatur status awal ke PENDING dan membuat log awal.
-        return shipmentRepository.save(newShipment);
+        // ✅ Debug: Print shipment type before saving
+        System.out.println("🔍 Saving shipment type: " + newShipment.getClass().getSimpleName());
+        System.out.println("🔍 Shipment ID: " + newShipment.getShipmentID());
+        System.out.println("🔍 Type enum: " + newShipment.getType());
+        
+        // ✅ Save and return
+        Shipment savedShipment = shipmentRepository.save(newShipment);
+        
+        // ✅ MANUAL FIX: Add shipmentConcreteType to JSON
+        addShipmentConcreteTypeToJson(savedShipment);
+        
+        System.out.println("✅ Shipment saved successfully");
+        
+        return savedShipment;
+    }
+    
+    /**
+     * ✅ MANUAL APPROACH: Add shipmentConcreteType to JSON file
+     */
+    private void addShipmentConcreteTypeToJson(Shipment shipment) {
+        try {
+            String filePath = "data/shipments.json";
+            
+            // Read current JSON content
+            String jsonContent = java.nio.file.Files.readString(java.nio.file.Paths.get(filePath));
+            
+            // Determine the concrete type
+            String concreteType = shipment instanceof com.owca.logistics.model.DomesticShipment ? "domestic" : "international";
+            String shipmentId = shipment.getShipmentID();
+            
+            System.out.println("🔧 Adding shipmentConcreteType: " + concreteType + " for shipment: " + shipmentId);
+            
+            // ✅ Look for the specific pattern: shipmentID immediately after opening brace
+            String searchPattern = "\"shipmentID\" : \"" + shipmentId + "\"";
+            
+            if (jsonContent.contains(searchPattern)) {
+                // ✅ Find the exact position to insert (right before "totalWeight")
+                String beforePattern = "\"totalWeight\"";
+                int shipmentIdIndex = jsonContent.indexOf(searchPattern);
+                
+                // Find the start of this shipment object
+                int objectStart = jsonContent.lastIndexOf("{", shipmentIdIndex);
+                
+                // Find "totalWeight" after this shipment start
+                int totalWeightIndex = jsonContent.indexOf(beforePattern, objectStart);
+                
+                if (totalWeightIndex != -1) {
+                    // Insert shipmentConcreteType before totalWeight
+                    StringBuilder sb = new StringBuilder(jsonContent);
+                    String insertText = "\"shipmentConcreteType\" : \"" + concreteType + "\",\n  ";
+                    sb.insert(totalWeightIndex, insertText);
+                    
+                    // Write back to file
+                    java.nio.file.Files.write(java.nio.file.Paths.get(filePath), sb.toString().getBytes());
+                    System.out.println("✅ Successfully added shipmentConcreteType to JSON at correct location");
+                } else {
+                    System.err.println("❌ Could not find totalWeight field for shipment");
+                }
+            } else {
+                System.err.println("❌ Could not find shipment in JSON: " + shipmentId);
+            }
+            
+        } catch (Exception e) {
+            System.err.println("❌ Failed to add shipmentConcreteType: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     @Override

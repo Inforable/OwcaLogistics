@@ -63,5 +63,135 @@
       "unit": "cm"
     },
     "itemType": "Electronics"
+  },
+  {
+    "ID": "PCL006",
+    "description": "Wireless Bluetooth Headphones",
+    "weight": 0.3,
+    "status": "REGISTERED",
+    "dimension": {
+      "p": 20.0,
+      "l": 18.0,
+      "t": 8.0,
+      "unit": "cm"
+    },
+    "itemType": "Electronics"
+  },
+  {
+    "ID": "PCL007",
+    "description": "Men's Running Shoes Nike Air Max",
+    "weight": 1.2,
+    "status": "REGISTERED",
+    "dimension": {
+      "p": 33.0,
+      "l": 20.0,
+      "t": 12.0,
+      "unit": "cm"
+    },
+    "itemType": "Footwear"
+  },
+  {
+    "ID": "PCL008",
+    "description": "Indonesian Instant Noodles (12 pack)",
+    "weight": 2.5,
+    "status": "REGISTERED",
+    "dimension": {
+      "p": 25.0,
+      "l": 20.0,
+      "t": 15.0,
+      "unit": "cm"
+    },
+    "itemType": "Food"
+  },
+  {
+    "ID": "PCL009",
+    "description": "Handmade Wooden Photo Frame",
+    "weight": 0.8,
+    "status": "REGISTERED",
+    "dimension": {
+      "p": 25.0,
+      "l": 20.0,
+      "t": 3.0,
+      "unit": "cm"
+    },
+    "itemType": "Home Decor"
+  },
+  {
+    "ID": "PCL010",
+    "description": "Power Bank 20000mAh",
+    "weight": 0.6,
+    "status": "REGISTERED",
+    "dimension": {
+      "p": 15.0,
+      "l": 8.0,
+      "t": 2.5,
+      "unit": "cm"
+    },
+    "itemType": "Electronics"
+  },
+  {
+    "ID": "PCL011",
+    "description": "Women's Cotton T-Shirt",
+    "weight": 0.2,
+    "status": "REGISTERED",
+    "dimension": {
+      "p": 28.0,
+      "l": 20.0,
+      "t": 1.5,
+      "unit": "cm"
+    },
+    "itemType": "Clothing"
+  },
+  {
+    "ID": "PCL012",
+    "description": "Stainless Steel Water Bottle",
+    "weight": 0.4,
+    "status": "REGISTERED",
+    "dimension": {
+      "p": 25.0,
+      "l": 7.0,
+      "t": 7.0,
+      "unit": "cm"
+    },
+    "itemType": "Sports & Outdoor"
+  },
+  {
+    "ID": "PCL013",
+    "description": "Gaming Mouse Logitech G502",
+    "weight": 0.3,
+    "status": "REGISTERED",
+    "dimension": {
+      "p": 13.0,
+      "l": 8.0,
+      "t": 4.0,
+      "unit": "cm"
+    },
+    "itemType": "Electronics"
+  },
+  {
+    "ID": "PCL014",
+    "description": "Indonesian Spice Mix Rendang",
+    "weight": 0.15,
+    "status": "REGISTERED",
+    "dimension": {
+      "p": 12.0,
+      "l": 8.0,
+      "t": 3.0,
+      "unit": "cm"
+    },
+    "itemType": "Food"
+  },
+  {
+    "ID": "PCL015",
+    "description": "LED Desk Lamp with USB Charging",
+    "weight": 1.5,
+    "status": "REGISTERED",
+    "dimension": {
+      "p": 45.0,
+      "l": 15.0,
+      "t": 8.0,
+      "unit": "cm"
+    },
+    "itemType": "Home & Office"
   }
 ]

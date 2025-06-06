@@ -11,6 +11,7 @@ import com.owca.logistics.datastore.JsonDataStoreAdapter;
 import com.owca.logistics.model.*;
 import com.owca.logistics.repository.*;
 import com.owca.logistics.service.*;
+import com.owca.logistics.enums.ParcelSystemStatus;
 import com.owca.logistics.enums.ShipmentType;
 
 import java.util.stream.Collectors;
@@ -58,20 +59,18 @@ public class NewShipmentContentController {
     private void initialize() {
         // Set header title
         if (headerController != null) {
-            headerController.setDashboardTitle("📦 New Shipment");
+            headerController.setDashboardTitle("Create New Shipment");
         }
         
-        // Initialize services
         initializeServices();
-        
-        // Setup form
         setupForm();
-
-        setupParcelSelection();
-
+        setupParcelSelection();    // ✅ This creates availableParcels
         setupRealTimeValidation();
         
-        System.out.println("✅ NewShipmentController initialized");
+        // ✅ Move loadAvailableParcels() to AFTER setupParcelSelection()
+        loadAvailableParcels();
+        
+        System.out.println("✅ NewShipmentContentController initialized");
     }
 
     public void setNavigationController(NavigationController navigationController) {
@@ -94,9 +93,6 @@ public class NewShipmentContentController {
             
             IAuthenticationService authService = AuthenticationService.getInstance(userRepository);
             shipmentService = new ShipmentService(shipmentRepository, parcelService, userRepository, authService);
-            
-            // ✅ Load available parcels for selection
-            loadAvailableParcels();
             
         } catch (Exception e) {
             System.err.println("❌ Failed to initialize services: " + e.getMessage());
@@ -274,17 +270,33 @@ public class NewShipmentContentController {
     
     private void loadAvailableParcels() {
         try {
-            // ✅ Get parcel service from shipment service initialization
-            // For now, we'll load it separately since we need to refactor initialization
+            System.out.println("🔍 Loading available parcels...");
+            
+            // ✅ Let's try the direct repository approach first
             IDataStoreAdapter<Parcel> parcelAdapter = new JsonDataStoreAdapter<>();
             IParcelRepository parcelRepository = new ParcelRepository(parcelAdapter);
-            parcelService = new ParcelService(parcelRepository);
             
-            List<Parcel> unassignedParcels = parcelService.getUnassignedParcels();
+            // Debug: Test direct repository access
+            List<Parcel> allParcelsFromRepo = parcelRepository.findAll();
+            System.out.println("📦 Direct from repository - Total parcels: " + allParcelsFromRepo.size());
+            
+            for (Parcel parcel : allParcelsFromRepo) {
+                System.out.println("  " + parcel.getID() + " - Status: " + parcel.getStatus());
+            }
+            
+            // Filter REGISTERED parcels manually (like we do in ShipmentDetail)
+            List<Parcel> registeredParcels = allParcelsFromRepo.stream()
+                .filter(parcel -> parcel.getStatus() == ParcelSystemStatus.REGISTERED)
+                .collect(Collectors.toList());
+            
+            System.out.println("✅ REGISTERED parcels found: " + registeredParcels.size());
+            
+            // Add to table (same pattern as ShipmentDetail)
             availableParcels.clear();
-            availableParcels.addAll(unassignedParcels);
+            availableParcels.addAll(registeredParcels);
             
-            System.out.println("✅ Loaded " + unassignedParcels.size() + " available parcels");
+            System.out.println("✅ Added to table: " + availableParcels.size() + " parcels");
+            
         } catch (Exception e) {
             System.err.println("❌ Failed to load parcels: " + e.getMessage());
             e.printStackTrace();
