@@ -1,7 +1,6 @@
 package com.owca.logistics.plugin.types.analytics;
 
 import com.owca.logistics.plugin.core.IAdminDashboardPlugin;
-import com.owca.logistics.plugin.core.PluginContext;
 import com.owca.logistics.plugin.core.PluginDescriptor;
 
 import javafx.scene.Node;

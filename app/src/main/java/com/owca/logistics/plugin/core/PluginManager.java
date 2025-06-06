@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.util.*;
+import com.owca.logistics.service.ServiceFacade;
 
 /**
  * PluginManager is responsible for discovering, loading, and managing plugins from the 'plugins/' directory.
@@ -23,6 +24,13 @@ public class PluginManager {
 
     /** Directory where plugin JARs are located */
     private final String pluginsDirectory = "plugins/";
+
+    private final ServiceFacade serviceFacade;
+
+    
+    public PluginManager(ServiceFacade serviceFacade) {
+        this.serviceFacade = serviceFacade;
+    }
 
     /**
      * Load all plugin JARs in the plugin directory and initialize them.
@@ -72,8 +80,7 @@ public class PluginManager {
             Object instance = clazz.getDeclaredConstructor().newInstance();
 
             if (instance instanceof IPlugin plugin) {
-                PluginContext context = new PluginContext(); // you can pass system services here
-                plugin.initialize(context);
+                plugin.initialize(serviceFacade);
                 plugin.start();
                 loadedPlugins.put(plugin.getDescriptor().getId(), plugin);
                 System.out.println("✅ Plugin loaded: " + plugin.getDescriptor().getName());

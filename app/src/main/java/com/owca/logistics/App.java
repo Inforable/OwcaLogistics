@@ -21,6 +21,7 @@ public class App extends Application {
     
     private static Stage primaryStage;
     private PluginManager pluginManager;
+    private ServiceFacade serviceFacade;
 
     @Override
     public void start(Stage stage) {
@@ -38,7 +39,7 @@ public class App extends Application {
         initializeServices();
             
         // Initialize plugin manager
-        pluginManager = new PluginManager();
+        pluginManager = new PluginManager(serviceFacade);
         pluginManager.loadPlugins();
 
         CSSLoader.printCacheStatus();
@@ -90,6 +91,9 @@ public class App extends Application {
             ServiceRegistry.setShipmentService(shipmentService);
             ServiceRegistry.setCourierService(courierService);
             ServiceRegistry.setSettingsService(settingsService);
+
+            serviceFacade = new ServiceFacade(
+                authService, courierService, settingsService, parcelService, shipmentService);
             
             System.out.println("All application services initialized successfully");
         } catch (Exception e) {
