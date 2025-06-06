@@ -12,5 +12,5 @@ public interface IAdminDashboardPlugin extends IPlugin {
      * Mendapatkan UI component untuk admin dashboard
      * @return Node JavaFX yang akan ditampilkan di dashboard
      */
-    Node getAdminDashboardUI();
+    public Node getAdminDashboardUI();
 }
