@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list-wrapper>
+  <items>
+    <parcel>
+      <displayName>Smartphone Samsung Galaxy S23</displayName>
+      <volume>93.0</volume>
+      <ID>PCL001</ID>
+      <dimension>
+        <valid>true</valid>
+        <volume>93.0</volume>
+        <volumeInCm3>93.0</volumeInCm3>
+        <p>15.5</p>
+        <l>7.5</l>
+        <t>0.8</t>
+        <unit>cm</unit>
+      </dimension>
+      <weight>0.5</weight>
+      <itemType>Electronics</itemType>
+      <status>SHIPMENT_SHIPPED</status>
+      <description>Smartphone Samsung Galaxy S23</description>
+    </parcel>
+    <parcel>
+      <displayName>Charger dan Kabel USB-C</displayName>
+      <volume>150.0</volume>
+      <ID>PCL002</ID>
+      <dimension>
+        <valid>true</valid>
+        <volume>150.0</volume>
+        <volumeInCm3>150.0</volumeInCm3>
+        <p>10.0</p>
+        <l>5.0</l>
+        <t>3.0</t>
+        <unit>cm</unit>
+      </dimension>
+      <weight>0.2</weight>
+      <itemType>Electronics</itemType>
+      <status>SHIPMENT_SHIPPED</status>
+      <description>Charger dan Kabel USB-C</description>
+    </parcel>
+    <parcel>
+      <displayName>Traditional Indonesian Batik Shirt</displayName>
+      <volume>1500.0</volume>
+      <ID>PCL003</ID>
+      <dimension>
+        <valid>true</valid>
+        <volume>1500.0</volume>
+        <volumeInCm3>1500.0</volumeInCm3>
+        <p>30.0</p>
+        <l>25.0</l>
+        <t>2.0</t>
+        <unit>cm</unit>
+      </dimension>
+      <weight>0.3</weight>
+      <itemType>Clothing</itemType>
+      <status>SHIPMENT_PROCESSING</status>
+      <description>Traditional Indonesian Batik Shirt</description>
+    </parcel>
+    <parcel>
+      <displayName>Indonesian Coffee Beans (1kg)</displayName>
+      <volume>3000.0</volume>
+      <ID>PCL004</ID>
+      <dimension>
+        <valid>true</valid>
+        <volume>3000.0</volume>
+        <volumeInCm3>3000.0</volumeInCm3>
+        <p>20.0</p>
+        <l>15.0</l>
+        <t>10.0</t>
+        <unit>cm</unit>
+      </dimension>
+      <weight>1.0</weight>
+      <itemType>Food</itemType>
+      <status>SHIPMENT_PROCESSING</status>
+      <description>Indonesian Coffee Beans (1kg)</description>
+    </parcel>
+    <parcel>
+      <displayName>Laptop ASUS VivoBook 14</displayName>
+      <volume>2625.0</volume>
+      <ID>PCL005</ID>
+      <dimension>
+        <valid>true</valid>
+        <volume>2625.0</volume>
+        <volumeInCm3>2625.0</volumeInCm3>
+        <p>35.0</p>
+        <l>25.0</l>
+        <t>3.0</t>
+        <unit>cm</unit>
+      </dimension>
+      <weight>2.1</weight>
+      <itemType>Electronics</itemType>
+      <status>SHIPMENT_ARRIVED</status>
+      <description>Laptop ASUS VivoBook 14</description>
+    </parcel>
+  </items>
+</list-wrapper>
