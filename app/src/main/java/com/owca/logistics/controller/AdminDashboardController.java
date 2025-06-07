@@ -221,9 +221,6 @@ public class AdminDashboardController implements NavigationController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CourierManagementView.fxml"));
             Node courierView = loader.load();
             
-            // Get controller and set navigation reference
-            CourierManagementController courierController = loader.getController();
-            
             // Replace content area
             contentArea.getChildren().clear();
             contentArea.getChildren().add(courierView);

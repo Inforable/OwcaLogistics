@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 import com.owca.logistics.builder.ShipmentBuilder;
 import com.owca.logistics.enums.ParcelSystemStatus;
@@ -484,7 +486,7 @@ public class ShipmentService implements IShipmentService {
         }
         
         if (changed) {
-            shipment.updateStatus(shipment.getStatus(), "Detail pengiriman diperbarui.");
+            shipment.updateStatus(shipment.getStatus(), "Updated shipment detail.");
             Shipment savedShipment = shipmentRepository.save(shipment);
             System.out.println("✅ Shipment updated successfully");
             System.out.println("  - Final courier: " + (savedShipment.hasAssignedCourier() ? savedShipment.getAssignedCourierId() : "None"));
@@ -545,7 +547,7 @@ public class ShipmentService implements IShipmentService {
 
         if (changed) {
             // Menggunakan status saat ini karena hanya detail yang berubah, bukan status alur kerja
-            shipment.updateStatus(shipment.getStatus(), "Detail pengiriman diperbarui.");
+            shipment.updateStatus(shipment.getStatus(), "Updated shipment detail.");
             return Optional.of(shipmentRepository.save(shipment));
         }
         return Optional.of(shipment);
@@ -595,5 +597,27 @@ public class ShipmentService implements IShipmentService {
             }
         }
         return "SHP" + String.format("%04d", maxId + 1);
+    }
+
+    public String generateNextTrackingNumber() {
+        List<String> existingNums = getAllShipments().stream()
+            .map(Shipment::getNoResi)
+            .filter(num -> num != null && num.startsWith("SPX"))
+            .collect(Collectors.toList());
+        
+        int maxNum = 0;
+
+        for (String num : existingNums) {
+            try {
+                int seqNum = Integer.parseInt(num.substring(9));
+                maxNum = Math.max(maxNum, seqNum);
+            } catch (NumberFormatException | IndexOutOfBoundsException e) {
+                // Jika ada format yang tidak sesuai, abaikan
+            }
+        }
+
+        LocalDate today = LocalDate.now();
+        String dateComponent = today.format(DateTimeFormatter.ofPattern("ddMMyy"));
+        return "SPX" + dateComponent + String.format("%05d", maxNum + 1);
     }
 }

@@ -49,10 +49,17 @@ public class AddEditCourierController {
         photoUrlField.textProperty().addListener((observable, oldValue, newValue) -> 
             updatePhotoPreview(newValue));
         
+        setupForm();
         // Set default image
         setDefaultImage();
         
         System.out.println("AddEditCourierController initialized");
+    }
+
+    private void setupForm() {
+        dialogTitle.setText(editMode ? "Edit Courier" : "Add New Courier");
+        String courierId = editMode ? editingCourier.getUserId() : courierService.generateNextCourierId();
+        courierIdField.setText(courierId);
     }
     
     public void setCourierAddedCallback(Consumer<Courier> callback) {
@@ -162,7 +169,7 @@ public class AddEditCourierController {
     }
     
     private void createNewCourier() {
-        String courierId = editMode ? editingCourier.getUserId() : courierService.generateNextCourierId();
+        String courierId = courierIdField.getText().trim();
         String name = nameField.getText().trim();
         Gender gender = genderComboBox.getValue();
         LocalDate birthDate = dobPicker.getValue();

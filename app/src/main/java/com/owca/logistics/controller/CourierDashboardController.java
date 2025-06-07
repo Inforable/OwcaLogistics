@@ -356,6 +356,25 @@ public class CourierDashboardController {
                         currentStatus == ShipmentStatus.SHIPMENT_PROCESSING ||
                        currentStatus == ShipmentStatus.SHIPMENT_SHIPPED;
             }
+
+            private String getStatusMessage(ShipmentStatus status) {
+                switch (status) {
+                    case SHIPMENT_PENDING:
+                        return "Waiting for courier confirmation";
+                    case SHIPMENT_PROCESSING:
+                        return "Couries has confirmed, processing shipment";
+                    case SHIPMENT_AWAITING_COURIER:
+                        return "Waiting for courier to pick up shipment";
+                    case SHIPMENT_SHIPPED:
+                        return "Courier has picked up shipment, shipment in transit";
+                    case SHIPMENT_ARRIVED:
+                        return "Shipment has arrived at destination";
+                    case SHIPMENT_FAILED:
+                        return "Shipment failed to deliver";
+                    default:
+                        return "Unknown status";
+                }
+            }
             
             private void updateShipmentStatus(Shipment shipment) {
                 // Get the new status from the ComboBox
@@ -363,7 +382,7 @@ public class CourierDashboardController {
                 
                 if (newStatus != null && newStatus != shipment.getStatus()) {
                     try {
-                        String message = "Status updated by courier";
+                        String message = getStatusMessage(newStatus);
                         Optional<Shipment> updatedShipment = shipmentService.updateShipmentStatus(
                             shipment.getShipmentID(), newStatus, message, courierId);
                             

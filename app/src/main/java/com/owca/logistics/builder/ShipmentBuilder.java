@@ -158,7 +158,7 @@ public class ShipmentBuilder {
             // Set courier ID
             shipment.setAssignedCourierId(this.assignedCourierId);
             shipment.updateStatus(ShipmentStatus.SHIPMENT_AWAITING_COURIER, 
-                                  "Pengiriman telah ditugaskan ke kurir dengan ID: " + this.assignedCourierId);
+                                  "Shipment has been assigned to courier with ID: " + this.assignedCourierId);
             
             System.out.println("✅ Shipment created with courier assignment - Status: AWAITING COURIER");
         } else {

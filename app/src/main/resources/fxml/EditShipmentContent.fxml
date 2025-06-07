@@ -28,7 +28,7 @@
                        </VBox>
                        <VBox spacing="5" HBox.hgrow="ALWAYS">
                            <Label text="No. Resi*" styleClass="field-label"/>
-                           <TextField fx:id="noResiField" promptText="SPX00001"/>
+                           <TextField fx:id="noResiField" promptText="Auto-generated" disable="true"/>
                        </VBox>
                        <VBox spacing="5" HBox.hgrow="ALWAYS">
                            <Label text="Shipment Type*" styleClass="field-label"/>

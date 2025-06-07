@@ -118,7 +118,7 @@ public class NewShipmentContentController {
         shipmentIdField.setText(autoId);
         
         // Auto-generate resi number
-        String autoResi = "SPX" + String.format("%05d", (int)(Math.random() * 100000));
+        String autoResi = shipmentService.generateNextTrackingNumber();
         noResiField.setText(autoResi);
         
         // Populate ComboBox items in controller instead of FXML
