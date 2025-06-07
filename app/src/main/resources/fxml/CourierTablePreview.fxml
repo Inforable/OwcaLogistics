@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.owca.logistics.controller.CourierTablePreviewController"
+      spacing="10">
+
+    <Label text="Courier Preview" styleClass="section-title"/>
+    
+    <TableView fx:id="courierTable" prefHeight="200" styleClass="couriers-table">
+        <columns>
+            <TableColumn fx:id="courierIdColumn" text="Courier ID" prefWidth="100"/>
+            <TableColumn fx:id="nameColumn" text="Full Name" prefWidth="200"/>
+            <TableColumn fx:id="genderColumn" text="Gender" prefWidth="80"/>
+            <TableColumn fx:id="dobColumn" text="Birth Date" prefWidth="120"/>
+            <TableColumn fx:id="statusColumn" text="Status" prefWidth="80"/>
+        </columns>
+    </TableView>
+</VBox>
+

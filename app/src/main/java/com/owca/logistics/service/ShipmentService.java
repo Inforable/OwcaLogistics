@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 import com.owca.logistics.builder.ShipmentBuilder;
 import com.owca.logistics.enums.ParcelSystemStatus;
@@ -150,6 +152,7 @@ public class ShipmentService implements IShipmentService {
             for(Parcel p : resolvedParcels) {
                 System.out.println("🔍 Adding parcel: " + p.getID() + " (current status: " + p.getStatus() + ")");
                 newShipment.addParcel(p);
+                parcelService.updateParcelStatus(p.getID(), ParcelSystemStatus.REGISTERED); // Set status to REGISTERED
                 System.out.println("✅ Parcel added, new status: " + p.getStatus());
             }
             
@@ -426,7 +429,8 @@ public class ShipmentService implements IShipmentService {
             if (currentCourierId != null) {
                 shipment.setAssignedCourierId(null);
                 changed = true;
-                shipment.setStatus(ShipmentStatus.SHIPMENT_PENDING); // Reset status to PENDING
+                shipment.setStatus(ShipmentStatus.SHIPMENT_PENDING);
+                shipment.updateStatus(shipment.getStatus(), "Deassigned courier from shipment"); // Reset status to PENDING
                 System.out.println("🔄 Cleared courier assignment (was: " + currentCourierId + ")");
             }
         } else {
@@ -435,6 +439,7 @@ public class ShipmentService implements IShipmentService {
                 shipment.setAssignedCourierId(assignedCourierId);
                 shipment.setStatus(ShipmentStatus.SHIPMENT_PENDING); // Set status to AWAITING_COURIER
                 changed = true;
+                shipment.updateStatus(shipment.getStatus(), "Shipment has been assigned to courier with ID: " + assignedCourierId + " - awaiting courier confirmation");
                 System.out.println("✅ Updated courier assignment: " + currentCourierId + " → " + assignedCourierId);
             }
         }
@@ -477,6 +482,7 @@ public class ShipmentService implements IShipmentService {
             for (Parcel parcel : resolvedParcels) {
                 System.out.println("🔍 Adding parcel to shipment: " + parcel.getID());
                 shipment.addParcel(parcel);
+                parcelService.updateParcelStatus(parcel.getID(), ParcelSystemStatus.REGISTERED); // Set status to REGISTERED
             }
             
             changed = true;
@@ -484,7 +490,7 @@ public class ShipmentService implements IShipmentService {
         }
         
         if (changed) {
-            shipment.updateStatus(shipment.getStatus(), "Detail pengiriman diperbarui.");
+            shipment.updateStatus(shipment.getStatus(), "Updated shipment detail");
             Shipment savedShipment = shipmentRepository.save(shipment);
             System.out.println("✅ Shipment updated successfully");
             System.out.println("  - Final courier: " + (savedShipment.hasAssignedCourier() ? savedShipment.getAssignedCourierId() : "None"));
@@ -545,7 +551,7 @@ public class ShipmentService implements IShipmentService {
 
         if (changed) {
             // Menggunakan status saat ini karena hanya detail yang berubah, bukan status alur kerja
-            shipment.updateStatus(shipment.getStatus(), "Detail pengiriman diperbarui.");
+            shipment.updateStatus(shipment.getStatus(), "Updated shipment detail");
             return Optional.of(shipmentRepository.save(shipment));
         }
         return Optional.of(shipment);
@@ -595,5 +601,27 @@ public class ShipmentService implements IShipmentService {
             }
         }
         return "SHP" + String.format("%04d", maxId + 1);
+    }
+
+    public String generateNextTrackingNumber() {
+        List<String> existingNums = getAllShipments().stream()
+            .map(Shipment::getNoResi)
+            .filter(num -> num != null && num.startsWith("SPX"))
+            .collect(Collectors.toList());
+        
+        int maxNum = 0;
+
+        for (String num : existingNums) {
+            try {
+                int seqNum = Integer.parseInt(num.substring(9));
+                maxNum = Math.max(maxNum, seqNum);
+            } catch (NumberFormatException | IndexOutOfBoundsException e) {
+                // Jika ada format yang tidak sesuai, abaikan
+            }
+        }
+
+        LocalDate today = LocalDate.now();
+        String dateComponent = today.format(DateTimeFormatter.ofPattern("ddMMyy"));
+        return "SPX" + dateComponent + String.format("%05d", maxNum + 1);
     }
 }

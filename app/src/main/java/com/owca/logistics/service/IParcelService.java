@@ -84,4 +84,10 @@ public interface IParcelService {
   Optional<Parcel> updateParcelStatus(String parcelId, ParcelSystemStatus newStatus);
 
   String generateNextParcelId();
+
+  void reserveParcelForShipment(String parcelId, String shipmentId);
+
+  void clearParcelReservations(String shipmentId);
+
+  List<Parcel> getAvailableParcelsForShipment(String shipmentId);
 }

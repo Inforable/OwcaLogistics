@@ -7,12 +7,17 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.control.TableView;
+import com.owca.logistics.model.Courier;
 import com.owca.logistics.component.HeaderController;
 import com.owca.logistics.component.SidebarController;
 import com.owca.logistics.model.Shipment;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.owca.logistics.controller.NavigationController;
+import com.owca.logistics.controller.CourierTablePreviewController;
 
 public class AdminDashboardController implements NavigationController {
     
@@ -20,9 +25,19 @@ public class AdminDashboardController implements NavigationController {
     @FXML private SidebarController sidebarController;
     @FXML private StackPane contentArea;
     @FXML private VBox defaultContent;
+    @FXML private StackPane tableCarousel;
+    @FXML private StackPane pluginCarousel;
+
     
     // Keep reference to current content controller for navigation
     private ShipmentManagementContentController currentShipmentController;
+    @FXML private CourierTablePreviewController courierPreviewController;
+
+    private final List<Node> tableViews = new ArrayList<>();
+    private int currentTableIndex = 0;
+
+    private final List<Node> pluginViews = new ArrayList<>();
+    private int currentPluginIndex = 0;
     
     @FXML
     private void initialize() {
@@ -38,7 +53,12 @@ public class AdminDashboardController implements NavigationController {
         }
         
         // Load CSS after scene is fully initialized
-        Platform.runLater(this::loadDashboardCSS);
+        Platform.runLater(() -> {
+            loadDashboardCSS();
+            loadTablePreviews();
+            loadPluginPreviews();
+        });
+        
         
         System.out.println("Admin Dashboard initialized successfully");
     }
@@ -221,9 +241,6 @@ public class AdminDashboardController implements NavigationController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CourierManagementView.fxml"));
             Node courierView = loader.load();
             
-            // Get controller and set navigation reference
-            CourierManagementController courierController = loader.getController();
-            
             // Replace content area
             contentArea.getChildren().clear();
             contentArea.getChildren().add(courierView);
@@ -298,4 +315,80 @@ public class AdminDashboardController implements NavigationController {
         alert.setContentText(message);
         alert.showAndWait();
     }
+
+    @FXML
+    private void showNextTable() {
+        if (!tableViews.isEmpty()) {
+            currentTableIndex = (currentTableIndex + 1) % tableViews.size();
+            updateTableCarousel();
+        }
+    }
+
+    @FXML
+    private void showPreviousTable() {
+        if (!tableViews.isEmpty()) {
+            currentTableIndex = (currentTableIndex - 1 + tableViews.size()) % tableViews.size();
+            updateTableCarousel();
+        }
+    }
+
+    @FXML
+    private void showNextPlugin() {
+        if (!pluginViews.isEmpty()) {
+            currentPluginIndex = (currentPluginIndex + 1) % pluginViews.size();
+            updatePluginCarousel();
+        }
+    }
+
+    @FXML
+    private void showPreviousPlugin() {
+        if (!pluginViews.isEmpty()) {
+            currentPluginIndex = (currentPluginIndex - 1 + pluginViews.size()) % pluginViews.size();
+            updatePluginCarousel();
+        }
+    }
+
+    private void updateTableCarousel() {
+        tableCarousel.getChildren().setAll(tableViews.get(currentTableIndex));
+    }
+
+    private void updatePluginCarousel() {
+        pluginCarousel.getChildren().setAll(pluginViews.get(currentPluginIndex));
+    }
+
+    private void loadTablePreviews() {
+        try {
+            FXMLLoader courierLoader = new FXMLLoader(getClass().getResource("/fxml/CourierTablePreview.fxml"));
+            Node courierPreviewRoot = courierLoader.load(); // Ini adalah VBox
+            CourierTablePreviewController previewController = courierLoader.getController();
+            previewController.loadRecentCouriers();
+
+            // Atur column resize policy pada TableView di controller
+            previewController.getCourierTable().setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
+            tableViews.add(courierPreviewRoot);
+
+            currentTableIndex = 0;
+            updateTableCarousel();
+        } catch (IOException e) {
+            System.err.println("Failed to load courier table preview: " + e.getMessage());
+        }
+    }
+
+    private void loadPluginPreviews() {
+        try {
+            // Simpan semua plugin view (dari file FXML hasil plugin)
+            FXMLLoader plugin1 = new FXMLLoader(getClass().getResource("/fxml/plugins/PluginAView.fxml"));
+            Node pluginView1 = plugin1.load();
+
+            // Tambahkan lebih banyak plugin jika tersedia
+            pluginViews.add(pluginView1);
+
+            currentPluginIndex = 0;
+            updatePluginCarousel();
+        } catch (IOException e) {
+            System.err.println("Failed to load plugin: " + e.getMessage());
+        }
+    }
+
 }

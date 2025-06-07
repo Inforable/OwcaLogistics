@@ -44,26 +44,32 @@ public class AddEditParcelController {
         // Setup dimension unit options
         unitComboBox.setItems(FXCollections.observableArrayList("cm", "in"));
         unitComboBox.setValue("cm");
+
+        setupForm();
         
         // Field validation
         ValidationUtil.addNumberValidation(lengthField);
         ValidationUtil.addNumberValidation(widthField);
         ValidationUtil.addNumberValidation(heightField);
         ValidationUtil.addNumberValidation(weightField);
+        parcelIdField.setDisable(true);
         
         System.out.println("Add/Edit Parcel dialog initialized");
     }
     
+    private void setupForm() {
+        String parcelId = editMode ? editingParcel.getID() :parcelService.generateNextParcelId();
+        parcelIdField.setText(parcelId);
+        dialogTitle.setText(editMode ? "Edit Parcel" : "Add New Parcel");
+    }
+
     // Set edit mode for updating existing parcel
     public void setEditMode(Parcel parcel) {
         this.editingParcel = parcel;
         this.editMode = true;
         
-        dialogTitle.setText("Edit Parcel");
-        
         // Populate fields with existing data
-        parcelIdField.setText(parcel.getID());
-        parcelIdField.setDisable(true); // Can't change ID in edit mode
+        parcelIdField.setText(parcel.getID()); // Can't change ID in edit mode
         
         Dimension dim = parcel.getDimension();
         lengthField.setText(String.valueOf(dim.getP()));
@@ -134,7 +140,7 @@ public class AddEditParcelController {
     }
     
     private void createNewParcel() {
-        String parcelId = parcelService.generateNextParcelId();
+        String parcelId = parcelIdField.getText().trim();
         float length = Float.parseFloat(lengthField.getText());
         float width = Float.parseFloat(widthField.getText());
         float height = Float.parseFloat(heightField.getText());

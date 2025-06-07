@@ -1,13 +1,13 @@
 [ {
   "totalWeight" : 0.0,
+  "parcelCount" : 0,
   "latestLogEntry" : {
     "timestamp" : "2025-06-06T20:07:09.790529737",
     "status" : "SHIPMENT_PENDING",
     "message" : "Detail pengiriman diperbarui."
   },
-  "parcelCount" : 0,
   "shipmentID" : "SHP0003",
-  "noResi" : "SPX50254",
+  "noResi" : "SPX06062500001",
   "destAddress" : "1234",
   "type" : "DOMESTIC",
   "status" : "SHIPMENT_PENDING",
@@ -31,14 +31,14 @@
   "shipmentConcreteType" : "domestic"
 }, {
   "totalWeight" : 2.799999952316284,
+  "parcelCount" : 1,
   "latestLogEntry" : {
     "timestamp" : "2025-06-05T11:30:00",
     "status" : "SHIPMENT_ARRIVED",
     "message" : "Paket telah sampai di tujuan dan diterima oleh penerima."
   },
-  "parcelCount" : 1,
   "shipmentID" : "SHP0004",
-  "noResi" : "SPX70002",
+  "noResi" : "SPX03062500002",
   "destAddress" : "Komplek Perumahan Green Valley Blok C No. 15, Medan, Sumatera Utara 20371",
   "type" : "DOMESTIC",
   "status" : "SHIPMENT_ARRIVED",
@@ -83,19 +83,19 @@
   "shipmentConcreteType" : "domestic"
 }, {
   "totalWeight" : 1.9000000059604645,
+  "parcelCount" : 2,
   "latestLogEntry" : {
     "timestamp" : "2025-06-06T16:20:00",
     "status" : "SHIPMENT_PROCESSING",
     "message" : "Dokumen bea cukai sedang diproses."
   },
-  "parcelCount" : 2,
   "shipmentID" : "SHP0005",
-  "noResi" : "SPX70003",
+  "noResi" : "SPX06062500003",
   "destAddress" : "789 Orchard Road, Singapore 238840, Singapore",
   "type" : "INTERNATIONAL",
   "status" : "SHIPMENT_PROCESSING",
   "createdDate" : "2025-06-06T08:30:00",
-  "latestUpdatedDate" : "2025-06-07T13:30:41.6860131",
+  "latestUpdatedDate" : "2025-06-07T17:30:50.7651551",
   "log" : [ {
     "timestamp" : "2025-06-06T08:30:00",
     "status" : "SHIPMENT_PENDING",
@@ -136,14 +136,14 @@
   "shipmentConcreteType" : "international"
 }, {
   "totalWeight" : 0.0,
+  "parcelCount" : 0,
   "latestLogEntry" : {
     "timestamp" : "2025-06-06T22:51:52.801324026",
     "status" : "SHIPMENT_PENDING",
     "message" : "Detail pengiriman diperbarui."
   },
-  "parcelCount" : 0,
   "shipmentID" : "SHP0008",
-  "noResi" : "SPX53675",
+  "noResi" : "SPX06062500004",
   "destAddress" : "1234",
   "type" : "DOMESTIC",
   "status" : "SHIPMENT_PENDING",
@@ -167,14 +167,14 @@
   "shipmentConcreteType" : "domestic"
 }, {
   "totalWeight" : 0.0,
+  "parcelCount" : 0,
   "latestLogEntry" : {
     "timestamp" : "2025-06-06T22:53:31.564731106",
     "status" : "SHIPMENT_PENDING",
     "message" : "Pengiriman dibuat dan menunggu konfirmasi."
   },
-  "parcelCount" : 0,
   "shipmentID" : "SHP0009",
-  "noResi" : "SPX96303",
+  "noResi" : "SPX06062500005",
   "destAddress" : "4123",
   "type" : "DOMESTIC",
   "status" : "SHIPMENT_PENDING",
@@ -194,14 +194,14 @@
   "shipmentConcreteType" : "domestic"
 }, {
   "totalWeight" : 0.0,
+  "parcelCount" : 0,
   "latestLogEntry" : {
     "timestamp" : "2025-06-06T23:02:14.387953182",
     "status" : "SHIPMENT_PENDING",
     "message" : "Pengiriman dibuat dan menunggu konfirmasi."
   },
-  "parcelCount" : 0,
   "shipmentID" : "SHP0010",
-  "noResi" : "SPX57174",
+  "noResi" : "SPX06062500006",
   "destAddress" : "1234",
   "type" : "DOMESTIC",
   "status" : "SHIPMENT_PENDING",
@@ -221,14 +221,14 @@
   "shipmentConcreteType" : "domestic"
 }, {
   "totalWeight" : 1.0000000149011612,
+  "parcelCount" : 2,
   "latestLogEntry" : {
     "timestamp" : "2025-06-06T23:12:12.864442887",
     "status" : "SHIPMENT_PENDING",
     "message" : "Detail pengiriman diperbarui."
   },
-  "parcelCount" : 2,
   "shipmentID" : "SHP0011",
-  "noResi" : "SPX36833",
+  "noResi" : "SPX06062500007",
   "destAddress" : "1234",
   "type" : "DOMESTIC",
   "status" : "SHIPMENT_PENDING",
@@ -286,14 +286,14 @@
   "shipmentConcreteType" : "domestic"
 }, {
   "totalWeight" : 0.6000000238418579,
+  "parcelCount" : 1,
   "latestLogEntry" : {
     "timestamp" : "2025-06-07T00:36:41.143679205",
     "status" : "SHIPMENT_ARRIVED",
     "message" : "Status updated by courier"
   },
-  "parcelCount" : 1,
   "shipmentID" : "SHP0012",
-  "noResi" : "SPX70004",
+  "noResi" : "SPX06062500008",
   "destAddress" : "Jl. Pahlawan No. 67, Denpasar, Bali 80239",
   "type" : "DOMESTIC",
   "status" : "SHIPMENT_ARRIVED",
@@ -337,133 +337,15 @@
   "assignedCourierId" : "CR0002",
   "shipmentConcreteType" : "domestic"
 }, {
-  "totalWeight" : 4.1500000059604645,
-  "latestLogEntry" : {
-    "timestamp" : "2025-06-07T09:54:13.7143837",
-    "status" : "SHIPMENT_PROCESSING",
-    "message" : "Status updated by courier"
-  },
-  "parcelCount" : 3,
-  "shipmentID" : "SHP0013",
-  "noResi" : "SPX09585",
-  "destAddress" : "NJAY",
-  "type" : "DOMESTIC",
-  "status" : "SHIPMENT_PROCESSING",
-  "createdDate" : "2025-06-07T00:00:11.711820836",
-  "latestUpdatedDate" : "2025-06-07T09:54:13.7143837",
-  "log" : [ {
-    "timestamp" : "2025-06-07T00:00:11.711857995",
-    "status" : "SHIPMENT_PENDING",
-    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
-  }, {
-    "timestamp" : "2025-06-07T01:05:00.934407783",
-    "status" : "SHIPMENT_PENDING",
-    "message" : "Detail pengiriman diperbarui."
-  }, {
-    "timestamp" : "2025-06-07T01:06:10.0372894",
-    "status" : "SHIPMENT_PENDING",
-    "message" : "Detail pengiriman diperbarui."
-  }, {
-    "timestamp" : "2025-06-07T01:06:21.611498794",
-    "status" : "SHIPMENT_PENDING",
-    "message" : "Detail pengiriman diperbarui."
-  }, {
-    "timestamp" : "2025-06-07T01:21:12.399630397",
-    "status" : "SHIPMENT_PENDING",
-    "message" : "Detail pengiriman diperbarui."
-  }, {
-    "timestamp" : "2025-06-07T01:21:23.243248051",
-    "status" : "SHIPMENT_PENDING",
-    "message" : "Detail pengiriman diperbarui."
-  }, {
-    "timestamp" : "2025-06-07T01:22:23.342853752",
-    "status" : "SHIPMENT_PENDING",
-    "message" : "Detail pengiriman diperbarui."
-  }, {
-    "timestamp" : "2025-06-07T01:23:21.449216911",
-    "status" : "SHIPMENT_PENDING",
-    "message" : "Detail pengiriman diperbarui."
-  }, {
-    "timestamp" : "2025-06-07T01:23:30.701262026",
-    "status" : "SHIPMENT_PENDING",
-    "message" : "Detail pengiriman diperbarui."
-  }, {
-    "timestamp" : "2025-06-07T01:23:42.274928672",
-    "status" : "SHIPMENT_AWAITING_COURIER",
-    "message" : "Detail pengiriman diperbarui."
-  }, {
-    "timestamp" : "2025-06-07T09:54:13.7143837",
-    "status" : "SHIPMENT_PROCESSING",
-    "message" : "Status updated by courier"
-  } ],
-  "sender" : "ASDKAJSKDA",
-  "senderTelephone" : "08123812332",
-  "receiver" : "aNJAY",
-  "receiverTelephone" : "091212983123",
-  "itemList" : [ {
-    "displayName" : "Indonesian Instant Noodles (12 pack)",
-    "volume" : 7500.0,
-    "ID" : "PCL0008",
-    "dimension" : {
-      "valid" : true,
-      "volumeInCm3" : 7500.0,
-      "volume" : 7500.0,
-      "p" : 25.0,
-      "l" : 20.0,
-      "t" : 15.0,
-      "unit" : "cm"
-    },
-    "weight" : 2.5,
-    "itemType" : "Food",
-    "status" : "UNREGISTERED",
-    "description" : "Indonesian Instant Noodles (12 pack)"
-  }, {
-    "displayName" : "LED Desk Lamp with USB Charging",
-    "volume" : 5400.0,
-    "ID" : "PCL0015",
-    "dimension" : {
-      "valid" : true,
-      "volumeInCm3" : 5400.0,
-      "volume" : 5400.0,
-      "p" : 45.0,
-      "l" : 15.0,
-      "t" : 8.0,
-      "unit" : "cm"
-    },
-    "weight" : 1.5,
-    "itemType" : "Home & Office",
-    "status" : "UNREGISTERED",
-    "description" : "LED Desk Lamp with USB Charging"
-  }, {
-    "displayName" : "Indonesian Spice Mix Rendang",
-    "volume" : 288.0,
-    "ID" : "PCL0014",
-    "dimension" : {
-      "valid" : true,
-      "volumeInCm3" : 288.0,
-      "volume" : 288.0,
-      "p" : 12.0,
-      "l" : 8.0,
-      "t" : 3.0,
-      "unit" : "cm"
-    },
-    "weight" : 0.15,
-    "itemType" : "Food",
-    "status" : "UNREGISTERED",
-    "description" : "Indonesian Spice Mix Rendang"
-  } ],
-  "assignedCourierId" : "CR0002",
-  "shipmentConcreteType" : "domestic"
-}, {
   "totalWeight" : 0.0,
+  "parcelCount" : 0,
   "latestLogEntry" : {
     "timestamp" : "2025-06-07T09:59:41.2869671",
     "status" : "SHIPMENT_PENDING",
     "message" : "Detail pengiriman diperbarui."
   },
-  "parcelCount" : 0,
   "shipmentID" : "SHP0014",
-  "noResi" : "SPX14660",
+  "noResi" : "SPX06062500010",
   "destAddress" : "1234",
   "type" : "DOMESTIC",
   "status" : "SHIPMENT_PENDING",
@@ -495,14 +377,14 @@
   "shipmentConcreteType" : "domestic"
 }, {
   "totalWeight" : 0.7000000029802322,
+  "parcelCount" : 2,
   "latestLogEntry" : {
     "timestamp" : "2025-06-07T12:26:12.07884",
     "status" : "SHIPMENT_ARRIVED",
     "message" : "Status updated by courier"
   },
-  "parcelCount" : 2,
   "shipmentID" : "SHP0001",
-  "noResi" : "SPX00001",
+  "noResi" : "SPX15012500011",
   "destAddress" : "Jl. Sudirman No. 123, Jakarta Pusat, DKI Jakarta 10270",
   "type" : "DOMESTIC",
   "status" : "SHIPMENT_ARRIVED",
@@ -556,19 +438,19 @@
   "shipmentConcreteType" : "domestic"
 }, {
   "totalWeight" : 1.300000011920929,
+  "parcelCount" : 2,
   "latestLogEntry" : {
     "timestamp" : "2025-06-07T12:36:19.2014759",
     "status" : "SHIPMENT_FAILED",
     "message" : "Courier deactivated"
   },
-  "parcelCount" : 2,
   "shipmentID" : "SHP0016",
-  "noResi" : "SPX00002",
+  "noResi" : "SPX14012500012",
   "destAddress" : "123 Main Street, New York, NY 10001, United States",
   "type" : "INTERNATIONAL",
   "status" : "SHIPMENT_FAILED",
   "createdDate" : "2025-01-14T16:20:00",
-  "latestUpdatedDate" : "2025-06-07T13:30:41.7690144",
+  "latestUpdatedDate" : "2025-06-07T17:30:50.7961502",
   "log" : [ {
     "timestamp" : "2025-01-14T16:20:00",
     "status" : "SHIPMENT_PENDING",
@@ -661,14 +543,14 @@
   "shipmentConcreteType" : "international"
 }, {
   "totalWeight" : 0.0,
+  "parcelCount" : 0,
   "latestLogEntry" : {
     "timestamp" : "2025-06-07T13:33:30.506629",
     "status" : "SHIPMENT_SHIPPED",
     "message" : "Status updated by courier"
   },
-  "parcelCount" : 0,
   "shipmentID" : "SHP0006",
-  "noResi" : "SPX70005",
+  "noResi" : "SPX02062500013",
   "destAddress" : "Incomplete Address, Makassar",
   "type" : "DOMESTIC",
   "status" : "SHIPMENT_SHIPPED",
@@ -712,14 +594,14 @@
   "shipmentConcreteType" : "domestic"
 }, {
   "totalWeight" : 2.8500000536441803,
+  "parcelCount" : 3,
   "latestLogEntry" : {
     "timestamp" : "2025-06-07T13:33:37.5062124",
     "status" : "SHIPMENT_SHIPPED",
     "message" : "Status updated by courier"
   },
-  "parcelCount" : 3,
   "shipmentID" : "SHP0015",
-  "noResi" : "SPX15930",
+  "noResi" : "SPX07062500014",
   "destAddress" : "JJJJ",
   "type" : "DOMESTIC",
   "status" : "SHIPMENT_SHIPPED",
@@ -806,14 +688,14 @@
   "shipmentConcreteType" : "domestic"
 }, {
   "totalWeight" : 0.0,
+  "parcelCount" : 0,
   "latestLogEntry" : {
     "timestamp" : "2025-06-07T13:33:41.2871669",
     "status" : "SHIPMENT_SHIPPED",
     "message" : "Status updated by courier"
   },
-  "parcelCount" : 0,
   "shipmentID" : "SHP0002",
-  "noResi" : "SPX34587",
+  "noResi" : "SPX06062500015",
   "destAddress" : "4231",
   "type" : "DOMESTIC",
   "status" : "SHIPMENT_SHIPPED",
@@ -857,14 +739,14 @@
   "shipmentConcreteType" : "domestic"
 }, {
   "totalWeight" : 0.0,
+  "parcelCount" : 0,
   "latestLogEntry" : {
     "timestamp" : "2025-06-07T13:35:31.0659336",
     "status" : "SHIPMENT_PENDING",
     "message" : "Detail pengiriman diperbarui."
   },
-  "parcelCount" : 0,
   "shipmentID" : "SHP0007",
-  "noResi" : "SPX88415",
+  "noResi" : "SPX06062500016",
   "destAddress" : "1234",
   "type" : "DOMESTIC",
   "status" : "SHIPMENT_PENDING",
@@ -886,4 +768,232 @@
   "itemList" : [ ],
   "assignedCourierId" : "CR0002",
   "shipmentConcreteType" : "domestic"
+}, {
+  "totalWeight" : 4.1500000059604645,
+  "parcelCount" : 3,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-07T15:40:54.4663777",
+    "status" : "SHIPMENT_FAILED",
+    "message" : "Status updated by courier"
+  },
+  "shipmentID" : "SHP0013",
+  "noResi" : "SPX07062500009",
+  "destAddress" : "NJAY",
+  "type" : "DOMESTIC",
+  "status" : "SHIPMENT_FAILED",
+  "createdDate" : "2025-06-07T00:00:11.711820836",
+  "latestUpdatedDate" : "2025-06-07T15:40:54.4663777",
+  "log" : [ {
+    "timestamp" : "2025-06-07T00:00:11.711857995",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  }, {
+    "timestamp" : "2025-06-07T01:05:00.934407783",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Detail pengiriman diperbarui."
+  }, {
+    "timestamp" : "2025-06-07T01:06:10.0372894",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Detail pengiriman diperbarui."
+  }, {
+    "timestamp" : "2025-06-07T01:06:21.611498794",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Detail pengiriman diperbarui."
+  }, {
+    "timestamp" : "2025-06-07T01:21:12.399630397",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Detail pengiriman diperbarui."
+  }, {
+    "timestamp" : "2025-06-07T01:21:23.243248051",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Detail pengiriman diperbarui."
+  }, {
+    "timestamp" : "2025-06-07T01:22:23.342853752",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Detail pengiriman diperbarui."
+  }, {
+    "timestamp" : "2025-06-07T01:23:21.449216911",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Detail pengiriman diperbarui."
+  }, {
+    "timestamp" : "2025-06-07T01:23:30.701262026",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Detail pengiriman diperbarui."
+  }, {
+    "timestamp" : "2025-06-07T01:23:42.274928672",
+    "status" : "SHIPMENT_AWAITING_COURIER",
+    "message" : "Detail pengiriman diperbarui."
+  }, {
+    "timestamp" : "2025-06-07T09:54:13.7143837",
+    "status" : "SHIPMENT_PROCESSING",
+    "message" : "Status updated by courier"
+  }, {
+    "timestamp" : "2025-06-07T15:40:44.5945728",
+    "status" : "SHIPMENT_AWAITING_COURIER",
+    "message" : "Status updated by courier"
+  }, {
+    "timestamp" : "2025-06-07T15:40:49.535835",
+    "status" : "SHIPMENT_SHIPPED",
+    "message" : "Status updated by courier"
+  }, {
+    "timestamp" : "2025-06-07T15:40:54.4663777",
+    "status" : "SHIPMENT_FAILED",
+    "message" : "Status updated by courier"
+  } ],
+  "sender" : "ASDKAJSKDA",
+  "senderTelephone" : "08123812332",
+  "receiver" : "aNJAY",
+  "receiverTelephone" : "091212983123",
+  "itemList" : [ {
+    "displayName" : "Indonesian Instant Noodles (12 pack)",
+    "volume" : 7500.0,
+    "ID" : "PCL0008",
+    "dimension" : {
+      "valid" : true,
+      "volumeInCm3" : 7500.0,
+      "volume" : 7500.0,
+      "p" : 25.0,
+      "l" : 20.0,
+      "t" : 15.0,
+      "unit" : "cm"
+    },
+    "weight" : 2.5,
+    "itemType" : "Food",
+    "status" : "UNREGISTERED",
+    "description" : "Indonesian Instant Noodles (12 pack)"
+  }, {
+    "displayName" : "LED Desk Lamp with USB Charging",
+    "volume" : 5400.0,
+    "ID" : "PCL0015",
+    "dimension" : {
+      "valid" : true,
+      "volumeInCm3" : 5400.0,
+      "volume" : 5400.0,
+      "p" : 45.0,
+      "l" : 15.0,
+      "t" : 8.0,
+      "unit" : "cm"
+    },
+    "weight" : 1.5,
+    "itemType" : "Home & Office",
+    "status" : "UNREGISTERED",
+    "description" : "LED Desk Lamp with USB Charging"
+  }, {
+    "displayName" : "Indonesian Spice Mix Rendang",
+    "volume" : 288.0,
+    "ID" : "PCL0014",
+    "dimension" : {
+      "valid" : true,
+      "volumeInCm3" : 288.0,
+      "volume" : 288.0,
+      "p" : 12.0,
+      "l" : 8.0,
+      "t" : 3.0,
+      "unit" : "cm"
+    },
+    "weight" : 0.15,
+    "itemType" : "Food",
+    "status" : "UNREGISTERED",
+    "description" : "Indonesian Spice Mix Rendang"
+  } ],
+  "assignedCourierId" : "CR0002",
+  "shipmentConcreteType" : "domestic"
+}, {
+  "totalWeight" : 2.8500000536441803,
+  "parcelCount" : 3,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-07T17:31:34.6660039",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Updated shipment detail"
+  },
+  "shipmentID" : "SHP0018",
+  "noResi" : "SPX07062500018",
+  "destAddress" : "Jalan Ambarawa 420, Kota Ngawi, Ambanesia",
+  "type" : "INTERNATIONAL",
+  "status" : "SHIPMENT_PENDING",
+  "createdDate" : "2025-06-07T16:47:37.5714132",
+  "latestUpdatedDate" : "2025-06-07T17:31:34.6660039",
+  "log" : [ {
+    "timestamp" : "2025-06-07T16:47:37.5714132",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Shipment created"
+  }, {
+    "timestamp" : "2025-06-07T17:24:55.545279",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Updated shipment detail"
+  }, {
+    "timestamp" : "2025-06-07T17:26:10.8843241",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Updated shipment detail"
+  }, {
+    "timestamp" : "2025-06-07T17:31:20.5213516",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Updated shipment detail"
+  }, {
+    "timestamp" : "2025-06-07T17:31:34.6660039",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Updated shipment detail"
+  } ],
+  "sender" : "Zaki Indomie",
+  "senderTelephone" : "0819696969",
+  "receiver" : "Rehan Wangsaff",
+  "receiverTelephone" : "0822420420",
+  "itemList" : [ {
+    "displayName" : "Indonesian Spice Mix Rendang",
+    "volume" : 288.0,
+    "ID" : "PCL0014",
+    "dimension" : {
+      "valid" : true,
+      "volumeInCm3" : 288.0,
+      "volume" : 288.0,
+      "p" : 12.0,
+      "l" : 8.0,
+      "t" : 3.0,
+      "unit" : "cm"
+    },
+    "weight" : 0.15,
+    "itemType" : "Food",
+    "status" : "REGISTERED",
+    "description" : "Indonesian Spice Mix Rendang"
+  }, {
+    "displayName" : "LED Desk Lamp with USB Charging",
+    "volume" : 5400.0,
+    "ID" : "PCL0015",
+    "dimension" : {
+      "valid" : true,
+      "volumeInCm3" : 5400.0,
+      "volume" : 5400.0,
+      "p" : 45.0,
+      "l" : 15.0,
+      "t" : 8.0,
+      "unit" : "cm"
+    },
+    "weight" : 1.5,
+    "itemType" : "Home & Office",
+    "status" : "REGISTERED",
+    "description" : "LED Desk Lamp with USB Charging"
+  }, {
+    "displayName" : "Men's Running Shoes Nike Air Max",
+    "volume" : 7920.0,
+    "ID" : "PCL0007",
+    "dimension" : {
+      "valid" : true,
+      "volumeInCm3" : 7920.0,
+      "volume" : 7920.0,
+      "p" : 33.0,
+      "l" : 20.0,
+      "t" : 12.0,
+      "unit" : "cm"
+    },
+    "weight" : 1.2,
+    "itemType" : "Footwear",
+    "status" : "REGISTERED",
+    "description" : "Men's Running Shoes Nike Air Max"
+  } ],
+  "assignedCourierId" : null,
+  "customsData" : {
+    "taxCode" : "6969.69.69",
+    "taxDocPath" : ""
+  },
+  "shipmentConcreteType" : "international"
 } ]
