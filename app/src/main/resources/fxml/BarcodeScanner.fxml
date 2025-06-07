@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="root" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.owca.logistics.controller.BarcodeController"
+      spacing="15.0" style="-fx-background-color: white;">
+   <children>
+      <Label text="Barcode Scanner" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+      <Label text="Supports EAN-13 and Code 128 formats" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+      
+      <Separator/>
+      
+      <!-- Sample Generation Section -->
+      <VBox spacing="10.0" style="-fx-background-color: #ecf0f1; -fx-padding: 15;">
+         <children>
+            <Label text="Quick Test: Generate Sample Barcode" style="-fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+               <children>
+                  <ComboBox fx:id="sampleTypeComboBox" prefWidth="150"/>
+                  <Button fx:id="generateSampleButton" onAction="#generateSample" text="Generate Sample"
+                          style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      
+      <!-- Image Loading Section -->
+      <VBox spacing="10.0" style="-fx-background-color: #f8f9fa; -fx-padding: 15;">
+         <children>
+            <Label text="Scan from Image" style="-fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+               <children>
+                  <Button fx:id="loadImageButton" onAction="#loadImage" text="Load Image"
+                          style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                  <Button fx:id="scanButton" onAction="#scanBarcode" text="Scan Barcode"
+                          style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+               </children>
+            </HBox>
+            
+            <ImageView fx:id="imageView" fitHeight="200" fitWidth="300" 
+                       pickOnBounds="true" preserveRatio="true"
+                       style="-fx-border-color: #bdc3c7; -fx-border-width: 2;"/>
+         </children>
+      </VBox>
+      
+      <!-- Manual Input Section -->
+      <VBox spacing="10.0" style="-fx-background-color: #fff3cd; -fx-padding: 15;">
+         <children>
+            <Label text="Manual Input" style="-fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+               <children>
+                  <TextField fx:id="barcodeInputField" promptText="Enter barcode manually..."
+                             prefWidth="250"/>
+                  <Button fx:id="validateButton" onAction="#validateManualBarcode" text="Validate"
+                          style="-fx-background-color: #f39c12; -fx-text-fill: white;"/>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      
+      <Separator/>
+      
+      <!-- Results Section -->
+      <VBox spacing="8.0" style="-fx-background-color: #d5f4e6; -fx-padding: 15;">
+         <children>
+            <Label text="Scan Results:" style="-fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+            <Label fx:id="barcodeResultLabel" text="Barcode: Not detected" 
+                   style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <Label fx:id="itemTypeLabel" text="Item Type: Unknown" 
+                   style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+         </children>
+      </VBox>
+      
+      <!-- Action Buttons -->
+      <HBox spacing="15.0" alignment="CENTER">
+         <children>
+            <Button fx:id="useResultButton" onAction="#useResult" text="Apply to Parcel Form"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+            <Button fx:id="cancelButton" onAction="#cancel" text="Cancel"
+                    style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>

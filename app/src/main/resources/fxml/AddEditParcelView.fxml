@@ -53,8 +53,12 @@
         
         <!-- Item Type -->
         <Label text="Item Type:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
-        <TextField fx:id="itemTypeField" promptText="Enter item type" 
-                  GridPane.rowIndex="3" GridPane.columnIndex="1" />
+        <HBox spacing="10" alignment="CENTER_LEFT" GridPane.rowIndex="3" GridPane.columnIndex="1">
+            <TextField fx:id="itemTypeField" promptText="Enter item type" prefWidth="200"/>
+            <Button fx:id="scanBarcodeButton" onAction="#openBarcodeScanner" 
+                    text="Scan Barcode"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
         
         <!-- Description -->
         <Label text="Description:" GridPane.rowIndex="4" GridPane.columnIndex="0" />

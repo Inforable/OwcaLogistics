@@ -7,11 +7,17 @@ import com.owca.logistics.service.IParcelService;
 import com.owca.logistics.util.AlertUtil;
 import com.owca.logistics.util.ValidationUtil;
 
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.net.URL;
 import java.util.function.Consumer;
 
 public class AddEditParcelController {
@@ -27,6 +33,7 @@ public class AddEditParcelController {
     @FXML private TextArea descriptionField;
     @FXML private Button saveButton;
     @FXML private Button cancelButton;
+    @FXML private Button scanBarcodeButton;
     
     private IParcelService parcelService;
     private Parcel editingParcel;
@@ -214,5 +221,101 @@ public class AddEditParcelController {
     
     public void setParcelUpdatedCallback(Consumer<Parcel> callback) {
         this.parcelUpdatedCallback = callback;
+    }
+
+    @FXML
+    private void openBarcodeScanner() {
+        try {
+            // Debug: check if file exists
+            System.out.println("Trying to load: /fxml/BarcodeScanner.fxml");
+            
+            FXMLLoader loader = new FXMLLoader();
+            URL fxmlLocation = getClass().getResource("/fxml/BarcodeScanner.fxml");
+            
+            if (fxmlLocation == null) {
+                throw new RuntimeException("FXML file not found: /fxml/BarcodeScanner.fxml");
+            }
+            
+            loader.setLocation(fxmlLocation);
+            Parent root = loader.load();
+            
+            BarcodeController controller = loader.getController();
+            controller.setResultHandler((barcode, itemType) -> {
+                Platform.runLater(() -> {
+                    // Update item type field
+                    if (itemTypeField != null) {
+                        itemTypeField.setText(itemType);
+                    }
+                    
+                    // Update description
+                    if (descriptionField != null) {
+                        String currentDesc = descriptionField.getText();
+                        String newDesc = currentDesc.isEmpty() ? 
+                            "Scanned item: " + itemType + " (Barcode: " + barcode + ")" : 
+                            currentDesc + " [Barcode: " + barcode + "]";
+                        descriptionField.setText(newDesc);
+                    }
+                    
+                    // Set default dimensions
+                    setDefaultDimensionsByItemType(itemType);
+                    
+                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                    alert.setTitle("Barcode Applied");
+                    alert.setHeaderText("Barcode data applied to form");
+                    alert.setContentText(String.format("Barcode: %s\nItem Type: %s", barcode, itemType));
+                    alert.show();
+                });
+            });
+            
+            Stage stage = new Stage();
+            stage.setTitle("Barcode Scanner");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.show();
+            
+        } catch (Exception e) {
+            System.err.println("Failed to open barcode scanner: " + e.getMessage());
+            e.printStackTrace();
+            
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Failed to open barcode scanner");
+            alert.setContentText("Error: " + e.getMessage() + 
+                "\n\nPlease check:\n" +
+                "1. BarcodeScanner.fxml exists in src/main/resources/fxml/\n" +
+                "2. BarcodeController.java exists\n" +
+                "3. Project has been compiled");
+            alert.show();
+        }
+    }
+
+    private void setDefaultDimensionsByItemType(String itemType) {
+    // Set default values berdasarkan item type
+        switch (itemType.toLowerCase()) {
+            case "electronics":
+                if (lengthField != null) lengthField.setText("15.0");
+                if (widthField != null) widthField.setText("10.0");
+                if (heightField != null) heightField.setText("3.0");
+                if (weightField != null) weightField.setText("0.5");
+                break;
+            case "clothing":
+                if (lengthField != null) lengthField.setText("30.0");
+                if (widthField != null) widthField.setText("25.0");
+                if (heightField != null) heightField.setText("5.0");
+                if (weightField != null) weightField.setText("0.3");
+                break;
+            case "books":
+                if (lengthField != null) lengthField.setText("20.0");
+                if (widthField != null) widthField.setText("15.0");
+                if (heightField != null) heightField.setText("2.0");
+                if (weightField != null) weightField.setText("0.4");
+                break;
+            case "footwear":
+                if (lengthField != null) lengthField.setText("35.0");
+                if (widthField != null) widthField.setText("20.0");
+                if (heightField != null) heightField.setText("12.0");
+                if (weightField != null) weightField.setText("1.0");
+                break;
+        }
     }
 }
