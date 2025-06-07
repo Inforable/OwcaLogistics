@@ -95,7 +95,7 @@
   "type" : "INTERNATIONAL",
   "status" : "SHIPMENT_PROCESSING",
   "createdDate" : "2025-06-06T08:30:00",
-  "latestUpdatedDate" : "2025-06-07T15:38:18.6803337",
+  "latestUpdatedDate" : "2025-06-07T17:30:50.7651551",
   "log" : [ {
     "timestamp" : "2025-06-06T08:30:00",
     "status" : "SHIPMENT_PENDING",
@@ -450,7 +450,7 @@
   "type" : "INTERNATIONAL",
   "status" : "SHIPMENT_FAILED",
   "createdDate" : "2025-01-14T16:20:00",
-  "latestUpdatedDate" : "2025-06-07T15:38:18.7083344",
+  "latestUpdatedDate" : "2025-06-07T17:30:50.7961502",
   "log" : [ {
     "timestamp" : "2025-01-14T16:20:00",
     "status" : "SHIPMENT_PENDING",
@@ -898,4 +898,102 @@
   } ],
   "assignedCourierId" : "CR0002",
   "shipmentConcreteType" : "domestic"
+}, {
+  "totalWeight" : 2.8500000536441803,
+  "parcelCount" : 3,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-07T17:31:34.6660039",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Updated shipment detail"
+  },
+  "shipmentID" : "SHP0018",
+  "noResi" : "SPX07062500018",
+  "destAddress" : "Jalan Ambarawa 420, Kota Ngawi, Ambanesia",
+  "type" : "INTERNATIONAL",
+  "status" : "SHIPMENT_PENDING",
+  "createdDate" : "2025-06-07T16:47:37.5714132",
+  "latestUpdatedDate" : "2025-06-07T17:31:34.6660039",
+  "log" : [ {
+    "timestamp" : "2025-06-07T16:47:37.5714132",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Shipment created"
+  }, {
+    "timestamp" : "2025-06-07T17:24:55.545279",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Updated shipment detail"
+  }, {
+    "timestamp" : "2025-06-07T17:26:10.8843241",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Updated shipment detail"
+  }, {
+    "timestamp" : "2025-06-07T17:31:20.5213516",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Updated shipment detail"
+  }, {
+    "timestamp" : "2025-06-07T17:31:34.6660039",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Updated shipment detail"
+  } ],
+  "sender" : "Zaki Indomie",
+  "senderTelephone" : "0819696969",
+  "receiver" : "Rehan Wangsaff",
+  "receiverTelephone" : "0822420420",
+  "itemList" : [ {
+    "displayName" : "Indonesian Spice Mix Rendang",
+    "volume" : 288.0,
+    "ID" : "PCL0014",
+    "dimension" : {
+      "valid" : true,
+      "volumeInCm3" : 288.0,
+      "volume" : 288.0,
+      "p" : 12.0,
+      "l" : 8.0,
+      "t" : 3.0,
+      "unit" : "cm"
+    },
+    "weight" : 0.15,
+    "itemType" : "Food",
+    "status" : "REGISTERED",
+    "description" : "Indonesian Spice Mix Rendang"
+  }, {
+    "displayName" : "LED Desk Lamp with USB Charging",
+    "volume" : 5400.0,
+    "ID" : "PCL0015",
+    "dimension" : {
+      "valid" : true,
+      "volumeInCm3" : 5400.0,
+      "volume" : 5400.0,
+      "p" : 45.0,
+      "l" : 15.0,
+      "t" : 8.0,
+      "unit" : "cm"
+    },
+    "weight" : 1.5,
+    "itemType" : "Home & Office",
+    "status" : "REGISTERED",
+    "description" : "LED Desk Lamp with USB Charging"
+  }, {
+    "displayName" : "Men's Running Shoes Nike Air Max",
+    "volume" : 7920.0,
+    "ID" : "PCL0007",
+    "dimension" : {
+      "valid" : true,
+      "volumeInCm3" : 7920.0,
+      "volume" : 7920.0,
+      "p" : 33.0,
+      "l" : 20.0,
+      "t" : 12.0,
+      "unit" : "cm"
+    },
+    "weight" : 1.2,
+    "itemType" : "Footwear",
+    "status" : "REGISTERED",
+    "description" : "Men's Running Shoes Nike Air Max"
+  } ],
+  "assignedCourierId" : null,
+  "customsData" : {
+    "taxCode" : "6969.69.69",
+    "taxDocPath" : ""
+  },
+  "shipmentConcreteType" : "international"
 } ]
