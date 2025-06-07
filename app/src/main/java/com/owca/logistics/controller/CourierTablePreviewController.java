@@ -36,7 +36,7 @@ public class CourierTablePreviewController {
             List<Courier> all = courierService.getAllCouriers();
             List<Courier> active = all.stream()
                 .filter(Courier::isActive)
-                .limit(3)
+                .limit(5)
                 .collect(Collectors.toList());
             courierTable.setItems(FXCollections.observableArrayList(active));
         } catch (Exception e) {

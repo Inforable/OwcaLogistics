@@ -368,6 +368,15 @@ public class AdminDashboardController implements NavigationController {
 
             tableViews.add(courierPreviewRoot);
 
+           
+            FXMLLoader shipmentLoader = new FXMLLoader(getClass().getResource("/fxml/ShipmentTablePreview.fxml"));
+            Node shipmentPreviewRoot = shipmentLoader.load();
+            ShipmentTablePreviewController shipmentPreviewController = shipmentLoader.getController();
+            shipmentPreviewController.loadRecentShipments();
+            shipmentPreviewController.getShipmentTable().setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
+            tableViews.add(shipmentPreviewRoot);
+
             currentTableIndex = 0;
             updateTableCarousel();
         } catch (IOException e) {
