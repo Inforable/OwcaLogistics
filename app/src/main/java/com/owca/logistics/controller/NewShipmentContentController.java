@@ -114,7 +114,7 @@ public class NewShipmentContentController {
     
     private void setupForm() {
         // Generate auto ID
-        String autoId = "SHP" + String.format("%03d", (int)(Math.random() * 1000));
+        String autoId = shipmentService.generateNextShipmentId();
         shipmentIdField.setText(autoId);
         
         // Auto-generate resi number
@@ -133,6 +133,9 @@ public class NewShipmentContentController {
     }
 
     private void setupCourierSelection() {
+        // Add constraint
+        availableCouriersTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        
         // Initialize collections
         availableCouriers = FXCollections.observableArrayList();
         
@@ -404,6 +407,8 @@ public class NewShipmentContentController {
     }
 
     private void setupParcelSelection() {
+        // Add constraint
+        availableParcelsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         // Initialize collections
         availableParcels = FXCollections.observableArrayList();
         selectedParcelIds = new HashSet<>(); // Use HashSet

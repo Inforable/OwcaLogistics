@@ -26,14 +26,14 @@
     
     <!-- Search and Filter Section -->
     <HBox spacing="15" alignment="CENTER_LEFT" styleClass="dashboard-subcontent">
-        <!-- <Label text="Search:" styleClass="filter-label"/> -->
-        <TextField fx:id="searchField" promptText="Search by name or ID..." prefWidth="200"/>
-        
         <!-- <Label text="Gender:" styleClass="filter-label"/> -->
         <ComboBox fx:id="genderFilter" promptText="All Genders" prefWidth="120"/>
         
         <!-- <Label text="Status:" styleClass="filter-label"/> -->
         <ComboBox fx:id="statusFilter" promptText="All Status" prefWidth="120"/>
+
+        <!-- <Label text="Search:" styleClass="filter-label"/> -->
+        <TextField fx:id="searchField" promptText="Search by name or ID..." prefWidth="200"/>
         
         <Region HBox.hgrow="ALWAYS"/>
         

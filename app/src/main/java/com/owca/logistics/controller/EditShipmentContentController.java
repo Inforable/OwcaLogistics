@@ -112,6 +112,9 @@ public class EditShipmentContentController {
 
     // ✅ NEW: Setup courier selection
     private void setupCourierSelection() {
+        // Add Constraint
+        availableCouriersTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
         // Initialize collections
         availableCouriers = FXCollections.observableArrayList();
         
@@ -491,6 +494,9 @@ public class EditShipmentContentController {
     }
 
     private void setupParcelSelection() {
+        // Add Constraint 
+        availableParcelsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        
         // Initialize collections
         availableParcels = FXCollections.observableArrayList();
         selectedParcelIds = new HashSet<>(); // ✅ Use HashSet
@@ -605,12 +611,12 @@ public class EditShipmentContentController {
                 System.out.println("  " + parcel.getID() + " - Status: " + parcel.getStatus());
             }
             
-            // Filter REGISTERED parcels manually (like we do in ShipmentDetail)
+            // Filter UNREGISTERED parcels manually (like we do in ShipmentDetail)
             List<Parcel> registeredParcels = allParcelsFromRepo.stream()
-                .filter(parcel -> parcel.getStatus() == ParcelSystemStatus.REGISTERED)
+                .filter(parcel -> parcel.getStatus() == ParcelSystemStatus.UNREGISTERED)
                 .collect(Collectors.toList());
             
-            System.out.println("✅ REGISTERED parcels found: " + registeredParcels.size());
+            System.out.println("✅ UNREGISTERED parcels found: " + registeredParcels.size());
             
             // Add to table (same pattern as ShipmentDetail)
             availableParcels.clear();

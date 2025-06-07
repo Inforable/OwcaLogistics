@@ -82,4 +82,6 @@ public interface IParcelService {
    * @return Optional berisi objek Parcel yang telah diperbarui statusnya, atau Optional.empty() jika parsel tidak ditemukan.
    */
   Optional<Parcel> updateParcelStatus(String parcelId, ParcelSystemStatus newStatus);
+
+  String generateNextParcelId();
 }

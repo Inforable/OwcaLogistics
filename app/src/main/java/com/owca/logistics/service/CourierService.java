@@ -173,4 +173,22 @@ public class CourierService implements ICourierService {
     //         throw new OperationNotAllowedException("Operasi ini hanya diizinkan untuk Admin.");
     //     }
     // }
+    public String generateNextCourierId() {
+        List<String> existingIds = getAllCouriers().stream()
+            .map(Courier::getUserId)
+            .filter(id -> id != null && id.startsWith("CR"))
+            .collect(Collectors.toList());
+
+        int maxId = 0;
+        
+        for (String id : existingIds) {
+            try {
+                int idNum = Integer.parseInt(id.substring(2));
+                maxId = Math.max(maxId, idNum);
+            } catch (NumberFormatException | IndexOutOfBoundsException e) {
+                
+            }
+        }
+        return "CR" + String.format("%04d", maxId + 1);
+    }
 }

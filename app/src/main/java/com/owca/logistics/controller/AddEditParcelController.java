@@ -134,7 +134,7 @@ public class AddEditParcelController {
     }
     
     private void createNewParcel() {
-        String parcelId = parcelIdField.getText().trim();
+        String parcelId = parcelService.generateNextParcelId();
         float length = Float.parseFloat(lengthField.getText());
         float width = Float.parseFloat(widthField.getText());
         float height = Float.parseFloat(heightField.getText());

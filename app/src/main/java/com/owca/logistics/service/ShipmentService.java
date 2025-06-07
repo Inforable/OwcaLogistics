@@ -374,7 +374,7 @@ public class ShipmentService implements IShipmentService {
         
         Shipment shipment = shipmentOpt.get();
         
-        if (shipment.getStatus() != ShipmentStatus.SHIPMENT_PENDING && shipment.getStatus() != ShipmentStatus.SHIPMENT_PROCESSING) {
+        if (shipment.getStatus() != ShipmentStatus.SHIPMENT_PENDING && shipment.getStatus() != ShipmentStatus.SHIPMENT_FAILED && shipment.getStatus() != ShipmentStatus.SHIPMENT_AWAITING_COURIER) {
             throw new IllegalStateException("Detail pengiriman tidak dapat diubah. Status saat ini: " + shipment.getStatus().getDisplayName());
         }
         
@@ -516,7 +516,7 @@ public class ShipmentService implements IShipmentService {
         }
         Shipment shipment = shipmentOpt.get();
 
-        if (shipment.getStatus() != ShipmentStatus.SHIPMENT_PENDING && shipment.getStatus() != ShipmentStatus.SHIPMENT_PROCESSING) {
+        if (shipment.getStatus() != ShipmentStatus.SHIPMENT_PENDING && shipment.getStatus() != ShipmentStatus.SHIPMENT_FAILED && shipment.getStatus() != ShipmentStatus.SHIPMENT_AWAITING_COURIER) {
             throw new IllegalStateException("Detail pengiriman tidak dapat diubah. Status saat ini: " + shipment.getStatus().getDisplayName());
         }
 
@@ -577,5 +577,24 @@ public class ShipmentService implements IShipmentService {
             authenticationService.getCurrentUserRole() != UserRole.ADMIN) {
             throw new OperationNotAllowedException("Hanya Admin yang dapat " + actionDescription + ".");
         }
+    }
+
+    public String generateNextShipmentId() {
+        List<String> existingIds = getAllShipments().stream()
+            .map(Shipment::getShipmentID)
+            .filter(id -> id != null && id.startsWith("SHP"))
+            .collect(Collectors.toList());
+
+        int maxId = 0;
+        
+        for (String id : existingIds) {
+            try {
+                int idNum = Integer.parseInt(id.substring(3));
+                maxId = Math.max(maxId, idNum);
+            } catch (NumberFormatException | IndexOutOfBoundsException e) {
+                
+            }
+        }
+        return "SHP" + String.format("%04d", maxId + 1);
     }
 }

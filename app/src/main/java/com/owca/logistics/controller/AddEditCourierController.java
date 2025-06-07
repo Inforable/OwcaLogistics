@@ -8,7 +8,6 @@ import com.owca.logistics.model.Courier;
 import com.owca.logistics.service.ICourierService;
 import com.owca.logistics.config.ServiceRegistry;
 import com.owca.logistics.util.AlertUtil;
-import com.owca.logistics.util.ValidationUtil;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
@@ -52,9 +51,6 @@ public class AddEditCourierController {
         
         // Set default image
         setDefaultImage();
-        
-        // Field validation
-        ValidationUtil.addTextLengthValidation(nameField, 3, 50);
         
         System.out.println("AddEditCourierController initialized");
     }
@@ -111,11 +107,6 @@ public class AddEditCourierController {
             // Create a simple placeholder or leave empty
         }
     }
-    
-    private String generateCourierId() {
-        // Generate a simple courier ID (in real app, this should be more sophisticated)
-        return "CR" + String.format("%04d", (int)(Math.random() * 10000));
-    }
 
     @FXML
     private void handleCancel() {
@@ -171,7 +162,7 @@ public class AddEditCourierController {
     }
     
     private void createNewCourier() {
-        String courierId = editMode ? editingCourier.getUserId() : generateCourierId();
+        String courierId = editMode ? editingCourier.getUserId() : courierService.generateNextCourierId();
         String name = nameField.getText().trim();
         Gender gender = genderComboBox.getValue();
         LocalDate birthDate = dobPicker.getValue();

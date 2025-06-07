@@ -23,7 +23,7 @@
    
    <center>
        <!-- Courier dashboard content -->
-       <VBox spacing="20" alignment="CENTER" styleClass="dashboard-content">
+       <VBox spacing="20" alignment="CENTER_LEFT" styleClass="dashboard-content">
             <HBox styleClass="dashboard-header">
                 <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                     <image>
@@ -37,22 +37,48 @@
                 <fx:include source="DigitalClock.fxml"/> 
                 
             </HBox>
-            <VBox VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
-                <HBox spacing="15" alignment="CENTER_LEFT" styleClass="dashboard-subcontent">
-                    <Label text="My Assigned Shipments" styleClass="content-title"/>
-                    <Region HBox.hgrow="ALWAYS" />
-                    <Button onAction="#refreshData" text="" styleClass="refresh-button, btn-medium">
-                        <graphic>
-                            <ImageView fitHeight="12.0" fitWidth="12.0">
-                                <image>
-                                    <Image url="@/images/refresh-white.png" />
-                                </image>
-                            </ImageView>
-                        </graphic>
-                    </Button>
-                </HBox>
+            <!-- Filter, Search, and Action Section -->
+            <HBox spacing="15" alignment="CENTER_LEFT" styleClass="dashboard-subcontent">
+                <ComboBox fx:id="statusFilter" promptText="All Status" prefWidth="150"/>
+                <TextField fx:id="searchField" promptText="Search by Tracking Number, or Name..." prefWidth="250"/>
                 
-                <!-- Shipments Table -->
+                <!-- Spacer to push buttons to the right -->
+                <Region HBox.hgrow="ALWAYS"/>
+                
+                <!-- Action Buttons -->
+                <Button text="" onAction="#refreshData" styleClass="action-button, btn-medium">
+                    <graphic>
+                        <ImageView fitHeight="12.0" fitWidth="12.0">
+                            <image>
+                                <Image url="@/images/refresh-white.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>    
+                </Button>
+            </HBox>
+            <!-- Statistics Cards -->
+            <HBox spacing="15" styleClass="stats-container">
+                <VBox styleClass="stat-card">
+                    <Label fx:id="totalShipmentsLabel" text="0" styleClass="stat-number"/>
+                    <Label text="Total Shipments" styleClass="stat-label"/>
+                </VBox>
+                <VBox styleClass="stat-card">
+                    <Label fx:id="idleShipmentsLabel" text="0" styleClass="stat-number"/>
+                    <Label text="Idle" styleClass="stat-label"/>
+                </VBox>
+                <VBox styleClass="stat-card">
+                    <Label fx:id="deliveredShipmentsLabel" text="0" styleClass="stat-number"/>
+                    <Label text="Delivered" styleClass="stat-label"/>
+                </VBox>
+                <VBox styleClass="stat-card">
+                    <Label fx:id="failedShipmentsLabel" text="0" styleClass="stat-number-failed"/>
+                    <Label text="Failed" styleClass="stat-label"/>
+                </VBox>
+            </HBox>
+        
+            <!-- Shipments Table -->
+            <VBox VBox.vgrow="ALWAYS">
+                <Label text="My Assigned Shipments" styleClass="section-title"/>
                 <TableView fx:id="shipmentTable" styleClass="shipments-table" prefHeight="400">
                     <columns>
                         <TableColumn fx:id="trackingNumberColumn" text="Tracking Number" prefWidth="150"/>

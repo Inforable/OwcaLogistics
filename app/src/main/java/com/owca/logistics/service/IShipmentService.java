@@ -149,4 +149,6 @@ public interface IShipmentService {
     Optional<Shipment> updateShipment(String shipmentId, String noResi, String destAddress, ShipmentType type,
     String senderName, String senderPhone, String receiverName, String receiverPhone,
     List<String> parcelIds, CustomsData customsData, String assignedCourierId);
+ 
+    String generateNextShipmentId();
 }
