@@ -208,6 +208,12 @@
   -fx-text-fill: #2196f3;
 }
 
+.stat-number-failed {
+  -fx-font-size: 32px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #dc3545;
+}
+
 .stat-label {
   -fx-font-size: 14px;
   -fx-text-fill: #6c757d;

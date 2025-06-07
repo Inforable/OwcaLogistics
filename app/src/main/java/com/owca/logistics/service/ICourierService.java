@@ -70,4 +70,6 @@ public interface ICourierService {
    * @return Optional berisi Courier jika ditemukan, Optional.empty() jika tidak.
    */
   Optional<Courier> findCourierByFullname(String fullname);
+
+  String generateNextCourierId();
 }

@@ -2,6 +2,7 @@ package com.owca.logistics.service;
 
 import java.util.List; // Import ParcelBuilder
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import com.owca.logistics.builder.ParcelBuilder;
 import com.owca.logistics.enums.ParcelSystemStatus;
@@ -181,4 +182,22 @@ public class ParcelService implements IParcelService {
     //         throw new OperationNotAllowedException("Operasi ini hanya diizinkan untuk Admin.");
     //     }
     // }
+    public String generateNextParcelId() {
+        List<String> existingIds = getAllParcels().stream()
+            .map(Parcel::getID)
+            .filter(id -> id != null && id.startsWith("PCL"))
+            .collect(Collectors.toList());
+
+        int maxId = 0;
+        
+        for (String id : existingIds) {
+            try {
+                int idNum = Integer.parseInt(id.substring(3));
+                maxId = Math.max(maxId, idNum);
+            } catch (NumberFormatException | IndexOutOfBoundsException e) {
+                
+            }
+        }
+        return "PCL" + String.format("%04d", maxId + 1);
+    }
 }

@@ -31,6 +31,7 @@ public class ShipmentManagementContentController {
     @FXML private Label pendingShipmentsLabel;
     @FXML private Label inTransitShipmentsLabel;
     @FXML private Label deliveredShipmentsLabel;
+    @FXML private Label failedShipmentsLabel;
     
     // Table and columns
     @FXML private TableView<Shipment> shipmentsTable;
@@ -520,11 +521,13 @@ public class ShipmentManagementContentController {
             s.getStatus() == ShipmentStatus.SHIPMENT_PROCESSING ||
             s.getStatus() == ShipmentStatus.SHIPMENT_AWAITING_COURIER).count();
         int delivered = (int) allShipments.stream().filter(s -> s.getStatus() == ShipmentStatus.SHIPMENT_ARRIVED).count();
+        int failed = (int) allShipments.stream().filter(s -> s.getStatus() == ShipmentStatus.SHIPMENT_FAILED).count();
         
         totalShipmentsLabel.setText(String.valueOf(total));
         pendingShipmentsLabel.setText(String.valueOf(pending));
         inTransitShipmentsLabel.setText(String.valueOf(inTransit));
         deliveredShipmentsLabel.setText(String.valueOf(delivered));
+        failedShipmentsLabel.setText(String.valueOf(failed));
     }
     
     private void applyFilters() {
@@ -533,7 +536,7 @@ public class ShipmentManagementContentController {
         filteredShipments.setPredicate(shipment -> {
             // Status filter
             if (!statusFilter.getValue().equals("All Status")) {
-                if (!shipment.getStatus().toString().contains(statusFilter.getValue())) {
+                if (!shipment.getStatus().getDisplayName().contains(statusFilter.getValue())) {
                     return false;
                 }
             }

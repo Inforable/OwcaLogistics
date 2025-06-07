@@ -7,8 +7,11 @@ import java.util.List;
 import java.util.Optional;
 
 import com.owca.logistics.config.ServiceRegistry;
+import com.owca.logistics.enums.ShipmentStatus;
 import com.owca.logistics.model.Courier;
+import com.owca.logistics.model.Shipment;
 import com.owca.logistics.service.ICourierService;
+import com.owca.logistics.service.IShipmentService;
 import com.owca.logistics.util.AlertUtil;
 
 import javafx.beans.property.SimpleStringProperty;
@@ -64,6 +67,7 @@ public class CourierManagementController {
     @FXML private ComboBox<String> itemsPerPageCombo;
 
     private ICourierService courierService;
+    private IShipmentService shipmentService; // If needed for future features
     private ObservableList<Courier> courierList = FXCollections.observableArrayList();
     private FilteredList<Courier> filteredCouriers;
     
@@ -83,7 +87,7 @@ public class CourierManagementController {
     private void initialize() {
         // Get services from registry
         courierService = ServiceRegistry.getCourierService();
-        
+        shipmentService = ServiceRegistry.getShipmentService();
         // Setup filter ComboBoxes
         setupFilters();
         
@@ -633,9 +637,13 @@ public class CourierManagementController {
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             try {
+                List<Shipment> shipment = shipmentService.getShipmentsForCourierDashboard(courier.getUserId());
                 boolean success = courierService.softDeleteCourier(courier.getUserId());
                 if (success) {
-                    loadCouriersFromRepository();
+                    shipment.forEach(s -> {
+                        if (s.getStatus() != ShipmentStatus.SHIPMENT_ARRIVED)
+                            shipmentService.updateShipmentStatus(s.getShipmentID(), ShipmentStatus.SHIPMENT_FAILED, "Courier deactivated", null);
+                    });
                     System.out.println("Deleted courier: " + courier.getFullname());
                     AlertUtil.showInformation("Success", "Courier deactivated successfully", null);
                     handleRefresh();
@@ -668,7 +676,6 @@ public class CourierManagementController {
                 );
                 
                 if (updatedCourier.isPresent()) {
-                    loadCouriersFromRepository();
                     System.out.println("Rehired courier: " + courier.getFullname());
                     AlertUtil.showInformation("Success", "Courier rehired successfully", null);
                     handleRefresh();

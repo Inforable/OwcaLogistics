@@ -12,12 +12,14 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.util.Callback;
+
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -30,6 +32,9 @@ public class CourierDashboardController {
     @FXML private BorderPane root;
     @FXML private SidebarController sidebarController;
     
+    @FXML private ComboBox<String> statusFilter;
+    @FXML private TextField searchField;
+
     // Table components
     @FXML private TableView<Shipment> shipmentTable;
     @FXML private TableColumn<Shipment, String> trackingNumberColumn;
@@ -43,6 +48,10 @@ public class CourierDashboardController {
     @FXML private Button prevPageBtn;
     @FXML private Button nextPageBtn;
     @FXML private Button lastPageBtn;
+    @FXML private Label totalShipmentsLabel;
+    @FXML private Label idleShipmentsLabel;
+    @FXML private Label deliveredShipmentsLabel;
+    @FXML private Label failedShipmentsLabel;
     @FXML private HBox pageNumbersContainer;
     @FXML private Label pageInfoLabel;
     @FXML private ComboBox<String> itemsPerPageCombo;
@@ -53,6 +62,7 @@ public class CourierDashboardController {
     private ObservableList<Shipment> allShipments = FXCollections.observableArrayList();
     private ObservableList<Shipment> shipmentList = FXCollections.observableArrayList();
     private String courierId;
+    private FilteredList<Shipment> filteredShipments;
     
     // Pagination variables
     private int currentPage = 1;
@@ -74,7 +84,7 @@ public class CourierDashboardController {
             System.out.println("✅ Courier ID: " + courierId);
         } else {
             System.err.println("❌ No authenticated user found");
-            courierId = "courier002"; // Fallback for testing
+            courierId = "CR0002"; // Fallback for testing
         }
         
         if (sidebarController != null) {
@@ -83,6 +93,11 @@ public class CourierDashboardController {
         
         // Setup table
         setupTable();
+
+        setupFilters();
+
+        filteredShipments = new FilteredList<>(allShipments, p -> true);
+        shipmentTable.setItems(filteredShipments);
         
         // Setup pagination if components are available
         if (itemsPerPageCombo != null && pageInfoLabel != null && firstPageBtn != null) {
@@ -101,6 +116,48 @@ public class CourierDashboardController {
         System.out.println("✅ CourierDashboardController initialization completed");
     }
     
+    private void setupFilters() {
+        // Setup status filter
+        statusFilter.setItems(FXCollections.observableArrayList(
+            "All Status", "PENDING", "PROCESSING", "AWAITING COURIER", 
+            "SHIPPED", "ARRIVED", "FAILED"
+        ));
+        statusFilter.setValue("All Status");
+        
+        // Add listeners
+        statusFilter.setOnAction(e -> applyFilters());
+        searchField.textProperty().addListener((obs, oldVal, newVal) -> applyFilters());
+    }
+
+    private void applyFilters() {
+        if (filteredShipments == null) return;
+        
+        filteredShipments.setPredicate(shipment -> {
+            // Status filter
+            if (!statusFilter.getValue().equals("All Status")) {
+                if (!shipment.getStatus().getDisplayName().contains(statusFilter.getValue())) {
+                    return false;
+                }
+            }
+            
+            // Search filter
+            String searchText = searchField.getText();
+            if (searchText != null && !searchText.isEmpty()) {
+                String lowerCaseFilter = searchText.toLowerCase();
+                return shipment.getShipmentID().toLowerCase().contains(lowerCaseFilter) ||
+                       shipment.getNoResi().toLowerCase().contains(lowerCaseFilter) ||
+                       shipment.getSender().toLowerCase().contains(lowerCaseFilter) ||
+                       shipment.getReceiver().toLowerCase().contains(lowerCaseFilter);
+            }
+            
+            return true;
+        });
+        
+        // Reset to first page and update pagination after filtering
+        currentPage = 1;
+        updateTableWithPagination();
+    }
+
     private void setupTable() {
         if (shipmentTable == null) {
             System.err.println("❌ shipmentTable is null!");
@@ -111,7 +168,7 @@ public class CourierDashboardController {
         
         // Setup basic columns
         trackingNumberColumn.setCellValueFactory(data -> 
-            new SimpleStringProperty(data.getValue().getShipmentID()));
+            new SimpleStringProperty(data.getValue().getNoResi()));
         receiverColumn.setCellValueFactory(data -> 
             new SimpleStringProperty(data.getValue().getReceiver()));
         addressColumn.setCellValueFactory(data -> 
@@ -251,16 +308,22 @@ public class CourierDashboardController {
                 ShipmentStatus currentStatus = shipment.getStatus();
                 
                 switch (currentStatus) {
+                    case SHIPMENT_PENDING:
+                        statusComboBox.getItems().addAll(
+                            ShipmentStatus.SHIPMENT_PENDING,
+                            ShipmentStatus.SHIPMENT_PROCESSING
+                        );
+                        break;
                     case SHIPMENT_AWAITING_COURIER:
                         statusComboBox.getItems().addAll(
                             ShipmentStatus.SHIPMENT_AWAITING_COURIER,
-                            ShipmentStatus.SHIPMENT_PROCESSING,
                             ShipmentStatus.SHIPMENT_SHIPPED
                         );
                         break;
                     case SHIPMENT_PROCESSING:
                         statusComboBox.getItems().addAll(
                             ShipmentStatus.SHIPMENT_PROCESSING,
+                            ShipmentStatus.SHIPMENT_AWAITING_COURIER,
                             ShipmentStatus.SHIPMENT_SHIPPED
                         );
                         break;
@@ -357,7 +420,7 @@ public class CourierDashboardController {
     }
     
     private void updateTableWithPagination() {
-        if (allShipments == null || allShipments.isEmpty()) {
+        if (filteredShipments == null || filteredShipments.isEmpty()) {
             shipmentList.clear();
             if (shipmentTable != null) {
                 shipmentTable.setItems(FXCollections.observableArrayList());
@@ -367,7 +430,7 @@ public class CourierDashboardController {
         }
         
         // Calculate total pages
-        int totalItems = allShipments.size();
+        int totalItems = filteredShipments.size();
         totalPages = (int) Math.ceil((double) totalItems / itemsPerPage);
         
         // Ensure current page is valid
@@ -382,7 +445,7 @@ public class CourierDashboardController {
         // Create sublist for current page
         List<Shipment> pageItems = new ArrayList<>();
         for (int i = startIndex; i < endIndex; i++) {
-            pageItems.add(allShipments.get(i));
+            pageItems.add(filteredShipments.get(i));
         }
         
         // Update table with new data
@@ -594,6 +657,8 @@ public class CourierDashboardController {
             // Reset to first page and update pagination
             currentPage = 1;
             updateTableWithPagination();
+
+            updateStats(shipments);
             
             System.out.println("✅ Shipments loaded successfully");
         } catch (Exception e) {
@@ -607,5 +672,17 @@ public class CourierDashboardController {
     private void refreshData() {
         loadShipments();
         showAlert(Alert.AlertType.INFORMATION, "Success", "Data refreshed!");
+    }
+
+    private void updateStats(List<Shipment> shipments) {
+        int total = shipments.size();
+        int idle = (int) shipments.stream().filter(s -> (s.getStatus() == ShipmentStatus.SHIPMENT_AWAITING_COURIER || s.getStatus() == ShipmentStatus.SHIPMENT_PROCESSING)).count();
+        int delivered = (int) shipments.stream().filter(s -> s.getStatus() == ShipmentStatus.SHIPMENT_ARRIVED).count();
+        int failed = (int) shipments.stream().filter(s -> s.getStatus() == ShipmentStatus.SHIPMENT_FAILED).count();
+        totalShipmentsLabel.setText(String.valueOf(total));
+        idleShipmentsLabel.setText(String.valueOf(idle));
+        deliveredShipmentsLabel.setText(String.valueOf(delivered));
+        failedShipmentsLabel.setText(String.valueOf(failed));
+        System.out.println("Stats updated: Total=" + total + ", Idle=" + idle + ", Delivered=" + delivered + ", Failed=" + failed);
     }
 }

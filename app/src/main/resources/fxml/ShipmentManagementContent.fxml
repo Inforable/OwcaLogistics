@@ -51,7 +51,7 @@
                 </ImageView>
             </graphic>    
         </Button>
-</HBox>
+    </HBox>
    
    <!-- Statistics Cards -->
    <HBox spacing="15" styleClass="stats-container">
@@ -71,10 +71,15 @@
            <Label fx:id="deliveredShipmentsLabel" text="0" styleClass="stat-number"/>
            <Label text="Delivered" styleClass="stat-label"/>
        </VBox>
+        <VBox styleClass="stat-card">
+            <Label fx:id="failedShipmentsLabel" text="0" styleClass="stat-number-failed"/>
+            <Label text="Failed" styleClass="stat-label"/>
+        </VBox>
    </HBox>
    
    <!-- Simplified Shipments Table with Pagination -->
-    <VBox VBox.vgrow="ALWAYS" style="-fx-background-color: #ffffff;">
+    <VBox VBox.vgrow="ALWAYS">
+        <Label text="Shipments List" styleClass="section-title"/>
         <!-- Table without scroll -->
         <TableView fx:id="shipmentsTable" styleClass="shipments-table" prefHeight="400">
             <columns>
