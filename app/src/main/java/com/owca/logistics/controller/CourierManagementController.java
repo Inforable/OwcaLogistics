@@ -641,7 +641,8 @@ public class CourierManagementController {
                 boolean success = courierService.softDeleteCourier(courier.getUserId());
                 if (success) {
                     shipment.forEach(s -> {
-                        shipmentService.updateShipmentStatus(s.getShipmentID(), ShipmentStatus.SHIPMENT_FAILED, "Courier deactivated", null);
+                        if (s.getStatus() != ShipmentStatus.SHIPMENT_ARRIVED)
+                            shipmentService.updateShipmentStatus(s.getShipmentID(), ShipmentStatus.SHIPMENT_FAILED, "Courier deactivated", null);
                     });
                     System.out.println("Deleted courier: " + courier.getFullname());
                     AlertUtil.showInformation("Success", "Courier deactivated successfully", null);
