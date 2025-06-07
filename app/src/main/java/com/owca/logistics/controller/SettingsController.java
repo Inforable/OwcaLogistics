@@ -237,7 +237,7 @@ public class SettingsController {
     private void addPluginPath() {
         try {
             String pluginPath = pluginPathField.getText().trim();
-            
+
             // If text field is empty, show file chooser
             if (pluginPath.isEmpty()) {
                 FileChooser fileChooser = new FileChooser();
@@ -245,10 +245,10 @@ public class SettingsController {
                 fileChooser.getExtensionFilters().add(
                     new ExtensionFilter("JAR Files", "*.jar")
                 );
-                
+
                 Stage stage = (Stage) root.getScene().getWindow();
                 File selectedFile = fileChooser.showOpenDialog(stage);
-                
+
                 if (selectedFile != null) {
                     pluginPath = selectedFile.getAbsolutePath();
                     pluginPathField.setText(pluginPath);
@@ -257,19 +257,30 @@ public class SettingsController {
                     return;
                 }
             }
-            
+
+            // Validasi: cek apakah file plugin benar-benar ada
+            File pluginFile = new File(pluginPath);
+            System.out.println("Plugin path: " + pluginPath); // debugging
+            System.out.println("File exists: " + pluginFile.exists()); // debugging
+            System.out.println("Is file: " + pluginFile.isFile()); //debugging
+            if (!pluginFile.exists() || !pluginFile.isFile()) {
+                showAlert(Alert.AlertType.ERROR, "File Tidak Ditemukan", 
+                    "File plugin tidak ditemukan di path tersebut.");
+                return;
+            }
+
             // Add plugin path
             settingsService.addActivePluginPath(pluginPath);
-            
+
             // Refresh plugins list
             loadPluginsList();
-            
+
             // Clear the text field
             pluginPathField.clear();
-            
+
             showAlert(Alert.AlertType.INFORMATION, "Success", 
                 "Plugin added successfully. It will be loaded on next application restart.");
-            
+
         } catch (OperationNotAllowedException e) {
             showAlert(Alert.AlertType.ERROR, "Access Denied", 
                 "Only administrators can add plugins.");
