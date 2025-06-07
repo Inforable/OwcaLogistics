@@ -23,6 +23,7 @@ public class App extends Application {
     
     private static Stage primaryStage;
     private ServiceFacade serviceFacade;
+    private AppSettings appSettings;
 
     @Override
     public void start(Stage stage) {
@@ -40,7 +41,7 @@ public class App extends Application {
         initializeServices();
             
         // Initialize plugin manager
-        PluginManager.getInstance(serviceFacade).loadPlugins();
+        PluginManager.getInstance(serviceFacade, appSettings).loadPlugins();
 
         CSSLoader.printCacheStatus();
         
@@ -65,6 +66,7 @@ public class App extends Application {
 
             // Direct repository access ONLY for bootstrapping
             AppSettings settings  = settingsRepository.getSettings();
+            this.appSettings = settings;
             DataStoreFormat dataFormat = settings.getDataStoreFormat();
             String dataStorePath = settings.getDataStorePath();
             if (dataStorePath == null || dataStorePath.isEmpty()) {
@@ -141,7 +143,7 @@ public class App extends Application {
 
     @Override
     public void stop() throws Exception {
-        PluginManager.getInstance(serviceFacade).unloadAllPlugins();
+        PluginManager.getInstance().unloadAllPlugins();
         super.stop();
     }
 }

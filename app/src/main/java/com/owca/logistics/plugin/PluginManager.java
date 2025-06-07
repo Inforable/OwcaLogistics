@@ -7,13 +7,15 @@ import java.net.URL;
 import java.net.URLClassLoader;
 import java.util.*;
 import com.owca.logistics.service.ServiceFacade;
+import com.owca.logistics.model.AppSettings;
 import java.util.stream.Collectors;
 
 public class PluginManager {
 
     private static volatile PluginManager instance;
     private static ServiceFacade serviceFacade; // Injected once at startup
-    
+    private static AppSettings appSettings;
+
 
     /** Map of loaded plugins by their name */
     private final Map<String, IPlugin> loadedPlugins = new HashMap<>();
@@ -21,16 +23,17 @@ public class PluginManager {
     /** Directory where plugin JARs are located */
     private final String pluginsDirectory = "plugins/";
 
-    private PluginManager(ServiceFacade facade) {
-        serviceFacade = facade;
+    private PluginManager(ServiceFacade facade, AppSettings appSettings) {
+        this.serviceFacade = facade;
+        this.appSettings = appSettings;
     }
 
     // Singleton accessor
-    public static PluginManager getInstance(ServiceFacade facade) {
+    public static PluginManager getInstance(ServiceFacade facade, AppSettings appSettings) {
         if (instance == null) {
             synchronized (PluginManager.class) {
                 if (instance == null) {
-                    instance = new PluginManager(facade);
+                    instance = new PluginManager(facade, appSettings);
                 }
             }
         }
@@ -46,17 +49,21 @@ public class PluginManager {
     }
 
     public void loadPlugins() {
-        File pluginDir = new File(pluginsDirectory);
-        if (!pluginDir.exists() || !pluginDir.isDirectory()) {
-            System.out.println("Plugins directory not found: " + pluginsDirectory);
+        unloadAllPlugins(); // Bersihkan plugin lama sebelum load ulang
+
+        List<String> pluginPaths = appSettings.getActivePluginJarPaths();
+        if (pluginPaths == null || pluginPaths.isEmpty()) {
+            System.out.println("No active plugins configured in settings.");
             return;
         }
 
-        File[] jarFiles = pluginDir.listFiles((dir, name) -> name.endsWith(".jar"));
-        if (jarFiles != null) {
-            for (File jarFile : jarFiles) {
-                loadPlugin(jarFile);
+        for (String pluginPath : pluginPaths) {
+            File jarFile = new File(pluginPath);
+            if (!jarFile.exists() || !jarFile.isFile()) {
+                System.err.println("Plugin file not found: " + pluginPath);
+                continue;
             }
+            loadPlugin(jarFile);
         }
     }
 
