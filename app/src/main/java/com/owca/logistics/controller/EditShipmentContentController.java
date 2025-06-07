@@ -93,8 +93,18 @@ public class EditShipmentContentController {
         
         loadAvailableParcels();
         loadAvailableCouriers();
+        reserveCurrentShipmentParcels();
         
         System.out.println("✅ EditShipmentContentController initialized");
+    }
+
+    private void reserveCurrentShipmentParcels() {
+        if (currentShipment != null && currentShipment.getItemList() != null) {
+            String shipmentId = currentShipment.getShipmentID();
+            for (Parcel parcel : currentShipment.getItemList()) {
+                parcelService.reserveParcelForShipment(parcel.getID(), shipmentId);
+            }
+        }
     }
 
     // ✅ UPDATED: Use ServiceRegistry
@@ -442,6 +452,7 @@ public class EditShipmentContentController {
                         courierInfo);
                 
                 // Navigate back to shipment management
+                parcelService.clearParcelReservations(shipmentId);
                 handleBackToShipments();
             } else {
                 System.err.println("❌ Shipment not found or could not be updated");
@@ -467,6 +478,7 @@ public class EditShipmentContentController {
                 handleBackToShipments(); // ✅ Use navigation controller
             }
         });
+        parcelService.clearParcelReservations(currentShipment.getShipmentID());
     }
     
     @FXML
@@ -595,38 +607,25 @@ public class EditShipmentContentController {
         System.out.println("🔍 Display list size: " + selectedParcelsDisplay.size());
     }
     
+            
     private void loadAvailableParcels() {
         try {
-            System.out.println("🔍 Loading available parcels...");
+            String currentShipmentId = currentShipment.getShipmentID();
             
-            // ✅ Let's try the direct repository approach first
-            IDataStoreAdapter<Parcel> parcelAdapter = new JsonDataStoreAdapter<>();
-            IParcelRepository parcelRepository = new ParcelRepository(parcelAdapter);
+            // Get unregistered parcels
+            List<Parcel> availableParcels = parcelService.getAvailableParcelsForShipment(currentShipmentId);
             
-            // Debug: Test direct repository access
-            List<Parcel> allParcelsFromRepo = parcelRepository.findAll();
-            System.out.println("📦 Direct from repository - Total parcels: " + allParcelsFromRepo.size());
+            // Also get parcels currently in this shipment
+            List<Parcel> currentShipmentParcels = currentShipment.getItemList();
             
-            for (Parcel parcel : allParcelsFromRepo) {
-                System.out.println("  " + parcel.getID() + " - Status: " + parcel.getStatus());
-            }
+            // Combine both lists
+            availableParcels.addAll(currentShipmentParcels);
             
-            // Filter UNREGISTERED parcels manually (like we do in ShipmentDetail)
-            List<Parcel> registeredParcels = allParcelsFromRepo.stream()
-                .filter(parcel -> parcel.getStatus() == ParcelSystemStatus.UNREGISTERED)
-                .collect(Collectors.toList());
-            
-            System.out.println("✅ UNREGISTERED parcels found: " + registeredParcels.size());
-            
-            // Add to table (same pattern as ShipmentDetail)
-            availableParcels.clear();
-            availableParcels.addAll(registeredParcels);
-            
-            System.out.println("✅ Added to table: " + availableParcels.size() + " parcels");
-            
+            // Update table
+            this.availableParcels.clear();
+            this.availableParcels.addAll(availableParcels);
         } catch (Exception e) {
             System.err.println("❌ Failed to load parcels: " + e.getMessage());
-            e.printStackTrace();
         }
     }
     

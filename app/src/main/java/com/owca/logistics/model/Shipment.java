@@ -116,7 +116,7 @@ public abstract class Shipment {
         this.assignedCourierId = null;
         
         // Add initial log entry
-        addLogEntry(ShipmentStatus.SHIPMENT_PENDING, "Shipment created and awaiting confirmation.");
+        addLogEntry(ShipmentStatus.SHIPMENT_PENDING, "Shipment created");
     }
 
     /**

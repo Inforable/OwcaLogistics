@@ -1,6 +1,8 @@
 package com.owca.logistics.service;
 
+import java.util.HashMap;
 import java.util.List; // Import ParcelBuilder
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -14,6 +16,8 @@ public class ParcelService implements IParcelService {
 
     private final IParcelRepository parcelRepository;
     // private final IAuthenticationService authenticationService; // Jika perlu cek hak akses Admin
+
+    private Map<String, String> parcelReservations = new HashMap<>(); // parcelId -> shipmentId being edited
 
     public ParcelService(IParcelRepository parcelRepository /*, IAuthenticationService authService */) {
         if (parcelRepository == null) {
@@ -199,5 +203,31 @@ public class ParcelService implements IParcelService {
             }
         }
         return "PCL" + String.format("%04d", maxId + 1);
+    }
+
+    public void reserveParcelForShipment(String parcelId, String shipmentId) {
+        parcelReservations.put(parcelId, shipmentId);
+    }
+
+    public void clearParcelReservations(String shipmentId) {
+        parcelReservations.entrySet().removeIf(entry -> entry.getValue().equals(shipmentId));
+    }
+
+    public List<Parcel> getAvailableParcelsForShipment(String currentShipmentId) {
+        // Get all parcels
+        List<Parcel> allParcels = parcelRepository.findAll();
+        
+        return allParcels.stream()
+            .filter(parcel -> {
+                // Show if:
+                // 1. Parcel is UNREGISTERED, AND
+                // 2. Not reserved by another shipment being edited
+                boolean isAvailable = parcel.getStatus() == ParcelSystemStatus.UNREGISTERED;
+                boolean isReservedForOthers = parcelReservations.containsKey(parcel.getID()) && 
+                                             !parcelReservations.get(parcel.getID()).equals(currentShipmentId);
+                
+                return isAvailable && !isReservedForOthers;
+            })
+            .collect(Collectors.toList());
     }
 }

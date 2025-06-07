@@ -661,6 +661,7 @@ public class ShipmentManagementContentController {
                     } else {
                         showAlert("Error", "Failed to delete shipment. Please try again.");
                     }
+                    handleRefresh();
                     
                 } catch (IllegalStateException e) {
                     // Handle business rule violations

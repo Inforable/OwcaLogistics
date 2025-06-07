@@ -157,10 +157,10 @@ public class ShipmentBuilder {
         if (this.assignedCourierId != null && !this.assignedCourierId.trim().isEmpty()) {
             // Set courier ID
             shipment.setAssignedCourierId(this.assignedCourierId);
-            shipment.updateStatus(ShipmentStatus.SHIPMENT_AWAITING_COURIER, 
-                                  "Shipment has been assigned to courier with ID: " + this.assignedCourierId);
+            shipment.updateStatus(ShipmentStatus.SHIPMENT_PENDING, 
+                                  "Shipment has been assigned to courier with ID: " + this.assignedCourierId + " - awaiting courier confirmation.");
             
-            System.out.println("✅ Shipment created with courier assignment - Status: AWAITING COURIER");
+            System.out.println("✅ Shipment created with courier assignment - Status: PENDING");
         } else {
             // ✅ Default status is already PENDING from constructor
             System.out.println("✅ Shipment created without courier - Status: PENDING");
