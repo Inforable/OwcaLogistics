@@ -22,7 +22,6 @@ import javafx.stage.Stage;
 public class App extends Application {
     
     private static Stage primaryStage;
-    private PluginManager pluginManager;
     private ServiceFacade serviceFacade;
 
     @Override
@@ -41,8 +40,7 @@ public class App extends Application {
         initializeServices();
             
         // Initialize plugin manager
-        pluginManager = new PluginManager(serviceFacade);
-        pluginManager.loadPlugins();
+        PluginManager.getInstance(serviceFacade).loadPlugins();
 
         CSSLoader.printCacheStatus();
         
@@ -143,9 +141,7 @@ public class App extends Application {
 
     @Override
     public void stop() throws Exception {
-        if (pluginManager != null) {
-            pluginManager.unloadAllPlugins();
-        }
+        PluginManager.getInstance(serviceFacade).unloadAllPlugins();
         super.stop();
     }
 }

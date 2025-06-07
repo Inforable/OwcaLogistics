@@ -621,7 +621,7 @@ public class CourierDashboardController {
                 String cssPath = getClass().getResource("/css/dashboard.css").toExternalForm();
                 if (!scene.getStylesheets().contains(cssPath)) {
                     scene.getStylesheets().add(cssPath);
-                    System.out.println("Dashboard CSS loaded successfully");
+                    System.out.println("Dashboard CSS loaded successfully!!");
                 }
             } else {
                 System.err.println("Scene not ready yet, CSS will be loaded when scene is set");

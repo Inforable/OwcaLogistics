@@ -8,6 +8,7 @@ import com.owca.logistics.model.AppSettings;
 import com.owca.logistics.model.User;
 import com.owca.logistics.service.AuthenticationService;
 import com.owca.logistics.service.SettingsService;
+import com.owca.logistics.plugin.PluginManager;
 
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -269,17 +270,26 @@ public class SettingsController {
                 return;
             }
 
-            // Add plugin path
+                        // Add plugin path ke AppSettings
             settingsService.addActivePluginPath(pluginPath);
 
-            // Refresh plugins list
+            // Load plugin langsung dari path
+            boolean loaded = PluginManager.getInstance().loadPluginFromPath(pluginPath);
+
+            // Refresh daftar plugin
             loadPluginsList();
 
-            // Clear the text field
+            // Clear input
             pluginPathField.clear();
 
-            showAlert(Alert.AlertType.INFORMATION, "Success", 
-                "Plugin added successfully. It will be loaded on next application restart.");
+            // Beri notifikasi
+            if (loaded) {
+                showAlert(Alert.AlertType.INFORMATION, "Plugin Loaded",
+                    "Plugin added and loaded successfully!");
+            } else {
+                showAlert(Alert.AlertType.WARNING, "Plugin Registered",
+                    "Plugin path saved, but failed to load dynamically. Restart may be required.");
+            }
 
         } catch (OperationNotAllowedException e) {
             showAlert(Alert.AlertType.ERROR, "Access Denied", 
@@ -358,7 +368,7 @@ public class SettingsController {
                 String dashboardCssPath = getClass().getResource("/css/dashboard.css").toExternalForm();
                 if (!scene.getStylesheets().contains(dashboardCssPath)) {
                     scene.getStylesheets().add(dashboardCssPath);
-                    System.out.println("Dashboard CSS loaded successfully");
+                    System.out.println("Dashboard CSS loaded successfully!!!");
                 }
                 
                 // Add settings-specific CSS if available

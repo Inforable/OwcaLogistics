@@ -15,7 +15,8 @@ import com.owca.logistics.model.Shipment;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-
+import com.owca.logistics.plugin.IAdminDashboardPlugin;
+import com.owca.logistics.plugin.PluginManager;
 import com.owca.logistics.controller.NavigationController;
 import com.owca.logistics.controller.CourierTablePreviewController;
 
@@ -73,7 +74,7 @@ public class AdminDashboardController implements NavigationController {
                 String cssPath = getClass().getResource("/css/dashboard.css").toExternalForm();
                 if (!scene.getStylesheets().contains(cssPath)) {
                     scene.getStylesheets().add(cssPath);
-                    System.out.println("Dashboard CSS loaded successfully");
+                    System.out.println("Dashboard CSS loaded successfully!");
                 }
             } else {
                 System.err.println("Scene not available yet for CSS loading");
@@ -124,6 +125,7 @@ public class AdminDashboardController implements NavigationController {
     
     private void showDefaultContent() {
         // Show the default dashboard content
+        loadPluginPreviews();
         contentArea.getChildren().clear();
         contentArea.getChildren().add(defaultContent);
         currentShipmentController = null;
@@ -353,7 +355,9 @@ public class AdminDashboardController implements NavigationController {
     }
 
     private void updatePluginCarousel() {
-        pluginCarousel.getChildren().setAll(pluginViews.get(currentPluginIndex));
+        if (!pluginViews.isEmpty()) {
+            pluginCarousel.getChildren().setAll(pluginViews.get(currentPluginIndex));
+        }
     }
 
     private void loadTablePreviews() {
@@ -396,16 +400,23 @@ public class AdminDashboardController implements NavigationController {
 
     private void loadPluginPreviews() {
         try {
-            // Simpan semua plugin view (dari file FXML hasil plugin)
-            FXMLLoader plugin1 = new FXMLLoader(getClass().getResource("/fxml/plugins/PluginAView.fxml"));
-            Node pluginView1 = plugin1.load();
-
-            // Tambahkan lebih banyak plugin jika tersedia
-            pluginViews.add(pluginView1);
-
-            currentPluginIndex = 0;
-            updatePluginCarousel();
-        } catch (IOException e) {
+            List<IAdminDashboardPlugin> plugins = PluginManager.getInstance().getAdminDashboardPlugins();
+            for (IAdminDashboardPlugin plugin : plugins) {
+                Node pluginUI = plugin.getAdminDashboardUI();
+                if (pluginUI != null) {
+                    pluginViews.add(pluginUI);
+                }
+            }
+            if (!pluginViews.isEmpty()) {
+                currentPluginIndex = 0;
+                updatePluginCarousel();
+            }
+            // AdminDashboardController.java
+            System.out.println("Jumlah plugin dashboard: " + plugins.size());
+            for (IAdminDashboardPlugin plugin : plugins) {
+                System.out.println("Plugin dashboard: " + plugin.getDescriptor().getName());
+            }
+        } catch (Exception e) {
             System.err.println("Failed to load plugin: " + e.getMessage());
         }
     }
