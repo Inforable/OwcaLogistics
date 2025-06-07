@@ -1,4 +1,4 @@
-package com.owca.logistics.plugin.types.reportgenerator;
+package com.owca.logistics.reportgenerator;
 
 import com.owca.logistics.service.ServiceFacade;
 import com.owca.logistics.model.Courier;

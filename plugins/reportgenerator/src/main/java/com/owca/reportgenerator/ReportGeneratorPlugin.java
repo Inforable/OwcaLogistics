@@ -1,4 +1,4 @@
-package com.owca.logistics.plugin.types.reportgenerator;
+package com.owca.reportgenerator;
 
 import com.owca.logistics.plugin.IAdminDashboardPlugin;
 import com.owca.logistics.plugin.PluginDescriptor;
