@@ -2,11 +2,11 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
-
 <BorderPane xmlns="http://javafx.com/javafx/11.0.1" 
             xmlns:fx="http://javafx.com/fxml/1" 
             fx:controller="com.owca.logistics.controller.AdminDashboardController"
             styleClass="dashboard-container">
+            
    
    <left>
         <HBox>
@@ -20,19 +20,33 @@
    <center>
        <!-- Dynamic content area - will be replaced based on sidebar selection -->
        <StackPane fx:id="contentArea" styleClass="dashboard-content">
-           <!-- Default dashboard content -->
-           <VBox spacing="30" alignment="CENTER" fx:id="defaultContent">
-               <Label text="Welcome to Admin Dashboard" styleClass="welcome-title"/>
-               <Label text="Select an option from the sidebar to get started" styleClass="welcome-subtitle"/>
-               
-               <!-- Quick stats or dashboard overview -->
-               <HBox spacing="20" alignment="CENTER">
-                   <VBox alignment="CENTER" styleClass="dashboard-stat">
-                       <Label text="TODO" styleClass="stat-number"/>
-                       <Label text="Stats" styleClass="stat-label"/>
-                   </VBox>
-               </HBox>
-           </VBox>
-       </StackPane>
+        <VBox spacing="20" alignment="TOP_CENTER" fx:id="defaultContent">
+            
+            <!-- Upper Half: Table Carousel -->
+            <VBox spacing="10" alignment="CENTER">
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button text="◀" onAction="#showPreviousTable"/>
+                    <Button text="▶" onAction="#showNextTable"/>
+                </HBox>
+
+                <StackPane fx:id="tableCarousel" prefHeight="250"/>
+            </VBox>
+
+            <!-- Separator -->
+            <Separator/>
+
+            <!-- Lower Half: Plugin Carousel -->
+            <VBox spacing="10" alignment="CENTER">
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button text="◀" onAction="#showPreviousPlugin"/>
+                    <Button text="▶" onAction="#showNextPlugin"/>
+                </HBox>
+
+                <StackPane fx:id="pluginCarousel" prefHeight="250"/>
+            </VBox>
+
+        </VBox>
+    </StackPane>
+
    </center>
 </BorderPane>
