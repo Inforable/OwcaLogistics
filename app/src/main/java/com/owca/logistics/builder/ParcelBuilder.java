@@ -84,7 +84,7 @@ public class ParcelBuilder {
 
   /**
    * Membangun objek Parcel berdasarkan data yang telah dikonfigurasi.
-   * Status parsel akan secara otomatis diatur ke REGISTERED oleh konstruktor Parcel.
+   * Status parsel akan secara otomatis diatur ke UNREGISTERED oleh konstruktor Parcel.
    *
    * @return Objek Parcel yang telah dibangun.
    * @throws IllegalStateException jika data yang diperlukan tidak lengkap.
@@ -103,7 +103,7 @@ public class ParcelBuilder {
 
     Dimension dimension = new Dimension(this.p, this.l, this.t, this.unit);
     
-    // Konstruktor Parcel akan mengatur status default ke REGISTERED
+    // Konstruktor Parcel akan mengatur status default ke UNREGISTERED
     return new Parcel(this.id, dimension, this.weight, this.itemType);
   }
 }

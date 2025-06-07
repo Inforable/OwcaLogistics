@@ -53,7 +53,7 @@ public class ParcelService implements IParcelService {
         }
 
         Parcel newParcel = builder.build();
-        // Status default REGISTERED sudah diatur oleh konstruktor Parcel yang dipanggil builder.
+        // Status default UNREGISTERED sudah diatur oleh konstruktor Parcel yang dipanggil builder.
         return parcelRepository.save(newParcel);
     }
 
