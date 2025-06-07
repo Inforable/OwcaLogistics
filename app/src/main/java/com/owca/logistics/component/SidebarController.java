@@ -1,34 +1,37 @@
 package com.owca.logistics.component;
 
-import javafx.application.Platform;
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.control.ContextMenu;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.SeparatorMenuItem;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.DialogPane;
-import javafx.scene.Node;
-
+import java.security.Provider.Service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-import com.owca.logistics.model.User;
-import com.owca.logistics.model.Admin;
-import com.owca.logistics.model.Courier;
-import com.owca.logistics.service.AuthenticationService;
+import com.owca.logistics.App;
 import com.owca.logistics.config.FXMLSceneManager;
 import com.owca.logistics.enums.UserRole;
-import com.owca.logistics.App;
+import com.owca.logistics.model.Admin;
+import com.owca.logistics.model.Courier;
+import com.owca.logistics.model.User;
+import com.owca.logistics.service.IAuthenticationService;
+import com.owca.logistics.config.ServiceRegistry;
+import com.owca.logistics.service.ICourierService;
+
+import javafx.application.Platform;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.Node;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.DialogPane;
+import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.SeparatorMenuItem;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.VBox;
 
 public class SidebarController {
 
@@ -50,7 +53,7 @@ public class SidebarController {
     
     private UserRole role;
     private boolean isCourier = true; //failsafe so can't access admin
-    private AuthenticationService authService;
+    private IAuthenticationService authService;
 
     // List to keep track of navigation buttons for selection management
     private List<Button> navButtons = new ArrayList<>();
@@ -82,7 +85,7 @@ public class SidebarController {
             // Trigger initial selection if there's an immediate need to load content
             // handleNavigationClick(new ActionEvent(navButtons.get(0), null));
         }
-        authService = AuthenticationService.getInstance(null);
+        authService = ServiceRegistry.getAuthService();
         updateUserInfo();
         applyAccess();
     }
@@ -170,10 +173,10 @@ public class SidebarController {
     private void handleUserInfoClick(MouseEvent event) {
         // Create a context menu for user options
         ContextMenu userMenu = new ContextMenu();
+        userMenu.getStyleClass().add("user-context-menu"); // Add custom style
         
         // Create menu items
         MenuItem profileMenuItem = new MenuItem("View Profile");
-        profileMenuItem.setGraphic(createMenuIcon("/images/user.png"));
         profileMenuItem.setOnAction(e -> showProfile());
         
         MenuItem logoutMenuItem = new MenuItem("Logout");
@@ -183,15 +186,24 @@ public class SidebarController {
         // Add menu items to context menu
         userMenu.getItems().addAll(profileMenuItem, new SeparatorMenuItem(), logoutMenuItem);
         
-        // Show the context menu at the mouse position
-        userMenu.show(((Node)event.getSource()).getScene().getWindow(), 
-                     event.getScreenX(), event.getScreenY());
+        // Get the source node (the area clicked)
+        Node source = (Node) event.getSource();
+        
+        // Calculate position to show ABOVE the clicked element
+        // This positions the menu above the user info section
+        double screenX = event.getScreenX();
+        double screenY = event.getScreenY() - 120; // Offset upward by height of menu
+        
+        // Show the context menu
+        userMenu.show(source.getScene().getWindow(), screenX, screenY);
     }
 
     private ImageView createMenuIcon(String path) {
         ImageView icon = new ImageView(new Image(getClass().getResourceAsStream(path)));
         icon.setFitHeight(16);
         icon.setFitWidth(16);
+        icon.setPreserveRatio(true);
+        icon.setSmooth(true);
         return icon;
     }
 
@@ -235,6 +247,7 @@ public class SidebarController {
     }
 
     private void updateUserInfo() {
+        profileImage.setImage(null); // clear prev image
         User currentUser = authService.getCurrentUser();
         if (currentUser != null) {
             // Set username
@@ -257,6 +270,8 @@ public class SidebarController {
                     } catch (Exception e) {
                         // Keep default image if loading fails
                         System.err.println("Failed to load profile image: " + e.getMessage());
+                        Image defaultImage = new Image(getClass().getResourceAsStream("/images/default-avatar.png"));
+                        profileImage.setImage(defaultImage);
                     }
                 }
             }

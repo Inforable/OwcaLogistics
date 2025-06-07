@@ -52,6 +52,7 @@
     -fx-spacing: 10px;
     -fx-alignment: center-left;
     -fx-cursor: hand;
+    -fx-background-radius: 10px;
 }
 
 .user-info-pane:hover {
@@ -66,6 +67,45 @@
 .user-info-pane .label.email {
     -fx-font-size: 12px;
     -fx-text-fill: #6c757d; /* Muted gray for email */
+}
+
+.user-context-menu {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 1);
+    -fx-padding: 0;
+}
+
+.user-context-menu .menu-item {
+    -fx-padding: 8px 16px;
+    -fx-background-radius: 6px;
+}
+
+/* Hover state for menu items with graphics */
+.user-context-menu .menu-item:hover .label {
+    -fx-text-fill: #1976d2;
+}
+
+.user-context-menu .menu-item:focused {
+    -fx-background-color: white;
+    -fx-text-fill: #1976d2;
+    -fx-font-weight: bold;
+}
+
+.user-context-menu .menu-item .label {
+    -fx-text-fill: #424242;
+    -fx-font-weight: normal;
+}
+
+.user-context-menu .separator .line {
+    -fx-border-color: #eeeeee;
+    -fx-border-width: 0.5px;
+}
+
+.user-context-menu .menu-item .graphic {
+    -fx-padding: 0 8px 0 0;
 }
 
 .sidebar-logo-container {

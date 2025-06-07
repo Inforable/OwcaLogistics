@@ -27,13 +27,13 @@
     <!-- Search and Filter Section -->
     <HBox spacing="15" alignment="CENTER_LEFT" styleClass="dashboard-subcontent">
         <!-- <Label text="Gender:" styleClass="filter-label"/> -->
-        <ComboBox fx:id="genderFilter" promptText="All Genders" prefWidth="120"/>
+        <ComboBox fx:id="genderFilter" promptText="All Genders" prefWidth="150" styleClass="custom-combo-box, filter-combo-box"/>
         
         <!-- <Label text="Status:" styleClass="filter-label"/> -->
-        <ComboBox fx:id="statusFilter" promptText="All Status" prefWidth="120"/>
+        <ComboBox fx:id="statusFilter" promptText="All Status" prefWidth="150" styleClass="custom-combo-box, filter-combo-box"/>
 
         <!-- <Label text="Search:" styleClass="filter-label"/> -->
-        <TextField fx:id="searchField" promptText="Search by name or ID..." prefWidth="200"/>
+        <TextField fx:id="searchField" promptText="Search by name or ID..." prefWidth="250"/>
         
         <Region HBox.hgrow="ALWAYS"/>
         

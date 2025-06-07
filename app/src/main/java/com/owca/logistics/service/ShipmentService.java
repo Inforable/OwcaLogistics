@@ -234,7 +234,7 @@ public class ShipmentService implements IShipmentService {
             // Pastikan actorId yang melakukan aksi adalah kurir yang ter-assign ke shipment ini
             // atau jika statusnya adalah MENUNGGU_KURIR, kurir boleh mengambilnya.
             // ini kalo dia cuma bisa ubah ke SHIPPED.. gabisa ganti ke PROCESSING
-            if (shipment.getStatus() == ShipmentStatus.SHIPMENT_AWAITING_COURIER || shipment.getStatus() == ShipmentStatus.SHIPMENT_PROCESSING) {
+            if (shipment.getStatus() != ShipmentStatus.SHIPMENT_SHIPPED || shipment.getStatus() != ShipmentStatus.SHIPMENT_FAILED) {
                 // Kurir "mengambil" tugas ini. Set assignedCourierId.
                 // Pastikan actorId adalah ID dari currentUser yang merupakan Courier.
                 if (!authenticatedActorId.equals(shipment.getAssignedCourierId()) && shipment.getAssignedCourierId() != null && !shipment.getAssignedCourierId().isEmpty()) {

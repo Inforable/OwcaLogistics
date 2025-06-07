@@ -91,9 +91,9 @@
         <cursor>
             <Cursor fx:constant="HAND" />
         </cursor>
-        <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+        <ImageView fx:id="profileImage" fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
             <image>
-                <Image url="@/images/default-avatar.png" />
+                <Image url="@/images/admin_pfp.png" />
             </image>
         </ImageView>
         <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">

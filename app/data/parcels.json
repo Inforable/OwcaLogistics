@@ -203,6 +203,23 @@
   "status" : "REGISTERED",
   "description" : "Charger dan Kabel USB-C"
 }, {
+  "displayName" : "Men's Running Shoes Nike Air Max",
+  "volume" : 7920.0,
+  "ID" : "PCL0007",
+  "dimension" : {
+    "valid" : true,
+    "volumeInCm3" : 7920.0,
+    "volume" : 7920.0,
+    "p" : 33.0,
+    "l" : 20.0,
+    "t" : 12.0,
+    "unit" : "cm"
+  },
+  "weight" : 1.2,
+  "itemType" : "Footwear",
+  "status" : "UNREGISTERED",
+  "description" : "Men's Running Shoes Nike Air Max"
+}, {
   "displayName" : "Indonesian Spice Mix Rendang",
   "volume" : 288.0,
   "ID" : "PCL0014",
@@ -236,21 +253,4 @@
   "itemType" : "Home & Office",
   "status" : "REGISTERED",
   "description" : "LED Desk Lamp with USB Charging"
-}, {
-  "displayName" : "Men's Running Shoes Nike Air Max",
-  "volume" : 7920.0,
-  "ID" : "PCL0007",
-  "dimension" : {
-    "valid" : true,
-    "volumeInCm3" : 7920.0,
-    "volume" : 7920.0,
-    "p" : 33.0,
-    "l" : 20.0,
-    "t" : 12.0,
-    "unit" : "cm"
-  },
-  "weight" : 1.2,
-  "itemType" : "Footwear",
-  "status" : "REGISTERED",
-  "description" : "Men's Running Shoes Nike Air Max"
 } ]
