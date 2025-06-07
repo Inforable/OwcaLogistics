@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.owca.logistics.controller.ParcelTablePreviewController"
+      spacing="10">
+
+    <Label text="Parcel Preview" styleClass="section-title"/>
+    
+    <TableView fx:id="parcelTable" prefHeight="200" styleClass="parcels-table">
+        <columns>
+            <TableColumn fx:id="parcelIdColumn" text="Parcel ID" prefWidth="100"/>
+            <TableColumn fx:id="typeColumn" text="Type" prefWidth="120"/>
+            <TableColumn fx:id="weightColumn" text="Weight" prefWidth="80"/>
+            <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="120"/>
+            <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+        </columns>
+    </TableView>
+</VBox>

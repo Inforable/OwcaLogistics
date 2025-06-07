@@ -377,6 +377,16 @@ public class AdminDashboardController implements NavigationController {
 
             tableViews.add(shipmentPreviewRoot);
 
+
+            FXMLLoader parcelLoader = new FXMLLoader(getClass().getResource("/fxml/ParcelTablePreview.fxml"));
+            Node parcelPreviewRoot = parcelLoader.load();
+            ParcelTablePreviewController parcelPreviewController = parcelLoader.getController();
+            parcelPreviewController.loadRecentParcels();
+            parcelPreviewController.getParcelTable().setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
+            tableViews.add(parcelPreviewRoot);
+
+            
             currentTableIndex = 0;
             updateTableCarousel();
         } catch (IOException e) {
