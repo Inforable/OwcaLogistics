@@ -7,6 +7,7 @@ import com.owca.logistics.enums.UserRole;
 import com.owca.logistics.model.Admin;
 import com.owca.logistics.model.Courier;
 import com.owca.logistics.model.User;
+import com.owca.logistics.repository.AbstractFileRepository;
 import com.owca.logistics.repository.IUserRepository;
 
 public class AuthenticationService implements IAuthenticationService {
@@ -81,6 +82,9 @@ public class AuthenticationService implements IAuthenticationService {
     @Override
     public boolean logout(){
         try {
+            if (userRepository instanceof AbstractFileRepository) {
+                ((AbstractFileRepository<?, ?>) userRepository).flushToFile();
+            }
             this.currentUser = null;
             return true;
         } catch (Exception e) {
