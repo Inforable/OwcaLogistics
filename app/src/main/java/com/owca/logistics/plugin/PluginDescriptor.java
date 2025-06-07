@@ -1,4 +1,4 @@
-package com.owca.logistics.plugin.core;
+package com.owca.logistics.plugin;
 
 public class PluginDescriptor {
     private final String id;

@@ -8,7 +8,7 @@ import com.owca.logistics.datastore.JsonDataStoreAdapter;
 import com.owca.logistics.datastore.XmlDataStoreAdapter;
 import com.owca.logistics.enums.DataStoreFormat;
 import com.owca.logistics.model.*;
-import com.owca.logistics.plugin.core.PluginManager;
+import com.owca.logistics.plugin.PluginManager;
 import com.owca.logistics.repository.*;
 import com.owca.logistics.service.*;
 import com.owca.logistics.util.CSSLoader;

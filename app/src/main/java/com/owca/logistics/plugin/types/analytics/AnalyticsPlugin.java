@@ -1,8 +1,8 @@
 // ✅ PERBAIKAN AnalyticsPlugin.java
 package com.owca.logistics.plugin.types.analytics;
 
-import com.owca.logistics.plugin.core.IAdminDashboardPlugin;
-import com.owca.logistics.plugin.core.PluginDescriptor;
+import com.owca.logistics.plugin.IAdminDashboardPlugin;
+import com.owca.logistics.plugin.PluginDescriptor;
 import com.owca.logistics.service.ServiceFacade;
 
 import javafx.scene.Node;

@@ -1,7 +1,7 @@
 package com.owca.logistics.plugin.types.driversimulator;
 
-import com.owca.logistics.plugin.core.IPlugin;
-import com.owca.logistics.plugin.core.PluginDescriptor;
+import com.owca.logistics.plugin.IPlugin;
+import com.owca.logistics.plugin.PluginDescriptor;
 import com.owca.logistics.service.ServiceFacade;
 
 public class DriverSimulatorPlugin implements IPlugin {

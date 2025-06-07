@@ -1,4 +1,4 @@
-package com.owca.logistics.plugin.core;
+package com.owca.logistics.plugin;
 
 import javafx.scene.Node;
 
