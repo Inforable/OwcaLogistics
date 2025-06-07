@@ -1,4 +1,4 @@
-package com.owca.logistics.plugin.types.analytics;
+package com.owca.analytics;
 
 import java.io.File;
 import java.io.IOException;

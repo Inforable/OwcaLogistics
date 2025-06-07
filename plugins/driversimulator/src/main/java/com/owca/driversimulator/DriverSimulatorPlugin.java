@@ -1,4 +1,4 @@
-package com.owca.logistics.plugin.types.driversimulator;
+package com.owca.driversimulator;
 
 import com.owca.logistics.plugin.IPlugin;
 import com.owca.logistics.plugin.PluginDescriptor;

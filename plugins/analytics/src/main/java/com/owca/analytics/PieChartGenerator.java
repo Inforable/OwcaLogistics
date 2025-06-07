@@ -1,4 +1,4 @@
-package com.owca.logistics.plugin.types.analytics;
+package com.owca.analytics;
 
 import java.util.Map;
 

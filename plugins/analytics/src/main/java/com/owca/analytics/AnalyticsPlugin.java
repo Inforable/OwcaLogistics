@@ -1,5 +1,4 @@
-// ✅ PERBAIKAN AnalyticsPlugin.java
-package com.owca.logistics.plugin.types.analytics;
+package com.owca.analytics;
 
 import com.owca.logistics.plugin.IAdminDashboardPlugin;
 import com.owca.logistics.plugin.PluginDescriptor;
