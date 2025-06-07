@@ -101,7 +101,7 @@ public class ShipmentService implements IShipmentService {
         // ✅ Add courier assignment if provided
         if (assignedCourierId != null && !assignedCourierId.trim().isEmpty()) {
             builder.withAssignedCourierId(assignedCourierId);
-            builder.withStatus(ShipmentStatus.SHIPMENT_AWAITING_COURIER);
+            builder.withStatus(ShipmentStatus.SHIPMENT_PENDING);
             System.out.println("✅ Added courier to builder: " + assignedCourierId);
         }
 
@@ -303,7 +303,7 @@ public class ShipmentService implements IShipmentService {
 
         if (parcelToRemoveOpt.isPresent()) {
             shipment.removeParcel(parcelToRemoveOpt.get());
-            parcelService.updateParcelStatus(parcelId, ParcelSystemStatus.REGISTERED);
+            parcelService.updateParcelStatus(parcelId, ParcelSystemStatus.UNREGISTERED);
             return Optional.of(shipmentRepository.save(shipment));
         }
         throw new IllegalArgumentException("Parcel dengan ID '" + parcelId + "' tidak ditemukan dalam pengiriman ini.");
@@ -336,10 +336,9 @@ public class ShipmentService implements IShipmentService {
         // return shipmentRepository.findByAssignedCourierIdAndStatus(courierId, ShipmentStatus.SHIPMENT_AWAITING_COURIER);
         // Untuk saat ini, filter di service layer:
 
-        // Gua ubah biar yg diambil tuh yg gk pending karena basically klo beres, etc tuh bisa diliat kurir.
+        // Gua ubah biar yg diambil tuh yg di assign, krn apa aja yg di assign tuh bisa diliat kurir.
         return shipmentRepository.findAll().stream()
-                .filter(s -> s.getStatus() != ShipmentStatus.SHIPMENT_PENDING &&
-                             courierId.equals(s.getAssignedCourierId()))
+                .filter(s -> courierId.equals(s.getAssignedCourierId()))
                 .collect(Collectors.toList());
     }
 
@@ -434,7 +433,7 @@ public class ShipmentService implements IShipmentService {
             // Set or change courier assignment
             if (!assignedCourierId.equals(currentCourierId)) {
                 shipment.setAssignedCourierId(assignedCourierId);
-                shipment.setStatus(ShipmentStatus.SHIPMENT_AWAITING_COURIER); // Set status to AWAITING_COURIER
+                shipment.setStatus(ShipmentStatus.SHIPMENT_PENDING); // Set status to AWAITING_COURIER
                 changed = true;
                 System.out.println("✅ Updated courier assignment: " + currentCourierId + " → " + assignedCourierId);
             }

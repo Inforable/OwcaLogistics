@@ -84,7 +84,7 @@ public class CourierDashboardController {
             System.out.println("✅ Courier ID: " + courierId);
         } else {
             System.err.println("❌ No authenticated user found");
-            courierId = "courier002"; // Fallback for testing
+            courierId = "CR0002"; // Fallback for testing
         }
         
         if (sidebarController != null) {
@@ -119,7 +119,7 @@ public class CourierDashboardController {
     private void setupFilters() {
         // Setup status filter
         statusFilter.setItems(FXCollections.observableArrayList(
-            "All Status", "PROCESSING", "AWAITING COURIER", 
+            "All Status", "PENDING", "PROCESSING", "AWAITING COURIER", 
             "SHIPPED", "ARRIVED", "FAILED"
         ));
         statusFilter.setValue("All Status");
@@ -308,16 +308,22 @@ public class CourierDashboardController {
                 ShipmentStatus currentStatus = shipment.getStatus();
                 
                 switch (currentStatus) {
+                    case SHIPMENT_PENDING:
+                        statusComboBox.getItems().addAll(
+                            ShipmentStatus.SHIPMENT_PENDING,
+                            ShipmentStatus.SHIPMENT_PROCESSING
+                        );
+                        break;
                     case SHIPMENT_AWAITING_COURIER:
                         statusComboBox.getItems().addAll(
                             ShipmentStatus.SHIPMENT_AWAITING_COURIER,
-                            ShipmentStatus.SHIPMENT_PROCESSING,
                             ShipmentStatus.SHIPMENT_SHIPPED
                         );
                         break;
                     case SHIPMENT_PROCESSING:
                         statusComboBox.getItems().addAll(
                             ShipmentStatus.SHIPMENT_PROCESSING,
+                            ShipmentStatus.SHIPMENT_AWAITING_COURIER,
                             ShipmentStatus.SHIPMENT_SHIPPED
                         );
                         break;
@@ -439,7 +445,7 @@ public class CourierDashboardController {
         // Create sublist for current page
         List<Shipment> pageItems = new ArrayList<>();
         for (int i = startIndex; i < endIndex; i++) {
-            pageItems.add(allShipments.get(i));
+            pageItems.add(filteredShipments.get(i));
         }
         
         // Update table with new data
