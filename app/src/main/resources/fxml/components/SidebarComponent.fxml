@@ -91,11 +91,15 @@
         <cursor>
             <Cursor fx:constant="HAND" />
         </cursor>
-        <ImageView fx:id="profileImage" fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
-            <image>
-                <Image url="@/images/admin_pfp.png" />
-            </image>
-        </ImageView>
+        <StackPane styleClass="profile-image-container" prefWidth="40" prefHeight="40">
+            <ImageView fx:id="profileImage" fitHeight="36.0" fitWidth="36.0" 
+                    pickOnBounds="true" preserveRatio="true" smooth="true"
+                    styleClass="profile-image">
+                <image>
+                    <Image url="@/images/admin_pfp.png" />
+                </image>
+            </ImageView>
+        </StackPane>
         <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
             <Label fx:id="fullnameLabel" text="Fullname" style="-fx-font-weight: bold;" />
             <Label fx:id="usernameLabel" text="Username" styleClass="email" />

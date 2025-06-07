@@ -69,34 +69,64 @@
     -fx-text-fill: #6c757d; /* Muted gray for email */
 }
 
+/* User Context Menu Styling - Override default borders */
 .user-context-menu {
     -fx-background-color: white;
     -fx-background-radius: 8px;
-    -fx-border-color: #e0e0e0;
-    -fx-border-width: 1px;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 1);
+    -fx-border-color: transparent; /* Remove default border */
+    -fx-border-width: 0; /* Remove border width */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 4);
     -fx-padding: 0;
 }
 
-.user-context-menu .menu-item {
-    -fx-padding: 8px 16px;
-    -fx-background-radius: 6px;
-}
-
-/* Hover state for menu items with graphics */
-.user-context-menu .menu-item:hover .label {
-    -fx-text-fill: #1976d2;
-}
-
-.user-context-menu .menu-item:focused {
+/* Also target the context-menu class directly */
+.context-menu {
     -fx-background-color: white;
-    -fx-text-fill: #1976d2;
-    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 4);
+    -fx-padding: 0;
+}
+
+/* Remove any default styling from menu container */
+.context-menu .menu-item-container {
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-color: transparent;
+}
+
+.user-context-menu .menu-item {
+    -fx-padding: 12px 16px;
+    -fx-background-color: transparent;
+    -fx-text-fill: #374151;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+.user-context-menu .menu-item:hover {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #dc2626;
+    -fx-border-color: transparent;
 }
 
 .user-context-menu .menu-item .label {
-    -fx-text-fill: #424242;
-    -fx-font-weight: normal;
+    -fx-text-fill: inherit;
+    -fx-border-color: transparent;
+}
+
+/* Logout menu item specific styling */
+.user-context-menu .menu-item:hover .label {
+    -fx-text-fill: #dc2626; /* Red color on hover for logout */
+}
+
+/* Alternative: If you want to force exact width via CSS */
+.user-context-menu .menu-item .label {
+    -fx-min-width: 194px; /* 250px - padding */
+    -fx-pref-width: 194px;
+    -fx-max-width: 194px;
 }
 
 .user-context-menu .separator .line {
@@ -124,7 +154,6 @@
     -fx-background-radius: 4px;
     -fx-border-color: #e0e0e0;
     -fx-border-radius: 4px;
-    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 3);
 }
 
 .menu-item {
@@ -142,6 +171,45 @@
 .separator .line {
     -fx-border-color: #e0e0e0;
     -fx-border-width: 0.5px;
+}
+
+
+/* Profile Image Container */
+.profile-image-container {
+    -fx-background-color: #f3f4f6;
+    -fx-background-radius: 50%;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 2px;
+    -fx-border-radius: 50%;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 1);
+    -fx-alignment: center;
+}
+
+.profile-image {
+    -fx-background-radius: 50%;
+    -fx-border-radius: 50%;
+}
+
+/* Hover effect for interactive profile */
+.user-info-pane:hover .profile-image-container {
+    -fx-border-color: #3b82f6;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.25), 6, 0, 0, 2);
+}
+
+/* For different sizes */
+.profile-image-small {
+    -fx-background-radius: 15px; /* For 30px images */
+    -fx-border-radius: 15px;
+}
+
+.profile-image-medium {
+    -fx-background-radius: 20px; /* For 40px images */
+    -fx-border-radius: 20px;
+}
+
+.profile-image-large {
+    -fx-background-radius: 30px; /* For 60px images */
+    -fx-border-radius: 30px;
 }
 
 /* Confirmation dialog styling */
