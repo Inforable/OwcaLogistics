@@ -7,7 +7,6 @@ import com.owca.logistics.model.Admin;
 import com.owca.logistics.model.Courier;
 import com.owca.logistics.model.User;
 import com.owca.logistics.service.AuthenticationService;
-import java.time.LocalDateTime;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
@@ -95,11 +94,7 @@ public class LoginController {
         System.out.println("  Full Name       : " + user.getFullname());
         System.out.println("  Role            : " + user.getRole());
         System.out.println("  Last Login (pre): " + user.getLastLogin());
-
-        // update lastLogin timestamp
-        user.setLastLogin(LocalDateTime.now());
         System.out.println("  Last Login (now):  " + user.getLastLogin());
-
         // Navigate
         FXMLSceneManager mgr = new FXMLSceneManager(App.getPrimaryStage());
         if (user instanceof Admin) {

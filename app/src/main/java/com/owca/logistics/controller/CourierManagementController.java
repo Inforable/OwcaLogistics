@@ -68,7 +68,6 @@ public class CourierManagementController {
 
     private ICourierService courierService;
     private IShipmentService shipmentService; // If needed for future features
-    private ObservableList<Courier> courierList = FXCollections.observableArrayList();
     private FilteredList<Courier> filteredCouriers;
     
     // Pagination variables
@@ -642,7 +641,7 @@ public class CourierManagementController {
                 if (success) {
                     shipment.forEach(s -> {
                         if (s.getStatus() != ShipmentStatus.SHIPMENT_ARRIVED)
-                            shipmentService.updateShipmentStatus(s.getShipmentID(), ShipmentStatus.SHIPMENT_FAILED, "Courier deactivated", null);
+                            shipmentService.updateShipmentStatus(s.getShipmentID(), ShipmentStatus.SHIPMENT_FAILED, "Courier deactivated", null); //taro null aja soalnya admin :> (malas buka authService lagi cm dipake 1x soalnya zzz)
                     });
                     System.out.println("Deleted courier: " + courier.getFullname());
                     AlertUtil.showInformation("Success", "Courier deactivated successfully", null);

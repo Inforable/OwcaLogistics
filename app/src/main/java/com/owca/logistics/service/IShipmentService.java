@@ -151,4 +151,6 @@ public interface IShipmentService {
     List<String> parcelIds, CustomsData customsData, String assignedCourierId);
  
     String generateNextShipmentId();
+
+    String generateNextTrackingNumber();
 }
