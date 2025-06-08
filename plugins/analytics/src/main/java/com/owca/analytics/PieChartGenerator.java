@@ -7,6 +7,7 @@ import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.chart.PieChart;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -19,6 +20,7 @@ import javafx.scene.text.FontWeight;
  */
 public class PieChartGenerator {
     private ShipmentAnalyticsService analyticsService;
+    private VBox mainContainer;
 
     public PieChartGenerator(ShipmentAnalyticsService analyticsService) {
         this.analyticsService = analyticsService;
@@ -28,7 +30,7 @@ public class PieChartGenerator {
      * Membuat widget dashboard analytics dengan pie chart
      */
     public Node createAnalyticsDashboardWidget() {
-        VBox mainContainer = new VBox(15);
+        mainContainer = new VBox(15);
         mainContainer.setStyle("-fx-padding: 20; -fx-border-color: #e0e0e0; " +
                               "-fx-border-radius: 10; -fx-background-color: #fafafa; " +
                               "-fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);");
@@ -45,10 +47,10 @@ public class PieChartGenerator {
         // Pie chart
         Node pieChartNode = createJavaFXPieChart();
         
-        // Refresh info
-        Label refreshInfo = createRefreshInfoLabel();
+        // Refresh button and info
+        HBox refreshContainer = createRefreshContainer();
         
-        mainContainer.getChildren().addAll(titleLabel, statsContainer, pieChartNode, refreshInfo);
+        mainContainer.getChildren().addAll(titleLabel, statsContainer, pieChartNode, refreshContainer);
         VBox.setVgrow(pieChartNode, Priority.ALWAYS);
         
         return mainContainer;
@@ -58,6 +60,7 @@ public class PieChartGenerator {
         Label titleLabel = new Label("Shipment Analytics Dashboard");
         titleLabel.setFont(Font.font("System", FontWeight.BOLD, 18));
         titleLabel.setStyle("-fx-text-fill: #2c3e50;");
+        titleLabel.setAlignment(Pos.CENTER);
         return titleLabel;
     }
 
@@ -75,7 +78,6 @@ public class PieChartGenerator {
         VBox successRateBox = createStatBox("Success Rate", String.format("%.1f%%", successRate), "#9b59b6");
         
         statsContainer.getChildren().addAll(totalBox, deliveredBox, pendingBox, successRateBox);
-        
         return statsContainer;
     }
 
@@ -95,7 +97,6 @@ public class PieChartGenerator {
         labelText.setStyle("-fx-text-fill: #7f8c8d;");
         
         statBox.getChildren().addAll(valueLabel, labelText);
-        
         return statBox;
     }
 
@@ -146,12 +147,48 @@ public class PieChartGenerator {
         }
     }
 
-    private Label createRefreshInfoLabel() {
-        Label refreshInfo = new Label("Data refreshed automatically when analytics service is running");
+    private HBox createRefreshContainer() {
+        HBox refreshContainer = new HBox(10);
+        refreshContainer.setAlignment(Pos.CENTER);
+        
+        Button refreshButton = new Button("Refresh Data");
+        refreshButton.setStyle("-fx-background-color: #3498db; -fx-text-fill: white; " +
+                              "-fx-font-weight: bold; -fx-padding: 8 16; " +
+                              "-fx-background-radius: 5; -fx-cursor: hand;");
+        
+        refreshButton.setOnAction(e -> {
+            refreshData();
+        });
+        
+        Label refreshInfo = new Label("Click to refresh analytics data");
         refreshInfo.setFont(Font.font("System", 10));
         refreshInfo.setStyle("-fx-text-fill: #95a5a6; -fx-font-style: italic;");
-        refreshInfo.setAlignment(Pos.CENTER);
-        return refreshInfo;
+        
+        refreshContainer.getChildren().addAll(refreshButton, refreshInfo);
+        return refreshContainer;
+    }
+    
+    private void refreshData() {
+        // Refresh analytics data
+        analyticsService.refreshData();
+        
+        // Clear existing children and rebuild
+        mainContainer.getChildren().clear();
+        
+        // Header
+        Label titleLabel = createTitleLabel();
+        
+        // Statistics summary
+        HBox statsContainer = createStatsContainer();
+        
+        // Pie chart
+        Node pieChartNode = createJavaFXPieChart();
+        
+        // Refresh button and info
+        HBox refreshContainer = createRefreshContainer();
+        
+        mainContainer.getChildren().addAll(titleLabel, statsContainer, pieChartNode, refreshContainer);
+        VBox.setVgrow(pieChartNode, Priority.ALWAYS);
     }
     
     /**
