@@ -43,8 +43,8 @@ public class BarcodeController {
         useResultButton.setDisable(true);
         scanButton.setDisable(true);
         
-        // Setup sample type combo box
-        sampleTypeComboBox.getItems().addAll("Electronics", "Clothing", "Books", "Footwear");
+        // Setup sample type combo box dengan semua item types
+        sampleTypeComboBox.getItems().addAll("Electronics", "Clothing", "Books", "Footwear", "Food", "Health & Beauty");
         sampleTypeComboBox.setValue("Electronics");
         
         // Set initial state
@@ -182,5 +182,16 @@ public class BarcodeController {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+    @FXML
+    private void useSampleBarcode(javafx.event.ActionEvent event) {
+        Button source = (Button) event.getSource();
+        String sampleBarcode = (String) source.getUserData();
+        
+        if (sampleBarcode != null) {
+            barcodeInputField.setText(sampleBarcode);
+            validateManualBarcode();
+        }
     }
 }
