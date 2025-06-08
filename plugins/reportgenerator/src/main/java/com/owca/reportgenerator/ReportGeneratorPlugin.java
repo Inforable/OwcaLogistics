@@ -94,7 +94,7 @@ public class ReportGeneratorPlugin implements IAdminDashboardPlugin {
                 File outputDir = outputFile.getParentFile();
                 if (outputDir != null && !outputDir.exists()) outputDir.mkdirs();
                 strategy.generate(serviceFacade, outputFile, params);
-                System.out.println("✅ Report generated: " + outputFile.getAbsolutePath());
+                System.out.println("Report generated: " + outputFile.getAbsolutePath());
             } catch (Exception e) {
                 System.err.println("Failed to generate report: " + e.getMessage());
             }

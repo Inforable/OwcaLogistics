@@ -17,7 +17,11 @@ public class ShipmentReportStrategy implements ReportStrategy {
                 .filter(s -> courierId.equals(s.getAssignedCourierId()))
                 .collect(Collectors.toList());
         }
-        // Implementasi PDF: semua field pengiriman
-        new PdfReportService().generateShipmentReport(shipments, outputFile);
+        try {
+            new PdfReportService().generateShipmentReport(shipments, outputFile);
+        } catch (Exception e) {
+            System.err.println("Gagal generate shipment report: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 }
