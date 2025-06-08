@@ -226,50 +226,39 @@ public class AddEditParcelController {
     @FXML
     private void openBarcodeScanner() {
         try {
-            // Debug: check if file exists
-            System.out.println("Trying to load: /fxml/BarcodeScanner.fxml");
-            
             FXMLLoader loader = new FXMLLoader();
             URL fxmlLocation = getClass().getResource("/fxml/BarcodeScanner.fxml");
             
             if (fxmlLocation == null) {
-                throw new RuntimeException("FXML file not found: /fxml/BarcodeScanner.fxml");
+                fxmlLocation = getClass().getResource("/BarcodeScanner.fxml");
+            }
+            
+            if (fxmlLocation == null) {
+                fxmlLocation = getClass().getResource("BarcodeScanner.fxml");
+            }
+            
+            if (fxmlLocation == null) {
+                throw new RuntimeException("FXML file not found");
             }
             
             loader.setLocation(fxmlLocation);
             Parent root = loader.load();
             
             BarcodeController controller = loader.getController();
+            
+            // Handler cuma nerima barcode dan item type
             controller.setResultHandler((barcode, itemType) -> {
                 Platform.runLater(() -> {
-                    // Update item type field
-                    if (itemTypeField != null) {
-                        itemTypeField.setText(itemType);
-                    }
-                    
-                    // Update description
-                    if (descriptionField != null) {
-                        String currentDesc = descriptionField.getText();
-                        String newDesc = currentDesc.isEmpty() ? 
-                            "Scanned item: " + itemType + " (Barcode: " + barcode + ")" : 
-                            currentDesc + " [Barcode: " + barcode + "]";
-                        descriptionField.setText(newDesc);
-                    }
-                    
-                    // Set default dimensions
-                    setDefaultDimensionsByItemType(itemType);
-                    
-                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                    alert.setTitle("Barcode Applied");
-                    alert.setHeaderText("Barcode data applied to form");
-                    alert.setContentText(String.format("Barcode: %s\nItem Type: %s", barcode, itemType));
-                    alert.show();
+                    handleBarcodeTypeResult(barcode, itemType);
                 });
             });
             
             Stage stage = new Stage();
-            stage.setTitle("Barcode Scanner");
-            stage.setScene(new Scene(root));
+            stage.setTitle("Barcode Scanner - Type Detection");
+            Scene scene = new Scene(root, 1200, 650);
+            stage.setScene(scene);
+            stage.setMinWidth(1150);
+            stage.setMinHeight(600);
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.show();
             
@@ -280,42 +269,27 @@ public class AddEditParcelController {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
             alert.setHeaderText("Failed to open barcode scanner");
-            alert.setContentText("Error: " + e.getMessage() + 
-                "\n\nPlease check:\n" +
-                "1. BarcodeScanner.fxml exists in src/main/resources/fxml/\n" +
-                "2. BarcodeController.java exists\n" +
-                "3. Project has been compiled");
+            alert.setContentText("Error: " + e.getMessage());
             alert.show();
         }
     }
 
-    private void setDefaultDimensionsByItemType(String itemType) {
-    // Set default values berdasarkan item type
-        switch (itemType.toLowerCase()) {
-            case "electronics":
-                if (lengthField != null) lengthField.setText("15.0");
-                if (widthField != null) widthField.setText("10.0");
-                if (heightField != null) heightField.setText("3.0");
-                if (weightField != null) weightField.setText("0.5");
-                break;
-            case "clothing":
-                if (lengthField != null) lengthField.setText("30.0");
-                if (widthField != null) widthField.setText("25.0");
-                if (heightField != null) heightField.setText("5.0");
-                if (weightField != null) weightField.setText("0.3");
-                break;
-            case "books":
-                if (lengthField != null) lengthField.setText("20.0");
-                if (widthField != null) widthField.setText("15.0");
-                if (heightField != null) heightField.setText("2.0");
-                if (weightField != null) weightField.setText("0.4");
-                break;
-            case "footwear":
-                if (lengthField != null) lengthField.setText("35.0");
-                if (widthField != null) widthField.setText("20.0");
-                if (heightField != null) heightField.setText("12.0");
-                if (weightField != null) weightField.setText("1.0");
-                break;
+    // Method yang sudah diupdate - CUMA isi item type
+    private void handleBarcodeTypeResult(String barcode, String itemType) {
+        // Cuma set item type field
+        if (itemTypeField != null) {
+            itemTypeField.setText(itemType);
         }
+        
+        // Show simple confirmation
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Barcode Applied");
+        alert.setHeaderText("Item Type Set");
+        alert.setContentText(String.format(
+            "Barcode: %s\n" +
+            "Item Type: %s\n\n" +
+            "Please fill other parcel details manually.", 
+            barcode, itemType));
+        alert.show();
     }
 }
