@@ -82,7 +82,7 @@ public class UserRepository extends AbstractFileRepository<User, String> impleme
         lock.readLock().lock();
         try {
             return entitiesCache.stream()
-                                .filter(user -> fullname.equals(user.getFullname()))
+                                .filter(user -> (fullname.toUpperCase()).equals((user.getFullname()).toUpperCase()))
                                 .findFirst();
         } finally {
             lock.readLock().unlock();
@@ -98,7 +98,7 @@ public class UserRepository extends AbstractFileRepository<User, String> impleme
             return entitiesCache.stream()
                     .filter(user -> user instanceof Courier)
                     .map(user -> (Courier) user)
-                    .filter(courier -> fullname.equals(courier.getFullname()))
+                    .filter(courier -> (fullname.toUpperCase()).equals((courier.getFullname()).toUpperCase()))
                     .findFirst();
         } finally {
             lock.readLock().unlock();
@@ -173,7 +173,7 @@ public class UserRepository extends AbstractFileRepository<User, String> impleme
             return entitiesCache.stream()
                     .filter(user -> user instanceof Admin)
                     .map(user -> (Admin) user)
-                    .filter(admin -> username.equals(admin.getUsername()))
+                    .filter(admin -> (username.toUpperCase()).equals((admin.getUsername()).toUpperCase()))
                     .findFirst();
         } finally {
             lock.readLock().unlock();
