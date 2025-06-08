@@ -134,7 +134,7 @@ public class BarcodeController {
     private void validateManualBarcode() {
         String barcode = barcodeInputField.getText().trim();
         
-        if (barcodeService.isValidBarcodeFormat(barcode)) {
+        if (barcodeService.isValidEAN13(barcode)) {
             lastValidBarcode = barcode;
             lastItemType = barcodeService.getItemTypeFromBarcode(barcode);
             
@@ -142,22 +142,18 @@ public class BarcodeController {
             itemTypeLabel.setText("Item Type: " + lastItemType);
             useResultButton.setDisable(false);
             
-            showAlert(Alert.AlertType.INFORMATION, "Barcode Valid", 
-                String.format("Barcode validated successfully!\n\nBarcode: %s\nFormat: %s\nItem Type: %s",
-                    barcode, getBarcodeFormat(barcode), lastItemType));
+            showAlert(Alert.AlertType.INFORMATION, "EAN-13 Valid", 
+                String.format("Valid EAN-13 barcode!\n\nBarcode: %s\nItem Type: %s",
+                    barcode, lastItemType));
             
         } else {
-            barcodeResultLabel.setText("Barcode: Invalid format");
+            barcodeResultLabel.setText("Barcode: Invalid EAN-13 format");
             itemTypeLabel.setText("Item Type: Invalid barcode");
             useResultButton.setDisable(true);
             
-            showAlert(Alert.AlertType.ERROR, "Invalid Barcode", 
-                "Invalid barcode format.\n\nSupported formats:\n• EAN-13: 13 digits (e.g., 8001234567890)\n• Code 128: 4-48 alphanumeric characters");
+            showAlert(Alert.AlertType.ERROR, "Invalid EAN-13", 
+                "Invalid EAN-13 barcode format.\n\nRequired: 13 digits (e.g., 8001234567890)");
         }
-    }
-    
-    private String getBarcodeFormat(String barcode) {
-        return barcodeService.getBarcodeFormat(barcode);
     }
     
     @FXML
