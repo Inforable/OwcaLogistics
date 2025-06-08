@@ -134,6 +134,8 @@ public class ReportGeneratorPlugin implements IAdminDashboardPlugin {
             "-fx-min-height: 32px; " +
             "-fx-cursor: hand;"
         ));
+        courierBtn.setOnAction(e -> generateCourierReportAsync());
+        shipmentBtn.setOnAction(e -> generateShipmentReportAsync(courierIdField.getText()));
 
         HBox shipmentBox = new HBox(8, courierIdField, shipmentBtn);
 
