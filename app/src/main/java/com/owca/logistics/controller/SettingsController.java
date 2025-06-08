@@ -223,11 +223,13 @@ public class SettingsController {
             DataStoreFormat selectedFormat = dataFormatComboBox.getValue();
             DataStoreFormat currentFormat = settingsService.getAppSettings().getDataStoreFormat();
 
+            if (selectedFormat == currentFormat) return;
+
             Dialog<ButtonType> dialog = new Dialog<>();
             dialog.setTitle("Data Format Change");
 
             // Buat tombol kustom
-            ButtonType overwriteButtonType = new ButtonType("Overwrite", ButtonBar.ButtonData.OK_DONE);
+            ButtonType overwriteButtonType = new ButtonType("Overwrite", ButtonBar.ButtonData.APPLY);
             ButtonType loadButtonType = new ButtonType("Load", ButtonBar.ButtonData.APPLY);
             ButtonType cancelButtonType = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
             
