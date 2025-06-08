@@ -357,9 +357,10 @@ public class AdminDashboardController implements NavigationController {
     private void updatePluginCarousel() {
         if (!pluginViews.isEmpty()) {
             pluginCarousel.getChildren().setAll(pluginViews.get(currentPluginIndex));
+        } else {
+            pluginCarousel.getChildren().clear(); // Kosongkan carousel jika tidak ada plugin
         }
     }
-
     private void loadTablePreviews() {
         try {
             FXMLLoader courierLoader = new FXMLLoader(getClass().getResource("/fxml/CourierTablePreview.fxml"));
@@ -400,6 +401,8 @@ public class AdminDashboardController implements NavigationController {
 
     private void loadPluginPreviews() {
         try {
+            pluginViews.clear();
+            PluginManager.getInstance().loadPlugins();
             List<IAdminDashboardPlugin> plugins = PluginManager.getInstance().getAdminDashboardPlugins();
             for (IAdminDashboardPlugin plugin : plugins) {
                 Node pluginUI = plugin.getAdminDashboardUI();
@@ -407,10 +410,8 @@ public class AdminDashboardController implements NavigationController {
                     pluginViews.add(pluginUI);
                 }
             }
-            if (!pluginViews.isEmpty()) {
-                currentPluginIndex = 0;
-                updatePluginCarousel();
-            }
+            currentPluginIndex = 0;
+            updatePluginCarousel();
             // AdminDashboardController.java
             System.out.println("Jumlah plugin dashboard: " + plugins.size());
             for (IAdminDashboardPlugin plugin : plugins) {
