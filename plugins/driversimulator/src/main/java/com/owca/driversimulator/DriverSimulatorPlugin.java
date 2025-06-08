@@ -44,9 +44,45 @@ public class DriverSimulatorPlugin implements IAdminDashboardPlugin {
     @Override
     public Node getAdminDashboardUI() {
         VBox root = new VBox(10);
-        Label info = new Label("Simulasi otomatis pengiriman oleh kurir.");
-        Button btn = new Button("Simulasikan Pengiriman");
+        root.setStyle("-fx-padding: 20;");
+        Label info = new Label("Automatic Shipping Simulation");
+        info.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
+        Button btn = new Button("Start Simulation");
         btn.setOnAction(e -> runSimulationAsync());
+        btn.getStyleClass().add("action-button, btn-medium");
+        btn.setStyle(
+            "-fx-background-color: #2196f3; " +
+            "-fx-text-fill: white; " + 
+            "-fx-background-radius: 6px; " +
+            "-fx-padding: 6px 12px; " + 
+            "-fx-font-size: 14px; " +
+            "-fx-min-width: 80px; " +
+            "-fx-min-height: 32px; " +
+            "-fx-cursor: hand;"
+        );
+
+        // Add hover effect through event handlers
+        btn.setOnMouseEntered(e -> btn.setStyle(
+            "-fx-background-color: #1976d2; " +
+            "-fx-text-fill: white; " + 
+            "-fx-background-radius: 6px; " +
+            "-fx-padding: 6px 12px; " + 
+            "-fx-font-size: 14px; " +
+            "-fx-min-width: 80px; " +
+            "-fx-min-height: 32px; " +
+            "-fx-cursor: hand;"
+        ));
+
+        btn.setOnMouseExited(e -> btn.setStyle(
+            "-fx-background-color: #2196f3; " +
+            "-fx-text-fill: white; " + 
+            "-fx-background-radius: 6px; " +
+            "-fx-padding: 6px 12px; " + 
+            "-fx-font-size: 14px; " +
+            "-fx-min-width: 80px; " +
+            "-fx-min-height: 32px; " +
+            "-fx-cursor: hand;"
+        ));
         root.getChildren().addAll(info, btn);
         return root;
     }

@@ -53,20 +53,87 @@ public class ReportGeneratorPlugin implements IAdminDashboardPlugin {
     @Override
     public Parent getAdminDashboardUI() {
         VBox root = new VBox(12);
-        root.setStyle("-fx-padding: 20; -fx-background-color: #f9f9f9;");
+        root.setStyle("-fx-padding: 20;");
 
         Label title = new Label("Report Generator");
         title.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
 
         // Tombol generate courier report
         Button courierBtn = new Button("Generate Courier Report (PDF)");
-        courierBtn.setOnAction(e -> generateCourierReportAsync());
+        courierBtn.getStyleClass().add("action-button, btn-medium");
+        courierBtn.setStyle(
+            "-fx-background-color: #2196f3; " +
+            "-fx-text-fill: white; " + 
+            "-fx-background-radius: 6px; " +
+            "-fx-padding: 6px 12px; " + 
+            "-fx-font-size: 14px; " +
+            "-fx-min-width: 80px; " +
+            "-fx-min-height: 32px; " +
+            "-fx-cursor: hand;"
+        );
+
+        // Add hover effects
+        courierBtn.setOnMouseEntered(e -> courierBtn.setStyle(
+            "-fx-background-color: #1976d2; " + // Darker blue on hover
+            "-fx-text-fill: white; " + 
+            "-fx-background-radius: 6px; " +
+            "-fx-padding: 6px 12px; " + 
+            "-fx-font-size: 14px; " +
+            "-fx-min-width: 80px; " +
+            "-fx-min-height: 32px; " +
+            "-fx-cursor: hand;"
+        ));
+
+        courierBtn.setOnMouseExited(e -> courierBtn.setStyle(
+            "-fx-background-color: #2196f3; " + // Back to normal blue
+            "-fx-text-fill: white; " + 
+            "-fx-background-radius: 6px; " +
+            "-fx-padding: 6px 12px; " + 
+            "-fx-font-size: 14px; " +
+            "-fx-min-width: 80px; " +
+            "-fx-min-height: 32px; " +
+            "-fx-cursor: hand;"
+        ));
 
         // Tombol generate shipment report (dengan filter courierId)
         TextField courierIdField = new TextField();
-        courierIdField.setPromptText("Courier ID (kosongkan untuk semua)");
+        courierIdField.setPromptText("Courier ID (leave blank for all)");
+        courierIdField.setStyle("-fx-pref-width: 250px;");
         Button shipmentBtn = new Button("Generate Shipment Report (PDF)");
-        shipmentBtn.setOnAction(e -> generateShipmentReportAsync(courierIdField.getText()));
+        shipmentBtn.getStyleClass().add("action-button, btn-medium");
+        shipmentBtn.setStyle(
+            "-fx-background-color: #2196f3; " +
+            "-fx-text-fill: white; " + 
+            "-fx-background-radius: 6px; " +
+            "-fx-padding: 6px 12px; " + 
+            "-fx-font-size: 14px; " +
+            "-fx-min-width: 80px; " +
+            "-fx-min-height: 32px; " +
+            "-fx-cursor: hand;"
+        );
+
+        // Add hover effects
+        shipmentBtn.setOnMouseEntered(e -> shipmentBtn.setStyle(
+            "-fx-background-color: #1976d2; " + // Darker blue on hover
+            "-fx-text-fill: white; " + 
+            "-fx-background-radius: 6px; " +
+            "-fx-padding: 6px 12px; " + 
+            "-fx-font-size: 14px; " +
+            "-fx-min-width: 80px; " +
+            "-fx-min-height: 32px; " +
+            "-fx-cursor: hand;"
+        ));
+
+        shipmentBtn.setOnMouseExited(e -> shipmentBtn.setStyle(
+            "-fx-background-color: #2196f3; " + // Back to normal blue
+            "-fx-text-fill: white; " + 
+            "-fx-background-radius: 6px; " +
+            "-fx-padding: 6px 12px; " + 
+            "-fx-font-size: 14px; " +
+            "-fx-min-width: 80px; " +
+            "-fx-min-height: 32px; " +
+            "-fx-cursor: hand;"
+        ));
 
         HBox shipmentBox = new HBox(8, courierIdField, shipmentBtn);
 

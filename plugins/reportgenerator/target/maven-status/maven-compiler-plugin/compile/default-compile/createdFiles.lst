@@ -1,5 +1,5 @@
-com/owca/reportgenerator/PdfReportService.class
-com/owca/reportgenerator/ReportStrategy.class
-com/owca/reportgenerator/ShipmentReportStrategy.class
-com/owca/reportgenerator/CourierReportStrategy.class
-com/owca/reportgenerator/ReportGeneratorPlugin.class
+com\owca\reportgenerator\ShipmentReportStrategy.class
+com\owca\reportgenerator\ReportStrategy.class
+com\owca\reportgenerator\CourierReportStrategy.class
+com\owca\reportgenerator\PdfReportService.class
+com\owca\reportgenerator\ReportGeneratorPlugin.class
