@@ -17,6 +17,7 @@ public abstract class AbstractFileRepository<T, ID> implements IRepository<T, ID
     protected final Class<T> entityClass; // Tipe kelas entitas
     protected List<T> entitiesCache; // Cache data di memori, gunakan implementasi yang thread-safe
     protected final ReadWriteLock lock = new ReentrantReadWriteLock(); // Untuk sinkronisasi akses
+    protected boolean hasUnsavedChanges = false;
 
     /**
      * Konstruktor untuk AbstractFileRepository.
@@ -106,7 +107,7 @@ public abstract class AbstractFileRepository<T, ID> implements IRepository<T, ID
                 entitiesCache.remove(existingEntityOpt.get());
             }
             entitiesCache.add(entity); // Tambahkan entitas baru atau yang sudah diperbarui
-            saveDataToFile();
+            hasUnsavedChanges = true;
             return entity;
         } finally {
             lock.writeLock().unlock();
@@ -148,7 +149,7 @@ public abstract class AbstractFileRepository<T, ID> implements IRepository<T, ID
         try {
             boolean removed = entitiesCache.removeIf(entity -> getEntityId(entity).equals(id));
             if (removed) {
-                saveDataToFile();
+                hasUnsavedChanges = true;
             }
         } finally {
             lock.writeLock().unlock();
@@ -173,10 +174,32 @@ public abstract class AbstractFileRepository<T, ID> implements IRepository<T, ID
      * Metode untuk me-refresh cache dari file.
      * Bisa berguna jika file diubah oleh proses eksternal (meskipun jarang untuk aplikasi ini).
      */
-    public void refreshCache() {
+    /**
+     * Flush semua perubahan ke file
+     */
+    public void flushToFile() {
+        if (hasUnsavedChanges) {
+            saveDataToFile();
+            hasUnsavedChanges = false;
+        }
+    }
+
+    /**
+     * Force save ke file (misalnya untuk backup berkala)
+     */
+    public void forceSave() {
+        saveDataToFile();
+        hasUnsavedChanges = false;
+    }
+
+    @Override
+    public void clearCache() {
         lock.writeLock().lock();
         try {
-            this.entitiesCache = new CopyOnWriteArrayList<>(loadDataFromFile());
+            if (this.entitiesCache != null) {
+                this.entitiesCache.clear();
+            }
+            this.hasUnsavedChanges = true; 
         } finally {
             lock.writeLock().unlock();
         }

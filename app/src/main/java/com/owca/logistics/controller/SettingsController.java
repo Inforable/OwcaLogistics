@@ -1,5 +1,9 @@
 package com.owca.logistics.controller;
 
+import java.io.File;
+import java.util.List;
+import java.util.Optional;
+
 import com.owca.logistics.config.ServiceRegistry;
 import com.owca.logistics.enums.DataStoreFormat;
 import com.owca.logistics.enums.UserRole;
@@ -15,15 +19,21 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
 import javafx.stage.Stage;
-
-import java.io.File;
-import java.util.List;
 
 public class SettingsController {
 
@@ -212,16 +222,47 @@ public class SettingsController {
     private void updateDataStoreFormat() {
         try {
             DataStoreFormat selectedFormat = dataFormatComboBox.getValue();
+            DataStoreFormat currentFormat = settingsService.getAppSettings().getDataStoreFormat();
+
+            if (selectedFormat == currentFormat) return;
+
+            Dialog<ButtonType> dialog = new Dialog<>();
+            dialog.setTitle("Data Format Change");
+
+            // Buat tombol kustom
+            ButtonType overwriteButtonType = new ButtonType("Overwrite", ButtonBar.ButtonData.APPLY);
+            ButtonType loadButtonType = new ButtonType("Load", ButtonBar.ButtonData.APPLY);
+            ButtonType cancelButtonType = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
             
-            if (selectedFormat != null) {
+            dialog.getDialogPane().getButtonTypes().addAll(overwriteButtonType, loadButtonType, cancelButtonType);
+
+            VBox content = new VBox(10);
+            content.getChildren().add(new Label("Change data storage format from " + currentFormat + " to " + selectedFormat));
+            content.getChildren().add(new Label("Choose how to handle existing data:"));
+            
+            VBox options = new VBox(5);
+            options.setStyle("-fx-padding: 10 0 0 20;"); // Indentasi untuk opsi
+            options.getChildren().addAll(
+                new Label("• OVERWRITE: Save current app data to " + selectedFormat + " files"),
+                new Label("• LOAD: Load existing " + selectedFormat + " files into app"),
+                new Label("• CANCEL: Keep current format")
+            );
+            content.getChildren().add(options);
+            
+            dialog.getDialogPane().setContent(content);
+
+            // Tampilkan dialog dan tunggu respons user
+            Optional<ButtonType> result = dialog.showAndWait();
+            if (result.get() == overwriteButtonType) {
                 // Update format in service
-                settingsService.updateDataStoreFormat(selectedFormat);
-                
+                settingsService.reconfigureRepositoriesForNewFormat(selectedFormat);
                 showAlert(Alert.AlertType.INFORMATION, "Success", 
-                    "Data store format updated successfully. Changes will take effect after restart.");
-            } else {
-                showAlert(Alert.AlertType.WARNING, "Warning", 
-                    "Please select a data format.");
+                    "Format changed to " + selectedFormat + ".");
+
+            } else if (result.get() == loadButtonType) {
+                // Panggil service untuk hot-reload (yang sudah kita buat)
+                settingsService.updateDataStoreFormat(selectedFormat); // Method ini sudah memanggil hot-reload
+                showAlert(Alert.AlertType.INFORMATION, "Success", "Data from " + selectedFormat + " files has been loaded.");
             }
         } catch (OperationNotAllowedException e) {
             showAlert(Alert.AlertType.ERROR, "Access Denied", 

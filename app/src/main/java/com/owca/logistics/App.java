@@ -7,10 +7,29 @@ import com.owca.logistics.datastore.IDataStoreAdapter;
 import com.owca.logistics.datastore.JsonDataStoreAdapter;
 import com.owca.logistics.datastore.XmlDataStoreAdapter;
 import com.owca.logistics.enums.DataStoreFormat;
-import com.owca.logistics.model.*;
+import com.owca.logistics.model.AppSettings;
+import com.owca.logistics.model.Parcel;
+import com.owca.logistics.model.Shipment;
+import com.owca.logistics.model.User;
 import com.owca.logistics.plugin.PluginManager;
-import com.owca.logistics.repository.*;
-import com.owca.logistics.service.*;
+import com.owca.logistics.repository.AbstractFileRepository;
+import com.owca.logistics.repository.IParcelRepository;
+import com.owca.logistics.repository.ISettingsRepository;
+import com.owca.logistics.repository.IShipmentRepository;
+import com.owca.logistics.repository.IUserRepository;
+import com.owca.logistics.repository.ParcelRepository;
+import com.owca.logistics.repository.SettingsRepository;
+import com.owca.logistics.repository.ShipmentRepository;
+import com.owca.logistics.repository.UserRepository;
+import com.owca.logistics.service.AuthenticationService;
+import com.owca.logistics.service.CourierService;
+import com.owca.logistics.service.DigitalClockService;
+import com.owca.logistics.service.ICourierService;
+import com.owca.logistics.service.IParcelService;
+import com.owca.logistics.service.IShipmentService;
+import com.owca.logistics.service.ParcelService;
+import com.owca.logistics.service.SettingsService;
+import com.owca.logistics.service.ShipmentService;
 import com.owca.logistics.util.CSSLoader;
 
 import javafx.application.Application;
@@ -144,6 +163,30 @@ public class App extends Application {
     @Override
     public void stop() throws Exception {
         PluginManager.getInstance().unloadAllPlugins();
+
+        flushAllRepositories();
         super.stop();
     }
+
+    private void flushAllRepositories() {
+    try {
+        Object[] repositories = {
+            ServiceRegistry.getUserRepository(),
+            ServiceRegistry.getShipmentRepository(),
+            ServiceRegistry.getParcelRepository(),
+            ServiceRegistry.getSettingsRepository()
+        };
+
+        for (Object repo : repositories) {
+            if (repo instanceof AbstractFileRepository) {
+                ((AbstractFileRepository<?, ?>) repo).flushToFile();
+            }
+        }
+        
+        System.out.println("All data successfully saved to files");
+    } catch (Exception e) {
+        System.err.println("Error flushing repositories: " + e.getMessage());
+        e.printStackTrace();
+    }
+}
 }

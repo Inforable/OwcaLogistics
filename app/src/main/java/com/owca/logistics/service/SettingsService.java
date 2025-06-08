@@ -110,6 +110,7 @@ public class SettingsService {
         settingsRepository.saveSettings(settingsToUpdate);
         this.currentAppSettings = settingsToUpdate;
         System.out.println("Format data store berhasil diubah ke: " + newDataStoreFormat);
+        new RepositoryRefreshService().refreshRepositoriesWithNewFormat(newDataStoreFormat);
     }
 
     /**
@@ -186,6 +187,31 @@ public class SettingsService {
         }
         System.out.println("Pengaturan aplikasi berhasil dimuat ulang.");
     }
+
+    /**
+     * Updates the data store format setting and reconfigures the repositories
+     * to use the new format for future save operations, while keeping the
+     * current in-memory data.
+     *
+     * @param newFormat The target DataStoreFormat.
+     * @throws OperationNotAllowedException if the current user is not an Admin.
+     */
+    public void reconfigureRepositoriesForNewFormat(DataStoreFormat newFormat) {
+        ensureAdminPrivileges("reconfigure repositories for a new format");
+        if (newFormat == null) {
+            throw new IllegalArgumentException("New data store format cannot be null.");
+        }
+        
+        // Update dan simpan file konfigurasi
+        AppSettings settingsToUpdate = getAppSettings();
+        settingsToUpdate.setDataStoreFormat(newFormat);
+        settingsRepository.saveSettings(settingsToUpdate);
+        this.currentAppSettings = settingsToUpdate;
+        
+        // Panggil service untuk rekonfigurasi repository di memori
+        new RepositoryRefreshService().reconfigureRepositories(newFormat);
+    }
+
 
     /**
     * Metode helper untuk memastikan pengguna saat ini adalah Admin.

@@ -9,4 +9,5 @@ public interface IRepository<T, ID> {
     List<T> findAll();
     void deleteById(ID id);
     boolean existsById(ID id);
+    void clearCache();
 }

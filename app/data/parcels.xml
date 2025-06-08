@@ -1,95 +1,265 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <list-wrapper>
-  <items>
-    <parcel>
-      <displayName>Smartphone Samsung Galaxy S23</displayName>
-      <volume>93.0</volume>
-      <ID>PCL001</ID>
-      <dimension>
-        <valid>true</valid>
-        <volume>93.0</volume>
-        <volumeInCm3>93.0</volumeInCm3>
-        <p>15.5</p>
-        <l>7.5</l>
-        <t>0.8</t>
-        <unit>cm</unit>
-      </dimension>
-      <weight>0.5</weight>
-      <itemType>Electronics</itemType>
-      <status>REGISTERED</status>
-      <description>Smartphone Samsung Galaxy S23</description>
-    </parcel>
-    <parcel>
-      <displayName>Charger dan Kabel USB-C</displayName>
-      <volume>150.0</volume>
-      <ID>PCL002</ID>
-      <dimension>
-        <valid>true</valid>
-        <volume>150.0</volume>
-        <volumeInCm3>150.0</volumeInCm3>
-        <p>10.0</p>
-        <l>5.0</l>
-        <t>3.0</t>
-        <unit>cm</unit>
-      </dimension>
-      <weight>0.2</weight>
-      <itemType>Electronics</itemType>
-      <status>REGISTERED</status>
-      <description>Charger dan Kabel USB-C</description>
-    </parcel>
-    <parcel>
-      <displayName>Traditional Indonesian Batik Shirt</displayName>
-      <volume>1500.0</volume>
-      <ID>PCL003</ID>
-      <dimension>
-        <valid>true</valid>
-        <volume>1500.0</volume>
-        <volumeInCm3>1500.0</volumeInCm3>
-        <p>30.0</p>
-        <l>25.0</l>
-        <t>2.0</t>
-        <unit>cm</unit>
-      </dimension>
-      <weight>0.3</weight>
-      <itemType>Clothing</itemType>
-      <status>REGISTERED</status>
-      <description>Traditional Indonesian Batik Shirt</description>
-    </parcel>
-    <parcel>
-      <displayName>Indonesian Coffee Beans (1kg)</displayName>
-      <volume>3000.0</volume>
-      <ID>PCL004</ID>
-      <dimension>
-        <valid>true</valid>
-        <volume>3000.0</volume>
-        <volumeInCm3>3000.0</volumeInCm3>
-        <p>20.0</p>
-        <l>15.0</l>
-        <t>10.0</t>
-        <unit>cm</unit>
-      </dimension>
-      <weight>1.0</weight>
-      <itemType>Food</itemType>
-      <status>REGISTERED</status>
-      <description>Indonesian Coffee Beans (1kg)</description>
-    </parcel>
-    <parcel>
-      <displayName>Laptop ASUS VivoBook 14</displayName>
-      <volume>2625.0</volume>
-      <ID>PCL005</ID>
-      <dimension>
-        <valid>true</valid>
-        <volume>2625.0</volume>
-        <volumeInCm3>2625.0</volumeInCm3>
-        <p>35.0</p>
-        <l>25.0</l>
-        <t>3.0</t>
-        <unit>cm</unit>
-      </dimension>
-      <weight>2.1</weight>
-      <itemType>Electronics</itemType>
-      <status>REGISTERED</status>
-      <description>Laptop ASUS VivoBook 14</description>
-    </parcel>
-  </items>
+    <items>
+        <parcel>
+            <dimension>
+                <p>15.5</p>
+                <l>7.5</l>
+                <t>0.8</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Smartphone Samsung Galaxy S23</description>
+            <ID>PCL001</ID>
+            <itemType>Electronics</itemType>
+            <status>REGISTERED</status>
+            <weight>0.5</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>10.0</p>
+                <l>5.0</l>
+                <t>3.0</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Charger dan Kabel USB-C</description>
+            <ID>PCL002</ID>
+            <itemType>Electronics</itemType>
+            <status>REGISTERED</status>
+            <weight>0.2</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>30.0</p>
+                <l>25.0</l>
+                <t>2.0</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Traditional Indonesian Batik Shirt</description>
+            <ID>PCL003</ID>
+            <itemType>Clothing</itemType>
+            <status>REGISTERED</status>
+            <weight>0.3</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>20.0</p>
+                <l>15.0</l>
+                <t>10.0</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Indonesian Coffee Beans (1kg)</description>
+            <ID>PCL004</ID>
+            <itemType>Food</itemType>
+            <status>REGISTERED</status>
+            <weight>1.0</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>35.0</p>
+                <l>25.0</l>
+                <t>3.0</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Laptop ASUS VivoBook 14</description>
+            <ID>PCL005</ID>
+            <itemType>Electronics</itemType>
+            <status>REGISTERED</status>
+            <weight>2.1</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>20.0</p>
+                <l>18.0</l>
+                <t>8.0</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Wireless Bluetooth Headphones</description>
+            <ID>PCL0006</ID>
+            <itemType>Electronics</itemType>
+            <status>REGISTERED</status>
+            <weight>0.3</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>25.0</p>
+                <l>20.0</l>
+                <t>15.0</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Indonesian Instant Noodles (12 pack)</description>
+            <ID>PCL0008</ID>
+            <itemType>Food</itemType>
+            <status>REGISTERED</status>
+            <weight>2.5</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>25.0</p>
+                <l>20.0</l>
+                <t>3.0</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Handmade Wooden Photo Frame</description>
+            <ID>PCL0009</ID>
+            <itemType>Home Decor</itemType>
+            <status>REGISTERED</status>
+            <weight>0.8</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>15.0</p>
+                <l>8.0</l>
+                <t>2.5</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Power Bank 20000mAh</description>
+            <ID>PCL0010</ID>
+            <itemType>Electronics</itemType>
+            <status>REGISTERED</status>
+            <weight>0.6</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>28.0</p>
+                <l>20.0</l>
+                <t>1.5</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Women's Cotton T-Shirt</description>
+            <ID>PCL0011</ID>
+            <itemType>Clothing</itemType>
+            <status>REGISTERED</status>
+            <weight>0.2</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>13.0</p>
+                <l>8.0</l>
+                <t>4.0</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Gaming Mouse Logitech G502</description>
+            <ID>PCL0013</ID>
+            <itemType>Electronics</itemType>
+            <status>REGISTERED</status>
+            <weight>0.3</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>25.0</p>
+                <l>7.0</l>
+                <t>7.0</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Stainless Steel Water Bottle</description>
+            <ID>PCL0012</ID>
+            <itemType>Sports &amp; Outdoor</itemType>
+            <status>REGISTERED</status>
+            <weight>0.4</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>30.0</p>
+                <l>25.0</l>
+                <t>2.0</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Traditional Indonesian Batik Shirt</description>
+            <ID>PCL0003</ID>
+            <itemType>Clothing</itemType>
+            <status>REGISTERED</status>
+            <weight>0.3</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>20.0</p>
+                <l>15.0</l>
+                <t>10.0</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Indonesian Coffee Beans (1kg)</description>
+            <ID>PCL0004</ID>
+            <itemType>Food</itemType>
+            <status>REGISTERED</status>
+            <weight>1.0</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>35.0</p>
+                <l>25.0</l>
+                <t>3.0</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Laptop ASUS VivoBook 14</description>
+            <ID>PCL0005</ID>
+            <itemType>Electronics</itemType>
+            <status>REGISTERED</status>
+            <weight>2.1</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>15.5</p>
+                <l>7.5</l>
+                <t>0.8</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Smartphone Samsung Galaxy S23</description>
+            <ID>PCL0001</ID>
+            <itemType>Electronics</itemType>
+            <status>REGISTERED</status>
+            <weight>0.5</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>10.0</p>
+                <l>5.0</l>
+                <t>3.0</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Charger dan Kabel USB-C</description>
+            <ID>PCL0002</ID>
+            <itemType>Electronics</itemType>
+            <status>REGISTERED</status>
+            <weight>0.2</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>33.0</p>
+                <l>20.0</l>
+                <t>12.0</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Men's Running Shoes Nike Air Max</description>
+            <ID>PCL0007</ID>
+            <itemType>Footwear</itemType>
+            <status>UNREGISTERED</status>
+            <weight>1.2</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>12.0</p>
+                <l>8.0</l>
+                <t>3.0</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>Indonesian Spice Mix Rendang</description>
+            <ID>PCL0014</ID>
+            <itemType>Food</itemType>
+            <status>REGISTERED</status>
+            <weight>0.15</weight>
+        </parcel>
+        <parcel>
+            <dimension>
+                <p>45.0</p>
+                <l>15.0</l>
+                <t>8.0</t>
+                <unit>cm</unit>
+            </dimension>
+            <description>LED Desk Lamp with USB Charging</description>
+            <ID>PCL0015</ID>
+            <itemType>Home &amp; Office</itemType>
+            <status>REGISTERED</status>
+            <weight>1.5</weight>
+        </parcel>
+    </items>
 </list-wrapper>
