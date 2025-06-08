@@ -38,6 +38,25 @@ public class CameraService {
             webcam = Webcam.getDefault();
             if (webcam != null) {
                 webcam.setViewSize(WebcamResolution.VGA.getSize()); // 640x480
+                
+                // Remove the problematic code and use this alternative approach
+                try {
+                    // Try to get driver controller
+                    Object controller = webcam.getDriver().getClass()
+                        .getMethod("getImageAcquisitionControl")
+                        .invoke(webcam.getDriver());
+                    
+                    if (controller != null) {
+                        // Try to access focus control if available
+                        controller.getClass()
+                            .getMethod("setFocus", int.class)
+                            .invoke(controller, 0); // 0 = auto-focus
+                        System.out.println("Set auto-focus via driver controller");
+                    }
+                } catch (Exception e) {
+                    // Just continue without autofocus
+                    System.out.println("Autofocus not available: " + e.getMessage());
+                }
             }
         } catch (Exception e) {
             System.err.println("Failed to initialize webcam: " + e.getMessage());
@@ -63,22 +82,24 @@ public class CameraService {
                             BufferedImage bufferedImage = webcam.getImage();
                             
                             if (bufferedImage != null) {
+                                // Process barcode on background thread for better performance
+                                String barcode = decodeBarcode(bufferedImage);
+                                
                                 // Convert BufferedImage to JavaFX Image
                                 Image fxImage = convertToFXImage(bufferedImage);
                                 
+                                // Only update UI on JavaFX thread
                                 Platform.runLater(() -> {
                                     imageView.setImage(fxImage);
                                     
-                                    // Try to decode barcode
-                                    String barcode = decodeBarcode(bufferedImage);
+                                    // Handle barcode if found
                                     if (barcode != null && barcodeCallback != null) {
                                         barcodeCallback.accept(barcode);
                                     }
                                 });
                             }
                             
-                            Thread.sleep(66); // ~15 FPS for better scanning
-                            
+                            Thread.sleep(66); // ~15 FPS
                         } catch (Exception e) {
                             System.err.println("Camera frame error: " + e.getMessage());
                         }
@@ -165,10 +186,10 @@ public class CameraService {
             }
             
         } catch (NotFoundException e) {
-            // No barcode found in this frame - expected
+            // Normal - no barcode in this frame
         } catch (Exception e) {
-            // Log other errors to understand what's happening
-            System.err.println("Barcode decoding error: " + e.getClass().getSimpleName() + ": " + e.getMessage());
+            System.err.println("Barcode detection error: " + e.getMessage());
+            e.printStackTrace(); // Add stack trace for debugging
         }
         
         return null;
