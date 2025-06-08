@@ -8,7 +8,10 @@
             xmlns:fx="http://javafx.com/fxml/1" 
             fx:controller="com.owca.logistics.controller.AdminDashboardController"
             styleClass="dashboard-container">
-            
+
+    <top>
+        <fx:include source="components/TopbarComponent.fxml" fx:id="topbar"/>
+    </top> 
    
    <left>
         <HBox>
