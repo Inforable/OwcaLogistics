@@ -95,7 +95,7 @@
   "type" : "INTERNATIONAL",
   "status" : "SHIPMENT_PROCESSING",
   "createdDate" : "2025-06-06T08:30:00",
-  "latestUpdatedDate" : "2025-06-08T13:11:16.418044431",
+  "latestUpdatedDate" : "2025-06-08T13:19:13.021489326",
   "log" : [ {
     "timestamp" : "2025-06-06T08:30:00",
     "status" : "SHIPMENT_PENDING",
@@ -423,7 +423,7 @@
   "type" : "INTERNATIONAL",
   "status" : "SHIPMENT_FAILED",
   "createdDate" : "2025-01-14T16:20:00",
-  "latestUpdatedDate" : "2025-06-08T13:11:16.427250876",
+  "latestUpdatedDate" : "2025-06-08T13:19:13.02482423",
   "log" : [ {
     "timestamp" : "2025-01-14T16:20:00",
     "status" : "SHIPMENT_PENDING",
@@ -885,7 +885,7 @@
   "type" : "INTERNATIONAL",
   "status" : "SHIPMENT_PENDING",
   "createdDate" : "2025-06-07T16:47:37.5714132",
-  "latestUpdatedDate" : "2025-06-08T13:11:16.429029028",
+  "latestUpdatedDate" : "2025-06-08T13:19:13.026438816",
   "log" : [ {
     "timestamp" : "2025-06-07T16:47:37.5714132",
     "status" : "SHIPMENT_PENDING",

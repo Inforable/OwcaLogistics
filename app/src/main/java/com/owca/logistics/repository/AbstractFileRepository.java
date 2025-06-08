@@ -191,4 +191,17 @@ public abstract class AbstractFileRepository<T, ID> implements IRepository<T, ID
         saveDataToFile();
         hasUnsavedChanges = false;
     }
+
+    @Override
+    public void clearCache() {
+        lock.writeLock().lock();
+        try {
+            if (this.entitiesCache != null) {
+                this.entitiesCache.clear();
+            }
+            this.hasUnsavedChanges = true; 
+        } finally {
+            lock.writeLock().unlock();
+        }
+    }
 }

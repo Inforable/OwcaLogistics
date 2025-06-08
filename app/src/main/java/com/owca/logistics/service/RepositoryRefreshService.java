@@ -184,7 +184,6 @@ public class RepositoryRefreshService {
             List<User> currentUserData = ServiceRegistry.getUserRepository().findAll();
             List<Shipment> currentShipmentData = ServiceRegistry.getShipmentRepository().findAll();
             List<Parcel> currentParcelData = ServiceRegistry.getParcelRepository().findAll();
-            System.out.println("   Current data in memory: " + currentUserData.size() + " users, " + currentShipmentData.size() + " shipments.");
 
             // 2. Dapatkan path data store
             String dataStorePath = ServiceRegistry.getSettingsRepository().getSettings().getDataStorePath();
@@ -213,13 +212,14 @@ public class RepositoryRefreshService {
             IShipmentRepository newShipmentRepo = new ShipmentRepository(shipmentPath, shipmentAdapter);
             IParcelRepository newParcelRepo = new ParcelRepository(parcelPath, parcelAdapter);
 
-            // 5. TIMPA cache repository baru dengan data dari memori.
-            // Method save() akan menangani penambahan ke cache dan menandai adanya perubahan.
+            newUserRepo.clearCache();
+            newShipmentRepo.clearCache();
+            newParcelRepo.clearCache();
+
             currentUserData.forEach(newUserRepo::save);
             currentShipmentData.forEach(newShipmentRepo::save);
             currentParcelData.forEach(newParcelRepo::save);
-            System.out.println("   New repository cache populated with current in-memory data.");
-            
+
             // 6. Gantikan repository di ServiceRegistry
             ServiceRegistry.setUserRepository(newUserRepo);
             ServiceRegistry.setShipmentRepository(newShipmentRepo);
@@ -235,10 +235,8 @@ public class RepositoryRefreshService {
             IShipmentService newShipmentService = new ShipmentService(newShipmentRepo, newParcelService, newUserRepo, newAuthService, newCourierService);
             ServiceRegistry.setShipmentService(newShipmentService);
 
-            System.out.println("✅ Repository reconfiguration complete. App is now set to save to " + newFormat + " format.");
-
         } catch (Exception e) {
-            System.err.println("❌ Failed to reconfigure repositories for new format: " + e.getMessage());
+            System.err.println("Failed to reconfigure repositories for new format: " + e.getMessage());
             e.printStackTrace();
         }
     }

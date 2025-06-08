@@ -1,14 +1,4 @@
 [ {
-  "userId" : "CR0010",
-  "fullname" : "YAHHH",
-  "role" : "COURIER",
-  "lastLogin" : null,
-  "isActive" : true,
-  "gender" : "MALE",
-  "birthDate" : "2005-06-12",
-  "profilPicPath" : null,
-  "userConcreteType" : "courier"
-}, {
   "userId" : "CR0008",
   "fullname" : "ANJ",
   "role" : "COURIER",
@@ -92,7 +82,7 @@
   "userId" : "admin001",
   "fullname" : "Administrator OWCA",
   "role" : "ADMIN",
-  "lastLogin" : "2025-06-08T13:11:24.231203672",
+  "lastLogin" : "2025-06-08T13:06:48.204348166",
   "isActive" : true,
   "username" : "admin",
   "password" : "admin123",
