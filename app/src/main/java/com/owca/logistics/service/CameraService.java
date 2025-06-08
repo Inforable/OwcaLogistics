@@ -11,9 +11,15 @@ import com.github.sarxos.webcam.Webcam;
 import com.github.sarxos.webcam.WebcamResolution;
 import com.google.zxing.*;
 import com.google.zxing.common.HybridBinarizer;
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.DecodeHintType;
+import com.google.zxing.NotFoundException;
 
 import java.awt.Dimension;
 import java.awt.image.BufferedImage;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Consumer;
 
 public class CameraService {
@@ -71,7 +77,7 @@ public class CameraService {
                                 });
                             }
                             
-                            Thread.sleep(200); // 5 FPS to reduce CPU usage
+                            Thread.sleep(66); // ~15 FPS for better scanning
                             
                         } catch (Exception e) {
                             System.err.println("Camera frame error: " + e.getMessage());
@@ -134,23 +140,35 @@ public class CameraService {
     
     private String decodeBarcode(BufferedImage image) {
         try {
-            // Create luminance source from BufferedImage
             LuminanceSource source = new BufferedImageLuminanceSource(image);
             BinaryBitmap bitmap = new BinaryBitmap(new HybridBinarizer(source));
             
-            // Try to decode multiple barcode formats
+            // Add hints to improve detection - THIS IS CRUCIAL
+            Map<DecodeHintType, Object> hints = new HashMap<>();
+            hints.put(DecodeHintType.POSSIBLE_FORMATS, 
+                    Collections.singletonList(BarcodeFormat.EAN_13));
+            hints.put(DecodeHintType.TRY_HARDER, Boolean.TRUE);
+            
+            // Use the hints with reader
             MultiFormatReader reader = new MultiFormatReader();
-            Result result = reader.decode(bitmap);
+            Result result = reader.decode(bitmap, hints);
             
             String barcodeText = result.getText();
             
-            // Validate if it's EAN-13 format
+            // Debug logging
+            System.out.println("Potential barcode detected: " + barcodeText);
+            
+            // Validate EAN-13 format
             if (barcodeText != null && barcodeText.matches("\\d{13}")) {
+                System.out.println("✅ Valid EAN-13 barcode found: " + barcodeText);
                 return barcodeText;
             }
             
+        } catch (NotFoundException e) {
+            // No barcode found in this frame - expected
         } catch (Exception e) {
-            // No barcode found or decoding failed
+            // Log other errors to understand what's happening
+            System.err.println("Barcode decoding error: " + e.getClass().getSimpleName() + ": " + e.getMessage());
         }
         
         return null;
