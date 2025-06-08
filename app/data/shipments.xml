@@ -1,0 +1,882 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<list-wrapper>
+    <items>
+        <shipment>
+            <shipmentID>SHP0003</shipmentID>
+            <noResi>SPX06062500001</noResi>
+            <destAddress>1234</destAddress>
+            <type>DOMESTIC</type>
+            <status>SHIPMENT_PENDING</status>
+            <createdDate>2025-06-06T11:29:33.920258794</createdDate>
+            <latestUpdatedDate>2025-06-06T20:07:09.790576916</latestUpdatedDate>
+            <sender>123400</sender>
+            <senderTelephone>123412341234</senderTelephone>
+            <receiver>1234</receiver>
+            <receiverTelephone>123412341234</receiverTelephone>
+            <shipmentConcreteType>domestic</shipmentConcreteType>
+            <log>
+                <shipmentLog>
+                    <timestamp>2025-06-06T11:29:33.920291529</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Pengiriman dibuat dan menunggu konfirmasi.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-06T20:07:09.790529737</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+            </log>
+        </shipment>
+        <shipment>
+            <shipmentID>SHP0004</shipmentID>
+            <noResi>SPX03062500002</noResi>
+            <destAddress>Komplek Perumahan Green Valley Blok C No. 15, Medan, Sumatera Utara 20371</destAddress>
+            <type>DOMESTIC</type>
+            <status>SHIPMENT_ARRIVED</status>
+            <createdDate>2025-06-03T08:00</createdDate>
+            <latestUpdatedDate>2025-06-05T11:30</latestUpdatedDate>
+            <sender>Book Heaven Store</sender>
+            <senderTelephone>061-12345678</senderTelephone>
+            <receiver>Maya Sari</receiver>
+            <receiverTelephone>082123456789</receiverTelephone>
+            <assignedCourierId>CR0004</assignedCourierId>
+            <shipmentConcreteType>domestic</shipmentConcreteType>
+            <itemList>
+                <parcel>
+                    <ID>PCL0014</ID>
+                    <description>Collection of 5 Programming Books (Java, Python, JavaScript)</description>
+                    <weight>2.8</weight>
+                </parcel>
+            </itemList>
+            <log>
+                <shipmentLog>
+                    <timestamp>2025-06-03T08:00</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Pengiriman dibuat dan menunggu konfirmasi.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-03T10:15</timestamp>
+                    <status>SHIPMENT_PROCESSING</status>
+                    <message>Pengiriman sedang diproses di gudang.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-03T14:30</timestamp>
+                    <status>SHIPMENT_AWAITING_COURIER</status>
+                    <message>Paket siap untuk diambil kurir.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-04T07:45</timestamp>
+                    <status>SHIPMENT_SHIPPED</status>
+                    <message>Paket telah dikirim oleh kurir.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-05T11:30</timestamp>
+                    <status>SHIPMENT_ARRIVED</status>
+                    <message>Paket telah sampai di tujuan dan diterima oleh penerima.</message>
+                </shipmentLog>
+            </log>
+        </shipment>
+        <shipment>
+            <shipmentID>SHP0005</shipmentID>
+            <noResi>SPX06062500003</noResi>
+            <destAddress>789 Orchard Road, Singapore 238840, Singapore</destAddress>
+            <type>INTERNATIONAL</type>
+            <status>SHIPMENT_PROCESSING</status>
+            <createdDate>2025-06-06T08:30</createdDate>
+            <latestUpdatedDate>2025-06-08T13:06:39.581527887</latestUpdatedDate>
+            <sender>Indonesian Craft House</sender>
+            <senderTelephone>0274-987654</senderTelephone>
+            <receiver>Lim Wei Ming</receiver>
+            <receiverTelephone>+65-9876-5432</receiverTelephone>
+            <shipmentConcreteType>international</shipmentConcreteType>
+            <itemList>
+                <parcel>
+                    <ID>PCL0015</ID>
+                    <description>Premium Batik Silk Scarf Handmade</description>
+                    <weight>0.4</weight>
+                </parcel>
+                <parcel>
+                    <ID>PCL0016</ID>
+                    <description>Traditional Indonesian Wood Carving Art</description>
+                    <weight>1.5</weight>
+                </parcel>
+            </itemList>
+            <log>
+                <shipmentLog>
+                    <timestamp>2025-06-06T08:30</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Pengiriman dibuat dan menunggu konfirmasi.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-06T16:20</timestamp>
+                    <status>SHIPMENT_PROCESSING</status>
+                    <message>Dokumen bea cukai sedang diproses.</message>
+                </shipmentLog>
+            </log>
+            <customsData>
+                <taxCode>6214.20.00</taxCode>
+                <taxDocPath>customs_documents/SHP0005_customs.pdf</taxDocPath>
+            </customsData>
+        </shipment>
+        <shipment>
+            <shipmentID>SHP0008</shipmentID>
+            <noResi>SPX06062500004</noResi>
+            <destAddress>1234</destAddress>
+            <type>DOMESTIC</type>
+            <status>SHIPMENT_PENDING</status>
+            <createdDate>2025-06-06T22:51:16.898216788</createdDate>
+            <latestUpdatedDate>2025-06-06T22:51:52.801338814</latestUpdatedDate>
+            <sender>kontol</sender>
+            <senderTelephone>123412341234</senderTelephone>
+            <receiver>tolkon</receiver>
+            <receiverTelephone>432141324213</receiverTelephone>
+            <shipmentConcreteType>domestic</shipmentConcreteType>
+            <log>
+                <shipmentLog>
+                    <timestamp>2025-06-06T22:51:16.898240343</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Pengiriman dibuat dan menunggu konfirmasi.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-06T22:51:52.801324026</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+            </log>
+        </shipment>
+        <shipment>
+            <shipmentID>SHP0009</shipmentID>
+            <noResi>SPX06062500005</noResi>
+            <destAddress>4123</destAddress>
+            <type>DOMESTIC</type>
+            <status>SHIPMENT_PENDING</status>
+            <createdDate>2025-06-06T22:53:31.564722700</createdDate>
+            <latestUpdatedDate>2025-06-06T22:53:31.564732428</latestUpdatedDate>
+            <sender>asdasdas</sender>
+            <senderTelephone>12341234213</senderTelephone>
+            <receiver>asdasdsa</receiver>
+            <receiverTelephone>123421343241</receiverTelephone>
+            <shipmentConcreteType>domestic</shipmentConcreteType>
+            <log>
+                <shipmentLog>
+                    <timestamp>2025-06-06T22:53:31.564731106</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Pengiriman dibuat dan menunggu konfirmasi.</message>
+                </shipmentLog>
+            </log>
+        </shipment>
+        <shipment>
+            <shipmentID>SHP0011</shipmentID>
+            <noResi>SPX06062500007</noResi>
+            <destAddress>1234</destAddress>
+            <type>DOMESTIC</type>
+            <status>SHIPMENT_PENDING</status>
+            <createdDate>2025-06-06T23:11:32.608851060</createdDate>
+            <latestUpdatedDate>2025-06-06T23:12:12.864465450</latestUpdatedDate>
+            <sender>AOIWHDOIASHDSA</sender>
+            <senderTelephone>12341234312</senderTelephone>
+            <receiver>ASODHAOSI</receiver>
+            <receiverTelephone>13243212312</receiverTelephone>
+            <shipmentConcreteType>domestic</shipmentConcreteType>
+            <itemList>
+                <parcel>
+                    <ID>PCL0011</ID>
+                    <description>Women's Cotton T-Shirt</description>
+                    <weight>0.2</weight>
+                    <dimension>
+                        <length>28.0</length>
+                        <width>20.0</width>
+                        <height>1.5</height>
+                    </dimension>
+                </parcel>
+                <parcel>
+                    <ID>PCL0009</ID>
+                    <description>Handmade Wooden Photo Frame</description>
+                    <weight>0.8</weight>
+                    <dimension>
+                        <length>25.0</length>
+                        <width>20.0</width>
+                        <height>3.0</height>
+                    </dimension>
+                </parcel>
+            </itemList>
+            <log>
+                <shipmentLog>
+                    <timestamp>2025-06-06T23:11:32.608877831</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Pengiriman dibuat dan menunggu konfirmasi.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-06T23:12:12.864442887</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+            </log>
+        </shipment>
+        <shipment>
+            <shipmentID>SHP0012</shipmentID>
+            <noResi>SPX06062500008</noResi>
+            <destAddress>Jl. Pahlawan No. 67, Denpasar, Bali 80239</destAddress>
+            <type>DOMESTIC</type>
+            <status>SHIPMENT_ARRIVED</status>
+            <createdDate>2025-06-06T07:15</createdDate>
+            <latestUpdatedDate>2025-06-07T00:36:41.143709933</latestUpdatedDate>
+            <sender>Pharmacy Plus</sender>
+            <senderTelephone>0361-123456</senderTelephone>
+            <receiver>Kadek Suartana</receiver>
+            <receiverTelephone>081339876543</receiverTelephone>
+            <assignedCourierId>CR0002</assignedCourierId>
+            <shipmentConcreteType>domestic</shipmentConcreteType>
+            <itemList>
+                <parcel>
+                    <ID>PCL0017</ID>
+                    <description>Vitamin D3 1000 IU Soft Capsules (60 pcs)</description>
+                    <weight>0.6</weight>
+                </parcel>
+            </itemList>
+            <log>
+                <shipmentLog>
+                    <timestamp>2025-06-06T07:15</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Pengiriman dibuat dan menunggu konfirmasi.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-06T09:30</timestamp>
+                    <status>SHIPMENT_PROCESSING</status>
+                    <message>Pengiriman sedang diproses di gudang.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-06T11:00</timestamp>
+                    <status>SHIPMENT_AWAITING_COURIER</status>
+                    <message>Paket siap untuk diambil kurir.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-06T13:45</timestamp>
+                    <status>SHIPMENT_SHIPPED</status>
+                    <message>Paket telah dikirim oleh kurir.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T00:36:41.143679205</timestamp>
+                    <status>SHIPMENT_ARRIVED</status>
+                    <message>Status updated by courier</message>
+                </shipmentLog>
+            </log>
+        </shipment>
+        <shipment>
+            <shipmentID>SHP0014</shipmentID>
+            <noResi>SPX06062500010</noResi>
+            <destAddress>1234</destAddress>
+            <type>DOMESTIC</type>
+            <status>SHIPMENT_PENDING</status>
+            <createdDate>2025-06-06T14:35:39.888719612</createdDate>
+            <latestUpdatedDate>2025-06-07T09:59:41.287971200</latestUpdatedDate>
+            <sender>puki</sender>
+            <senderTelephone>413241324132</senderTelephone>
+            <receiver>kima</receiver>
+            <receiverTelephone>412343214132</receiverTelephone>
+            <shipmentConcreteType>domestic</shipmentConcreteType>
+            <log>
+                <shipmentLog>
+                    <timestamp>2025-06-06T14:35:39.888793149</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Pengiriman dibuat dan menunggu konfirmasi.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-06T21:12:15.890090211</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T00:17:30.180197822</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T09:59:41.286967100</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+            </log>
+        </shipment>
+        <shipment>
+            <shipmentID>SHP0001</shipmentID>
+            <noResi>SPX15012500011</noResi>
+            <destAddress>Jl. Sudirman No. 123, Jakarta Pusat, DKI Jakarta 10270</destAddress>
+            <type>DOMESTIC</type>
+            <status>SHIPMENT_ARRIVED</status>
+            <createdDate>2025-01-15T09:30</createdDate>
+            <latestUpdatedDate>2025-06-07T12:26:12.078840</latestUpdatedDate>
+            <sender>Ahmad Wijaya</sender>
+            <senderTelephone>081234567890</senderTelephone>
+            <receiver>Siti Nurhaliza</receiver>
+            <receiverTelephone>087654321098</receiverTelephone>
+            <assignedCourierId>CR0001</assignedCourierId>
+            <shipmentConcreteType>domestic</shipmentConcreteType>
+            <itemList>
+                <parcel>
+                    <ID>PCL0001</ID>
+                    <description>Smartphone Samsung Galaxy S23</description>
+                    <weight>0.5</weight>
+                </parcel>
+                <parcel>
+                    <ID>PCL0002</ID>
+                    <description>Charger dan Kabel USB-C</description>
+                    <weight>0.2</weight>
+                </parcel>
+            </itemList>
+            <log>
+                <shipmentLog>
+                    <timestamp>2025-01-15T09:30</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Pengiriman dibuat dan menunggu konfirmasi.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-01-15T11:45</timestamp>
+                    <status>SHIPMENT_PROCESSING</status>
+                    <message>Pengiriman sedang diproses di gudang.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-01-16T08:15</timestamp>
+                    <status>SHIPMENT_AWAITING_COURIER</status>
+                    <message>Paket siap untuk diambil kurir.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-01-16T14:20</timestamp>
+                    <status>SHIPMENT_SHIPPED</status>
+                    <message>Paket telah dikirim oleh kurir.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T12:26:12.078840</timestamp>
+                    <status>SHIPMENT_ARRIVED</status>
+                    <message>Status updated by courier</message>
+                </shipmentLog>
+            </log>
+        </shipment>
+        <shipment>
+            <shipmentID>SHP0016</shipmentID>
+            <noResi>SPX14012500012</noResi>
+            <destAddress>123 Main Street, New York, NY 10001, United States</destAddress>
+            <type>INTERNATIONAL</type>
+            <status>SHIPMENT_FAILED</status>
+            <createdDate>2025-01-14T16:20</createdDate>
+            <latestUpdatedDate>2025-06-08T13:06:39.592276747</latestUpdatedDate>
+            <sender>Budi Santoso</sender>
+            <senderTelephone>082123456789</senderTelephone>
+            <receiver>John Smith</receiver>
+            <receiverTelephone>+1-555-0123</receiverTelephone>
+            <assignedCourierId>CR0001</assignedCourierId>
+            <shipmentConcreteType>international</shipmentConcreteType>
+            <itemList>
+                <parcel>
+                    <ID>PCL0004</ID>
+                    <description>Indonesian Coffee Beans (1kg)</description>
+                    <weight>1.0</weight>
+                    <dimension>
+                        <length>20.0</length>
+                        <width>15.0</width>
+                        <height>10.0</height>
+                    </dimension>
+                </parcel>
+                <parcel>
+                    <ID>PCL0003</ID>
+                    <description>Traditional Indonesian Batik Shirt</description>
+                    <weight>0.3</weight>
+                    <dimension>
+                        <length>30.0</length>
+                        <width>25.0</width>
+                        <height>2.0</height>
+                    </dimension>
+                </parcel>
+            </itemList>
+            <log>
+                <shipmentLog>
+                    <timestamp>2025-01-14T16:20</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Pengiriman dibuat dan menunggu konfirmasi.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-01-15T10:30</timestamp>
+                    <status>SHIPMENT_PROCESSING</status>
+                    <message>Dokumen bea cukai sedang diproses.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T00:12:23.401906173</timestamp>
+                    <status>SHIPMENT_PROCESSING</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T00:18:01.997840794</timestamp>
+                    <status>SHIPMENT_PROCESSING</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T09:54:27.810066600</timestamp>
+                    <status>SHIPMENT_SHIPPED</status>
+                    <message>Status updated by courier</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T09:54:30.594743100</timestamp>
+                    <status>SHIPMENT_FAILED</status>
+                    <message>Status updated by courier</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T10:00:05.019609500</timestamp>
+                    <status>SHIPMENT_FAILED</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T10:00:14.430498600</timestamp>
+                    <status>SHIPMENT_FAILED</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T10:00:32.521879</timestamp>
+                    <status>SHIPMENT_FAILED</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T10:06:11.010879300</timestamp>
+                    <status>SHIPMENT_AWAITING_COURIER</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T12:36:19.201475900</timestamp>
+                    <status>SHIPMENT_FAILED</status>
+                    <message>Courier deactivated</message>
+                </shipmentLog>
+            </log>
+            <customsData>
+                <taxCode>6205.20.00</taxCode>
+                <taxDocPath>customs_documents/SHP0016_customs.pdf</taxDocPath>
+            </customsData>
+        </shipment>
+        <shipment>
+            <shipmentID>SHP0006</shipmentID>
+            <noResi>SPX02062500013</noResi>
+            <destAddress>Incomplete Address, Makassar</destAddress>
+            <type>DOMESTIC</type>
+            <status>SHIPMENT_SHIPPED</status>
+            <createdDate>2025-06-02T15:45</createdDate>
+            <latestUpdatedDate>2025-06-07T13:33:30.506629</latestUpdatedDate>
+            <sender>Sports Equipment Store</sender>
+            <senderTelephone>0411-987654</senderTelephone>
+            <receiver>Unknown Customer</receiver>
+            <receiverTelephone>081234567890</receiverTelephone>
+            <assignedCourierId>CR0002</assignedCourierId>
+            <shipmentConcreteType>domestic</shipmentConcreteType>
+            <log>
+                <shipmentLog>
+                    <timestamp>2025-06-02T15:45</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Pengiriman dibuat dan menunggu konfirmasi.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-03T08:15</timestamp>
+                    <status>SHIPMENT_PROCESSING</status>
+                    <message>Pengiriman sedang diproses di gudang.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-03T14:30</timestamp>
+                    <status>SHIPMENT_AWAITING_COURIER</status>
+                    <message>Paket siap untuk diambil kurir.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-03T16:00</timestamp>
+                    <status>SHIPMENT_SHIPPED</status>
+                    <message>Paket telah dikirim oleh kurir.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-04T09:20</timestamp>
+                    <status>SHIPMENT_FAILED</status>
+                    <message>Pengiriman gagal karena alamat tidak lengkap.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T13:32:09.880620800</timestamp>
+                    <status>SHIPMENT_AWAITING_COURIER</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T13:33:30.506629</timestamp>
+                    <status>SHIPMENT_SHIPPED</status>
+                    <message>Status updated by courier</message>
+                </shipmentLog>
+            </log>
+        </shipment>
+        <shipment>
+            <shipmentID>SHP0015</shipmentID>
+            <noResi>SPX07062500014</noResi>
+            <destAddress>JJJJ</destAddress>
+            <type>DOMESTIC</type>
+            <status>SHIPMENT_SHIPPED</status>
+            <createdDate>2025-06-07T00:08:21.843073556</createdDate>
+            <latestUpdatedDate>2025-06-07T13:33:37.506212400</latestUpdatedDate>
+            <sender>JJJ</sender>
+            <senderTelephone>08323232332</senderTelephone>
+            <receiver>JJJJ</receiver>
+            <receiverTelephone>08123232323</receiverTelephone>
+            <assignedCourierId>CR0002</assignedCourierId>
+            <shipmentConcreteType>domestic</shipmentConcreteType>
+            <itemList>
+                <parcel>
+                    <ID>PCL0014</ID>
+                    <description>Indonesian Spice Mix Rendang</description>
+                    <weight>0.15</weight>
+                    <dimension>
+                        <length>12.0</length>
+                        <width>8.0</width>
+                        <height>3.0</height>
+                    </dimension>
+                </parcel>
+                <parcel>
+                    <ID>PCL0015</ID>
+                    <description>LED Desk Lamp with USB Charging</description>
+                    <weight>1.5</weight>
+                    <dimension>
+                        <length>45.0</length>
+                        <width>15.0</width>
+                        <height>8.0</height>
+                    </dimension>
+                </parcel>
+                <parcel>
+                    <ID>PCL0007</ID>
+                    <description>Men's Running Shoes Nike Air Max</description>
+                    <weight>1.2</weight>
+                    <dimension>
+                        <length>33.0</length>
+                        <width>20.0</width>
+                        <height>12.0</height>
+                    </dimension>
+                </parcel>
+            </itemList>
+            <log>
+                <shipmentLog>
+                    <timestamp>2025-06-07T00:08:21.843109744</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Pengiriman dibuat dan menunggu konfirmasi.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T09:59:50.052093100</timestamp>
+                    <status>SHIPMENT_AWAITING_COURIER</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T13:31:42.067886600</timestamp>
+                    <status>SHIPMENT_AWAITING_COURIER</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T13:32:21.476207400</timestamp>
+                    <status>SHIPMENT_AWAITING_COURIER</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T13:33:37.506212400</timestamp>
+                    <status>SHIPMENT_SHIPPED</status>
+                    <message>Status updated by courier</message>
+                </shipmentLog>
+            </log>
+        </shipment>
+        <shipment>
+            <shipmentID>SHP0002</shipmentID>
+            <noResi>SPX06062500015</noResi>
+            <destAddress>4231</destAddress>
+            <type>DOMESTIC</type>
+            <status>SHIPMENT_SHIPPED</status>
+            <createdDate>2025-06-06T14:39:45.388710834</createdDate>
+            <latestUpdatedDate>2025-06-07T13:33:41.287166900</latestUpdatedDate>
+            <sender>4231</sender>
+            <senderTelephone>123412341234</senderTelephone>
+            <receiver>4321</receiver>
+            <receiverTelephone>123412341234</receiverTelephone>
+            <assignedCourierId>CR0002</assignedCourierId>
+            <shipmentConcreteType>domestic</shipmentConcreteType>
+            <log>
+                <shipmentLog>
+                    <timestamp>2025-06-06T14:39:45.388773297</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Pengiriman dibuat dan menunggu konfirmasi.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T11:07:31.792733300</timestamp>
+                    <status>SHIPMENT_AWAITING_COURIER</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T11:27:24.492184300</timestamp>
+                    <status>SHIPMENT_FAILED</status>
+                    <message>Courier deactivated</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T11:27:50.382673800</timestamp>
+                    <status>SHIPMENT_AWAITING_COURIER</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T13:31:59.143110200</timestamp>
+                    <status>SHIPMENT_AWAITING_COURIER</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T13:32:43.137726</timestamp>
+                    <status>SHIPMENT_AWAITING_COURIER</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T13:33:41.287166900</timestamp>
+                    <status>SHIPMENT_SHIPPED</status>
+                    <message>Status updated by courier</message>
+                </shipmentLog>
+            </log>
+        </shipment>
+        <shipment>
+            <shipmentID>SHP0007</shipmentID>
+            <noResi>SPX06062500016</noResi>
+            <destAddress>1234</destAddress>
+            <type>DOMESTIC</type>
+            <status>SHIPMENT_PENDING</status>
+            <createdDate>2025-06-06T22:50:29.368929386</createdDate>
+            <latestUpdatedDate>2025-06-07T13:35:31.065933600</latestUpdatedDate>
+            <sender>tes</sender>
+            <senderTelephone>123412341234</senderTelephone>
+            <receiver>tis</receiver>
+            <receiverTelephone>431243214321</receiverTelephone>
+            <assignedCourierId>CR0002</assignedCourierId>
+            <shipmentConcreteType>domestic</shipmentConcreteType>
+            <log>
+                <shipmentLog>
+                    <timestamp>2025-06-06T22:50:29.368994069</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Pengiriman dibuat dan menunggu konfirmasi.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T13:35:31.065933600</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+            </log>
+        </shipment>
+        <shipment>
+            <shipmentID>SHP0013</shipmentID>
+            <noResi>SPX07062500009</noResi>
+            <destAddress>NJAY</destAddress>
+            <type>DOMESTIC</type>
+            <status>SHIPMENT_FAILED</status>
+            <createdDate>2025-06-07T00:00:11.711820836</createdDate>
+            <latestUpdatedDate>2025-06-07T15:40:54.466377700</latestUpdatedDate>
+            <sender>ASDKAJSKDA</sender>
+            <senderTelephone>08123812332</senderTelephone>
+            <receiver>aNJAY</receiver>
+            <receiverTelephone>091212983123</receiverTelephone>
+            <assignedCourierId>CR0002</assignedCourierId>
+            <shipmentConcreteType>domestic</shipmentConcreteType>
+            <itemList>
+                <parcel>
+                    <ID>PCL0008</ID>
+                    <description>Indonesian Instant Noodles (12 pack)</description>
+                    <weight>2.5</weight>
+                    <dimension>
+                        <length>25.0</length>
+                        <width>20.0</width>
+                        <height>15.0</height>
+                    </dimension>
+                </parcel>
+                <parcel>
+                    <ID>PCL0015</ID>
+                    <description>LED Desk Lamp with USB Charging</description>
+                    <weight>1.5</weight>
+                    <dimension>
+                        <length>45.0</length>
+                        <width>15.0</width>
+                        <height>8.0</height>
+                    </dimension>
+                </parcel>
+                <parcel>
+                    <ID>PCL0014</ID>
+                    <description>Indonesian Spice Mix Rendang</description>
+                    <weight>0.15</weight>
+                    <dimension>
+                        <length>12.0</length>
+                        <width>8.0</width>
+                        <height>3.0</height>
+                    </dimension>
+                </parcel>
+            </itemList>
+            <log>
+                <shipmentLog>
+                    <timestamp>2025-06-07T00:00:11.711857995</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Pengiriman dibuat dan menunggu konfirmasi.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T01:05:00.934407783</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T01:06:10.037289400</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T01:06:21.611498794</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T01:21:12.399630397</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T01:21:23.243248051</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T01:22:23.342853752</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T01:23:21.449216911</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T01:23:30.701262026</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T01:23:42.274928672</timestamp>
+                    <status>SHIPMENT_AWAITING_COURIER</status>
+                    <message>Detail pengiriman diperbarui.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T09:54:13.714383700</timestamp>
+                    <status>SHIPMENT_PROCESSING</status>
+                    <message>Status updated by courier</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T15:40:44.594572800</timestamp>
+                    <status>SHIPMENT_AWAITING_COURIER</status>
+                    <message>Status updated by courier</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T15:40:49.535835</timestamp>
+                    <status>SHIPMENT_SHIPPED</status>
+                    <message>Status updated by courier</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T15:40:54.466377700</timestamp>
+                    <status>SHIPMENT_FAILED</status>
+                    <message>Status updated by courier</message>
+                </shipmentLog>
+            </log>
+        </shipment>
+        <shipment>
+            <shipmentID>SHP0018</shipmentID>
+            <noResi>SPX07062500018</noResi>
+            <destAddress>Jalan Ambarawa 420, Kota Ngawi, Ambanesia</destAddress>
+            <type>INTERNATIONAL</type>
+            <status>SHIPMENT_PENDING</status>
+            <createdDate>2025-06-07T16:47:37.571413200</createdDate>
+            <latestUpdatedDate>2025-06-08T13:06:39.597634447</latestUpdatedDate>
+            <sender>Zaki Indomie</sender>
+            <senderTelephone>0819696969</senderTelephone>
+            <receiver>Rehan Wangsaff</receiver>
+            <receiverTelephone>0822420420</receiverTelephone>
+            <shipmentConcreteType>international</shipmentConcreteType>
+            <itemList>
+                <parcel>
+                    <ID>PCL0014</ID>
+                    <description>Indonesian Spice Mix Rendang</description>
+                    <weight>0.15</weight>
+                    <dimension>
+                        <length>12.0</length>
+                        <width>8.0</width>
+                        <height>3.0</height>
+                    </dimension>
+                </parcel>
+                <parcel>
+                    <ID>PCL0015</ID>
+                    <description>LED Desk Lamp with USB Charging</description>
+                    <weight>1.5</weight>
+                    <dimension>
+                        <length>45.0</length>
+                        <width>15.0</width>
+                        <height>8.0</height>
+                    </dimension>
+                </parcel>
+            </itemList>
+            <log>
+                <shipmentLog>
+                    <timestamp>2025-06-07T16:47:37.571413200</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Shipment created</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T17:24:55.545279</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Updated shipment detail</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T17:26:10.884324100</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Updated shipment detail</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T17:31:20.521351600</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Updated shipment detail</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T17:31:34.666003900</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Updated shipment detail</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T17:39:20.835526600</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Updated shipment detail</message>
+                </shipmentLog>
+            </log>
+            <customsData>
+                <taxCode>6969.69.69</taxCode>
+                <taxDocPath/>
+            </customsData>
+        </shipment>
+        <shipment>
+            <shipmentID>SHP0010</shipmentID>
+            <noResi>SPX06062500006</noResi>
+            <destAddress>1234</destAddress>
+            <type>DOMESTIC</type>
+            <status>SHIPMENT_AWAITING_COURIER</status>
+            <createdDate>2025-06-06T23:02:14.387926191</createdDate>
+            <latestUpdatedDate>2025-06-07T18:43:17.605014500</latestUpdatedDate>
+            <sender>KONTOLLLLLLLLLLLLLLL</sender>
+            <senderTelephone>123412341324</senderTelephone>
+            <receiver>tes</receiver>
+            <receiverTelephone>43241324123</receiverTelephone>
+            <assignedCourierId>CR0002</assignedCourierId>
+            <shipmentConcreteType>domestic</shipmentConcreteType>
+            <log>
+                <shipmentLog>
+                    <timestamp>2025-06-06T23:02:14.387953182</timestamp>
+                    <status>SHIPMENT_PENDING</status>
+                    <message>Pengiriman dibuat dan menunggu konfirmasi.</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T18:43:14.114211700</timestamp>
+                    <status>SHIPMENT_PROCESSING</status>
+                    <message>Couries has confirmed, processing shipment</message>
+                </shipmentLog>
+                <shipmentLog>
+                    <timestamp>2025-06-07T18:43:17.605014500</timestamp>
+                    <status>SHIPMENT_AWAITING_COURIER</status>
+                    <message>Waiting for courier to pick up shipment</message>
+                </shipmentLog>
+            </log>
+        </shipment>
+    </items>
+</list-wrapper>

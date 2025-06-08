@@ -2,32 +2,87 @@
 <list-wrapper>
     <items>
         <user>
-            <userId>courier001</userId>
-            <fullname>Syafiq</fullname>
+            <userId>CR0008</userId>
+            <fullname>ANJ</fullname>
             <role>COURIER</role>
-            <lastLogin>2025-06-05T23:00:14.237252487</lastLogin>
             <isActive>true</isActive>
             <gender>MALE</gender>
+            <birthDate>2005-06-12</birthDate>
+            <userConcreteType>courier</userConcreteType>
+        </user>
+        <user>
+            <userId>CR0004</userId>
+            <fullname>Yatno</fullname>
+            <role>COURIER</role>
+            <isActive>true</isActive>
+            <gender>MALE</gender>
+            <birthDate>2000-05-31</birthDate>
+            <userConcreteType>courier</userConcreteType>
+        </user>
+        <user>
+            <userId>CR0005</userId>
+            <fullname>Yen</fullname>
+            <role>COURIER</role>
+            <isActive>false</isActive>
+            <gender>MALE</gender>
+            <birthDate>1888-12-12</birthDate>
+            <userConcreteType>courier</userConcreteType>
+        </user>
+        <user>
+            <userId>CR0001</userId>
+            <fullname>Syafiq</fullname>
+            <role>COURIER</role>
+            <lastLogin>2025-06-07T12:35:47.303825500</lastLogin>
+            <isActive>false</isActive>
+            <gender>MALE</gender>
             <birthDate>1985-03-10</birthDate>
+            <userConcreteType>courier</userConcreteType>
+        </user>
+        <user>
+            <userId>CR0003</userId>
+            <fullname>Yanto</fullname>
+            <role>COURIER</role>
+            <lastLogin>2025-06-07T16:07:08.129394600</lastLogin>
+            <isActive>true</isActive>
+            <gender>MALE</gender>
+            <birthDate>2000-06-07</birthDate>
             <profilPicPath/>
             <userConcreteType>courier</userConcreteType>
         </user>
         <user>
-            <userId>courier002</userId>
+            <userId>CR0002</userId>
             <fullname>Syafiq Ganteng</fullname>
             <role>COURIER</role>
-            <lastLogin>2025-06-06T15:06:28.801741400</lastLogin>
+            <lastLogin>2025-06-07T19:23:27.824341900</lastLogin>
             <isActive>true</isActive>
             <gender>FEMALE</gender>
             <birthDate>1992-08-22</birthDate>
-            <profilPicPath/>
+            <userConcreteType>courier</userConcreteType>
+        </user>
+        <user>
+            <userId>CR0006</userId>
+            <fullname>Riza</fullname>
+            <role>COURIER</role>
+            <isActive>true</isActive>
+            <gender>OTHER</gender>
+            <birthDate>2005-06-15</birthDate>
+            <profilPicPath>images/admin_pfp.png</profilPicPath>
+            <userConcreteType>courier</userConcreteType>
+        </user>
+        <user>
+            <userId>CR0007</userId>
+            <fullname>LAH</fullname>
+            <role>COURIER</role>
+            <isActive>true</isActive>
+            <gender>MALE</gender>
+            <birthDate>2005-06-12</birthDate>
             <userConcreteType>courier</userConcreteType>
         </user>
         <user>
             <userId>admin001</userId>
             <fullname>Administrator OWCA</fullname>
             <role>ADMIN</role>
-            <lastLogin>2025-06-06T16:10:17.236446700</lastLogin>
+            <lastLogin>2025-06-08T13:06:48.204348166</lastLogin>
             <isActive>true</isActive>
             <username>admin</username>
             <password>admin123</password>
