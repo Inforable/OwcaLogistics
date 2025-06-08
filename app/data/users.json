@@ -69,10 +69,19 @@
   "profilPicPath" : null,
   "userConcreteType" : "courier"
 }, {
+  "userId" : "admin001",
+  "fullname" : "Administrator OWCA",
+  "role" : "ADMIN",
+  "lastLogin" : "2025-06-08T21:46:38.832427036",
+  "isActive" : true,
+  "username" : "admin",
+  "password" : "admin123",
+  "userConcreteType" : "admin"
+}, {
   "userId" : "CR0008",
   "fullname" : "ANJ",
   "role" : "COURIER",
-  "lastLogin" : "2025-06-08T21:45:38.36219857",
+  "lastLogin" : "2025-06-08T22:13:09.655668349",
   "isActive" : true,
   "gender" : "MALE",
   "birthDate" : "2005-06-12",
@@ -82,7 +91,7 @@
   "userId" : "admin001",
   "fullname" : "Administrator OWCA",
   "role" : "ADMIN",
-  "lastLogin" : "2025-06-08T21:46:38.832427036",
+  "lastLogin" : "2025-06-08T23:09:40.828648867",
   "isActive" : true,
   "username" : "admin",
   "password" : "admin123",

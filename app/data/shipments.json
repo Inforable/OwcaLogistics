@@ -95,7 +95,7 @@
   "type" : "INTERNATIONAL",
   "status" : "SHIPMENT_PROCESSING",
   "createdDate" : "2025-06-06T08:30:00",
-  "latestUpdatedDate" : "2025-06-08T13:19:13.021489326",
+  "latestUpdatedDate" : "2025-06-08T23:07:59.828611923",
   "log" : [ {
     "timestamp" : "2025-06-06T08:30:00",
     "status" : "SHIPMENT_PENDING",
@@ -423,7 +423,7 @@
   "type" : "INTERNATIONAL",
   "status" : "SHIPMENT_FAILED",
   "createdDate" : "2025-01-14T16:20:00",
-  "latestUpdatedDate" : "2025-06-08T13:19:13.02482423",
+  "latestUpdatedDate" : "2025-06-08T23:07:59.842013739",
   "log" : [ {
     "timestamp" : "2025-01-14T16:20:00",
     "status" : "SHIPMENT_PENDING",
@@ -885,7 +885,7 @@
   "type" : "INTERNATIONAL",
   "status" : "SHIPMENT_PENDING",
   "createdDate" : "2025-06-07T16:47:37.5714132",
-  "latestUpdatedDate" : "2025-06-08T13:19:13.026438816",
+  "latestUpdatedDate" : "2025-06-08T23:07:59.859213974",
   "log" : [ {
     "timestamp" : "2025-06-07T16:47:37.5714132",
     "status" : "SHIPMENT_PENDING",
@@ -957,12 +957,12 @@
   },
   "shipmentConcreteType" : "international"
 }, {
-  "totalWeight" : 0.0,
-  "parcelCount" : 0,
+  "totalWeight" : 1.2000000476837158,
+  "parcelCount" : 1,
   "latestLogEntry" : {
-    "timestamp" : "2025-06-07T18:43:17.6050145",
+    "timestamp" : "2025-06-08T23:08:55.440510404",
     "status" : "SHIPMENT_AWAITING_COURIER",
-    "message" : "Waiting for courier to pick up shipment"
+    "message" : "Updated shipment detail"
   },
   "shipmentID" : "SHP0010",
   "noResi" : "SPX06062500006",
@@ -970,7 +970,7 @@
   "type" : "DOMESTIC",
   "status" : "SHIPMENT_AWAITING_COURIER",
   "createdDate" : "2025-06-06T23:02:14.387926191",
-  "latestUpdatedDate" : "2025-06-07T18:43:17.6050145",
+  "latestUpdatedDate" : "2025-06-08T23:08:55.44054202",
   "log" : [ {
     "timestamp" : "2025-06-06T23:02:14.387953182",
     "status" : "SHIPMENT_PENDING",
@@ -983,12 +983,33 @@
     "timestamp" : "2025-06-07T18:43:17.6050145",
     "status" : "SHIPMENT_AWAITING_COURIER",
     "message" : "Waiting for courier to pick up shipment"
+  }, {
+    "timestamp" : "2025-06-08T23:08:55.440510404",
+    "status" : "SHIPMENT_AWAITING_COURIER",
+    "message" : "Updated shipment detail"
   } ],
-  "sender" : "KONTOLLLLLLLLLLLLLLL",
+  "sender" : "Ngehe",
   "senderTelephone" : "123412341324",
   "receiver" : "tes",
   "receiverTelephone" : "43241324123",
-  "itemList" : [ ],
+  "itemList" : [ {
+    "volume" : 7920.0,
+    "displayName" : "Men's Running Shoes Nike Air Max",
+    "ID" : "PCL0007",
+    "dimension" : {
+      "volume" : 7920.0,
+      "volumeInCm3" : 7920.0,
+      "valid" : true,
+      "p" : 33.0,
+      "l" : 20.0,
+      "t" : 12.0,
+      "unit" : "cm"
+    },
+    "weight" : 1.2,
+    "itemType" : "Footwear",
+    "status" : "REGISTERED",
+    "description" : "Men's Running Shoes Nike Air Max"
+  } ],
   "assignedCourierId" : "CR0002",
   "shipmentConcreteType" : "domestic"
 } ]
