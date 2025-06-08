@@ -29,16 +29,6 @@
   "profilPicPath" : null,
   "userConcreteType" : "courier"
 }, {
-  "userId" : "CR0002",
-  "fullname" : "Syafiq Ganteng",
-  "role" : "COURIER",
-  "lastLogin" : "2025-06-07T15:40:37.7469415",
-  "isActive" : true,
-  "gender" : "FEMALE",
-  "birthDate" : "1992-08-22",
-  "profilPicPath" : null,
-  "userConcreteType" : "courier"
-}, {
   "userId" : "CR0003",
   "fullname" : "Yanto",
   "role" : "COURIER",
@@ -52,9 +42,19 @@
   "userId" : "admin001",
   "fullname" : "Administrator OWCA",
   "role" : "ADMIN",
-  "lastLogin" : "2025-06-07T17:33:21.9236972",
+  "lastLogin" : "2025-06-07T18:33:59.4004452",
   "isActive" : true,
   "username" : "admin",
   "password" : "admin123",
   "userConcreteType" : "admin"
+}, {
+  "userId" : "CR0002",
+  "fullname" : "Syafiq Ganteng",
+  "role" : "COURIER",
+  "lastLogin" : "2025-06-07T19:23:27.8243419",
+  "isActive" : true,
+  "gender" : "FEMALE",
+  "birthDate" : "1992-08-22",
+  "profilPicPath" : null,
+  "userConcreteType" : "courier"
 } ]

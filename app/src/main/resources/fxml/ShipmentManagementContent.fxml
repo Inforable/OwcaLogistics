@@ -25,8 +25,8 @@
 
     <!-- Filter, Search, and Action Section -->
     <HBox spacing="15" alignment="CENTER_LEFT" styleClass="dashboard-subcontent">
-        <ComboBox fx:id="statusFilter" promptText="All Status" prefWidth="150"/>
-        <ComboBox fx:id="typeFilter" promptText="All Types" prefWidth="150"/>
+        <ComboBox fx:id="statusFilter" promptText="All Status" prefWidth="150" styleClass="custom-combo-box, filter-combo-box"/>
+        <ComboBox fx:id="typeFilter" promptText="All Types" prefWidth="150" styleClass="custom-combo-box, filter-combo-box"/>
         <TextField fx:id="searchField" promptText="Search by ID, Resi, or Name..." prefWidth="250"/>
         
         <!-- Spacer to push buttons to the right -->

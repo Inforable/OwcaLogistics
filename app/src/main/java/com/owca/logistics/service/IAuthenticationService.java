@@ -10,4 +10,5 @@ public interface IAuthenticationService {
   User getCurrentUser();
   UserRole getCurrentUserRole();
   boolean isAuthenticated();
+  String getPfpPath();
 }

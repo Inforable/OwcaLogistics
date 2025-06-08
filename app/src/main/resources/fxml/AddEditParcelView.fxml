@@ -30,18 +30,25 @@
         <Label text="Dimensions:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
         <HBox spacing="5" GridPane.rowIndex="1" GridPane.columnIndex="1">
             <TextField fx:id="lengthField" promptText="Length" prefWidth="80" />
+            <VBox alignment="CENTER">
             <Label text="x" alignment="CENTER" prefWidth="20" />
+            </VBox>
             <TextField fx:id="widthField" promptText="Width" prefWidth="80" />
+            <VBox alignment="CENTER">
             <Label text="x" alignment="CENTER" prefWidth="20" />
+            </VBox>
             <TextField fx:id="heightField" promptText="Height" prefWidth="80" />
-            <ComboBox fx:id="unitComboBox" prefWidth="80" />
+            <Label text="" prefWidth="10" />
+            <ComboBox fx:id="unitComboBox" prefWidth="80" styleClass="custom-combo-box, filter-combo-box" />
         </HBox>
         
         <!-- Weight -->
         <Label text="Weight:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
         <HBox spacing="5" GridPane.rowIndex="2" GridPane.columnIndex="1">
             <TextField fx:id="weightField" promptText="Weight" prefWidth="120" />
-            <Label text="kg" alignment="CENTER_LEFT" />
+            <VBox alignment="CENTER">
+            <Label text="kg" alignment="CENTER" prefWidth="20" />
+            </VBox>
         </HBox>
         
         <!-- Item Type -->

@@ -39,7 +39,7 @@
             </HBox>
             <!-- Filter, Search, and Action Section -->
             <HBox spacing="15" alignment="CENTER_LEFT" styleClass="dashboard-subcontent">
-                <ComboBox fx:id="statusFilter" promptText="All Status" prefWidth="150"/>
+                <ComboBox fx:id="statusFilter" promptText="All Status" prefWidth="150" styleClass="custom-combo-box, filter-combo-box"/>
                 <TextField fx:id="searchField" promptText="Search by Tracking Number, or Name..." prefWidth="250"/>
                 
                 <!-- Spacer to push buttons to the right -->
@@ -81,10 +81,10 @@
                 <Label text="My Assigned Shipments" styleClass="section-title"/>
                 <TableView fx:id="shipmentTable" styleClass="shipments-table" prefHeight="400">
                     <columns>
-                        <TableColumn fx:id="trackingNumberColumn" text="Tracking Number" prefWidth="150"/>
+                        <TableColumn fx:id="trackingNumberColumn" text="Tracking Number" prefWidth="120" maxWidth="120"/>
                         <TableColumn fx:id="receiverColumn" text="Recipient" prefWidth="150"/>
                         <TableColumn fx:id="addressColumn" text="Address" prefWidth="200"/>
-                        <TableColumn fx:id="statusColumn" text="Status" prefWidth="80"/>
+                        <TableColumn fx:id="statusColumn" text="Status" prefWidth="120" minWidth="155" maxWidth="155"/>
                         <TableColumn fx:id="actionColumn" text="Action" prefWidth="200"/>
                     </columns>
                     <placeholder>

@@ -63,7 +63,7 @@
                             
                             <Label text="Data Store Format:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
                             <ComboBox fx:id="dataFormatComboBox" disable="true"
-                                      prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                                      prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="custom-combo-box, filter-combo-box"/>
                             <Button text="Update" onAction="#updateDataStoreFormat" 
                                     GridPane.rowIndex="1" GridPane.columnIndex="2" 
                                     styleClass="action-button, btn-medium" fx:id="formatUpdateButton" />

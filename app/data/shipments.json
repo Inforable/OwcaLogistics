@@ -95,7 +95,7 @@
   "type" : "INTERNATIONAL",
   "status" : "SHIPMENT_PROCESSING",
   "createdDate" : "2025-06-06T08:30:00",
-  "latestUpdatedDate" : "2025-06-07T17:30:50.7651551",
+  "latestUpdatedDate" : "2025-06-07T18:41:59.8232746",
   "log" : [ {
     "timestamp" : "2025-06-06T08:30:00",
     "status" : "SHIPMENT_PENDING",
@@ -191,33 +191,6 @@
   "receiverTelephone" : "123421343241",
   "itemList" : [ ],
   "assignedCourierId" : null,
-  "shipmentConcreteType" : "domestic"
-}, {
-  "totalWeight" : 0.0,
-  "parcelCount" : 0,
-  "latestLogEntry" : {
-    "timestamp" : "2025-06-06T23:02:14.387953182",
-    "status" : "SHIPMENT_PENDING",
-    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
-  },
-  "shipmentID" : "SHP0010",
-  "noResi" : "SPX06062500006",
-  "destAddress" : "1234",
-  "type" : "DOMESTIC",
-  "status" : "SHIPMENT_PENDING",
-  "createdDate" : "2025-06-06T23:02:14.387926191",
-  "latestUpdatedDate" : "2025-06-06T23:02:14.387961758",
-  "log" : [ {
-    "timestamp" : "2025-06-06T23:02:14.387953182",
-    "status" : "SHIPMENT_PENDING",
-    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
-  } ],
-  "sender" : "KONTOLLLLLLLLLLLLLLL",
-  "senderTelephone" : "123412341324",
-  "receiver" : "tes",
-  "receiverTelephone" : "43241324123",
-  "itemList" : [ ],
-  "assignedCourierId" : "CR0002",
   "shipmentConcreteType" : "domestic"
 }, {
   "totalWeight" : 1.0000000149011612,
@@ -450,7 +423,7 @@
   "type" : "INTERNATIONAL",
   "status" : "SHIPMENT_FAILED",
   "createdDate" : "2025-01-14T16:20:00",
-  "latestUpdatedDate" : "2025-06-07T17:30:50.7961502",
+  "latestUpdatedDate" : "2025-06-07T18:41:59.8432766",
   "log" : [ {
     "timestamp" : "2025-01-14T16:20:00",
     "status" : "SHIPMENT_PENDING",
@@ -899,10 +872,10 @@
   "assignedCourierId" : "CR0002",
   "shipmentConcreteType" : "domestic"
 }, {
-  "totalWeight" : 2.8500000536441803,
-  "parcelCount" : 3,
+  "totalWeight" : 1.6500000059604645,
+  "parcelCount" : 2,
   "latestLogEntry" : {
-    "timestamp" : "2025-06-07T17:31:34.6660039",
+    "timestamp" : "2025-06-07T17:39:20.8355266",
     "status" : "SHIPMENT_PENDING",
     "message" : "Updated shipment detail"
   },
@@ -912,7 +885,7 @@
   "type" : "INTERNATIONAL",
   "status" : "SHIPMENT_PENDING",
   "createdDate" : "2025-06-07T16:47:37.5714132",
-  "latestUpdatedDate" : "2025-06-07T17:31:34.6660039",
+  "latestUpdatedDate" : "2025-06-07T18:41:59.8512767",
   "log" : [ {
     "timestamp" : "2025-06-07T16:47:37.5714132",
     "status" : "SHIPMENT_PENDING",
@@ -931,6 +904,10 @@
     "message" : "Updated shipment detail"
   }, {
     "timestamp" : "2025-06-07T17:31:34.6660039",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Updated shipment detail"
+  }, {
+    "timestamp" : "2025-06-07T17:39:20.8355266",
     "status" : "SHIPMENT_PENDING",
     "message" : "Updated shipment detail"
   } ],
@@ -972,23 +949,6 @@
     "itemType" : "Home & Office",
     "status" : "REGISTERED",
     "description" : "LED Desk Lamp with USB Charging"
-  }, {
-    "displayName" : "Men's Running Shoes Nike Air Max",
-    "volume" : 7920.0,
-    "ID" : "PCL0007",
-    "dimension" : {
-      "valid" : true,
-      "volumeInCm3" : 7920.0,
-      "volume" : 7920.0,
-      "p" : 33.0,
-      "l" : 20.0,
-      "t" : 12.0,
-      "unit" : "cm"
-    },
-    "weight" : 1.2,
-    "itemType" : "Footwear",
-    "status" : "REGISTERED",
-    "description" : "Men's Running Shoes Nike Air Max"
   } ],
   "assignedCourierId" : null,
   "customsData" : {
@@ -996,4 +956,39 @@
     "taxDocPath" : ""
   },
   "shipmentConcreteType" : "international"
+}, {
+  "totalWeight" : 0.0,
+  "parcelCount" : 0,
+  "latestLogEntry" : {
+    "timestamp" : "2025-06-07T18:43:17.6050145",
+    "status" : "SHIPMENT_AWAITING_COURIER",
+    "message" : "Waiting for courier to pick up shipment"
+  },
+  "shipmentID" : "SHP0010",
+  "noResi" : "SPX06062500006",
+  "destAddress" : "1234",
+  "type" : "DOMESTIC",
+  "status" : "SHIPMENT_AWAITING_COURIER",
+  "createdDate" : "2025-06-06T23:02:14.387926191",
+  "latestUpdatedDate" : "2025-06-07T18:43:17.6050145",
+  "log" : [ {
+    "timestamp" : "2025-06-06T23:02:14.387953182",
+    "status" : "SHIPMENT_PENDING",
+    "message" : "Pengiriman dibuat dan menunggu konfirmasi."
+  }, {
+    "timestamp" : "2025-06-07T18:43:14.1142117",
+    "status" : "SHIPMENT_PROCESSING",
+    "message" : "Couries has confirmed, processing shipment"
+  }, {
+    "timestamp" : "2025-06-07T18:43:17.6050145",
+    "status" : "SHIPMENT_AWAITING_COURIER",
+    "message" : "Waiting for courier to pick up shipment"
+  } ],
+  "sender" : "KONTOLLLLLLLLLLLLLLL",
+  "senderTelephone" : "123412341324",
+  "receiver" : "tes",
+  "receiverTelephone" : "43241324123",
+  "itemList" : [ ],
+  "assignedCourierId" : "CR0002",
+  "shipmentConcreteType" : "domestic"
 } ]

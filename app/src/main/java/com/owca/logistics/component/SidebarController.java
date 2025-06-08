@@ -1,34 +1,35 @@
 package com.owca.logistics.component;
 
-import javafx.application.Platform;
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.control.ContextMenu;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.SeparatorMenuItem;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.DialogPane;
-import javafx.scene.Node;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-import com.owca.logistics.model.User;
-import com.owca.logistics.model.Admin;
-import com.owca.logistics.model.Courier;
-import com.owca.logistics.service.AuthenticationService;
+import com.owca.logistics.App;
 import com.owca.logistics.config.FXMLSceneManager;
 import com.owca.logistics.enums.UserRole;
-import com.owca.logistics.App;
+import com.owca.logistics.model.Admin;
+import com.owca.logistics.model.Courier;
+import com.owca.logistics.model.User;
+import com.owca.logistics.service.IAuthenticationService;
+import com.owca.logistics.config.ServiceRegistry;
+
+import javafx.application.Platform;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.Node;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.DialogPane;
+import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.VBox;
+import javafx.scene.layout.HBox;
 
 public class SidebarController {
 
@@ -50,8 +51,7 @@ public class SidebarController {
     
     private UserRole role;
     private boolean isCourier = true; //failsafe so can't access admin
-    private AuthenticationService authService;
-
+    private IAuthenticationService authService;
     // List to keep track of navigation buttons for selection management
     private List<Button> navButtons = new ArrayList<>();
 
@@ -82,7 +82,7 @@ public class SidebarController {
             // Trigger initial selection if there's an immediate need to load content
             // handleNavigationClick(new ActionEvent(navButtons.get(0), null));
         }
-        authService = AuthenticationService.getInstance(null);
+        authService = ServiceRegistry.getAuthService();
         updateUserInfo();
         applyAccess();
     }
@@ -170,35 +170,59 @@ public class SidebarController {
     private void handleUserInfoClick(MouseEvent event) {
         // Create a context menu for user options
         ContextMenu userMenu = new ContextMenu();
-        
-        // Create menu items
-        MenuItem profileMenuItem = new MenuItem("View Profile");
-        profileMenuItem.setGraphic(createMenuIcon("/images/user.png"));
-        profileMenuItem.setOnAction(e -> showProfile());
+        userMenu.getStyleClass().add("user-context-menu");
         
         MenuItem logoutMenuItem = new MenuItem("Logout");
         logoutMenuItem.setGraphic(createMenuIcon("/images/log-out.png"));
         logoutMenuItem.setOnAction(e -> confirmLogout());
         
-        // Add menu items to context menu
-        userMenu.getItems().addAll(profileMenuItem, new SeparatorMenuItem(), logoutMenuItem);
+        userMenu.getItems().addAll(logoutMenuItem);
         
-        // Show the context menu at the mouse position
-        userMenu.show(((Node)event.getSource()).getScene().getWindow(), 
-                     event.getScreenX(), event.getScreenY());
+        // Get the HBox user info panel
+        HBox userInfoPanel = (HBox) event.getSource();
+        
+        // Force layout calculation to ensure we get accurate bounds
+        userInfoPanel.applyCss();
+        userInfoPanel.layout();
+        
+        // Get the actual rendered width of the user info panel
+        double panelWidth = userInfoPanel.getWidth();
+        
+        // If width is 0 (not yet laid out), use the preferred width
+        if (panelWidth <= 0) {
+            panelWidth = userInfoPanel.getPrefWidth();
+            if (panelWidth <= 0) {
+                panelWidth = 250.0; // Fallback to sidebar width
+            }
+        }
+        
+        //System.out.println("User panel width: " + panelWidth); // Debug output
+        
+        // Set the menu width to exactly match the panel width
+        userMenu.setMinWidth(panelWidth * 2);
+        userMenu.setPrefWidth(panelWidth * 2);
+        userMenu.setMaxWidth(panelWidth * 2);
+        
+        // Calculate position relative to the user info panel
+        javafx.geometry.Bounds bounds = userInfoPanel.localToScreen(userInfoPanel.getBoundsInLocal());
+        
+        // Position: same X as panel, above the panel
+        double menuX = bounds.getMinX();
+        double menuY = bounds.getMinY() - 80; // Adjust this offset as needed
+        
+        //System.out.println("Menu position: X=" + menuX + ", Y=" + menuY + ", Width=" + panelWidth); // Debug output
+        
+        // Show at calculated position
+        userMenu.show(userInfoPanel.getScene().getWindow(), menuX, menuY);
     }
 
     private ImageView createMenuIcon(String path) {
         ImageView icon = new ImageView(new Image(getClass().getResourceAsStream(path)));
         icon.setFitHeight(16);
         icon.setFitWidth(16);
+        icon.setPreserveRatio(true);
+        icon.setSmooth(true);
         return icon;
-    }
-
-    private void showProfile() {
-        // This would show the user profile screen
-        System.out.println("View profile clicked!");
-        // For now, we'll just print a message
     }
 
     private void confirmLogout() {
@@ -237,30 +261,76 @@ public class SidebarController {
     private void updateUserInfo() {
         User currentUser = authService.getCurrentUser();
         if (currentUser != null) {
-            // Set username
             if (currentUser instanceof Admin) {
                 Admin admin = (Admin) currentUser;
                 usernameLabel.setText(admin.getUsername());
                 role = admin.getRole();
                 fullnameLabel.setText(admin.getFullname());
+                
+                loadProfileImage("/images/admin_pfp.png");
+                
             } else if (currentUser instanceof Courier) {
                 Courier courier = (Courier) currentUser;
                 fullnameLabel.setText(courier.getFullname());
                 usernameLabel.setText(courier.getUserId());
                 role = courier.getRole();
                 
-                // Load courier profile picture if available
-                if (courier.getProfilPicPath() != null) {
-                    try {
-                        Image profileImg = new Image(courier.getProfilPicPath());
-                        profileImage.setImage(profileImg);
-                    } catch (Exception e) {
-                        // Keep default image if loading fails
-                        System.err.println("Failed to load profile image: " + e.getMessage());
-                    }
+                String profilePath = courier.getProfilPicPath();
+                if (profilePath != null && !profilePath.isEmpty()) {
+                    loadProfileImage(profilePath);
+                } else {
+                    loadProfileImage("/images/default-avatar.png");
                 }
             }
         }
+    }
+    
+    private void loadProfileImage(String imagePath) {
+        try {
+            Image image;
+            
+            // Check if it's a resource path or external URL
+            if (imagePath.startsWith("/")) {
+                // Resource path
+                image = new Image(getClass().getResourceAsStream(imagePath), 36, 36, true, true);
+            } else {
+                // External URL or file path
+                image = new Image(imagePath, 36, 36, true, true);
+            }
+            
+            // Set the image and apply circular clipping
+            profileImage.setImage(image);
+            applyCircularClip();
+            
+        } catch (Exception e) {
+            System.err.println("Failed to load profile image: " + imagePath);
+            // Load default image as fallback
+            try {
+                Image defaultImg = new Image(getClass().getResourceAsStream("/images/default-avatar.png"), 36, 36, true, true);
+                profileImage.setImage(defaultImg);
+                applyCircularClip();
+            } catch (Exception ex) {
+                System.err.println("Failed to load default image: " + ex.getMessage());
+            }
+        }
+    }
+
+    private void applyCircularClip() {
+        Platform.runLater(() -> {
+            try {
+                // Create a circular clip
+                javafx.scene.shape.Circle clip = new javafx.scene.shape.Circle();
+                clip.setRadius(18); // Half of 36px
+                clip.setCenterX(18);
+                clip.setCenterY(18);
+                
+                // Apply the clip to the ImageView
+                profileImage.setClip(clip);
+                
+            } catch (Exception e) {
+                System.err.println("Failed to apply circular clip: " + e.getMessage());
+            }
+        });
     }
     
     @FXML

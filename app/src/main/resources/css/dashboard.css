@@ -980,3 +980,93 @@
   -fx-background-radius: 8px 8px 0 0;
   -fx-effect: dropshadow(one-pass-box, rgba(0, 0, 0, 0.1), 5, 0, 0, 2);
 }
+
+/* Enhanced ComboBox Styles - Add this to your CSS file */
+.custom-combo-box {
+  -fx-background-color: white;
+  -fx-border-color: #e0e0e0;
+  -fx-border-radius: 6px;
+  -fx-background-radius: 6px;
+  -fx-padding: 6px 6px 6px 12px;
+  -fx-font-size: 13px;
+}
+
+.custom-combo-box:hover {
+  -fx-border-color: #bbdefb;
+  -fx-effect: dropshadow(gaussian, rgba(33, 150, 243, 0.15), 8, 0, 0, 1);
+}
+
+.custom-combo-box:focused {
+  -fx-border-color: #2196f3;
+  -fx-border-width: 1.5;
+}
+
+.filter-combo-box {
+  -fx-padding: 4px 4px 4px 8px;
+  -fx-pref-height: 30px;
+  -fx-background-color: #f8f9fa;
+}
+
+.primary-combo-box {
+  -fx-background-color: #e3f2fd;
+  -fx-border-color: #bbdefb;
+  -fx-text-fill: #1976d2;
+}
+
+.status-combo-box {
+  -fx-background-color: rgba(33, 150, 243, 0.05);
+}
+
+/* ComboBox Dropdown Styling */
+
+/* Dropdown list container */
+.combo-box-popup .list-view {
+  -fx-background-color: white;
+  -fx-background-radius: 6px;
+  -fx-border-color: #e0e0e0;
+  -fx-border-radius: 6px;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 10, 0, 0, 3);
+  -fx-padding: 4px;
+}
+
+/* Individual cells in the dropdown */
+.combo-box-popup .list-cell {
+  -fx-background-color: transparent;
+  -fx-text-fill: #424242;
+  -fx-padding: 8px 12px;
+  -fx-background-radius: 4px;
+  -fx-font-size: 13px;
+}
+
+/* Hover state for dropdown items */
+.combo-box-popup .list-cell:hover {
+  -fx-background-color: #f5f5f5;
+}
+
+/* Selected dropdown item */
+.combo-box-popup .list-cell:filled:selected {
+  -fx-background-color: #e3f2fd;
+  -fx-text-fill: #1976d2;
+  -fx-font-weight: bold;
+}
+
+/* Hover state for selected dropdown item */
+.combo-box-popup .list-cell:filled:selected:hover {
+  -fx-background-color: #bbdefb;
+}
+
+/* Scrollbar in dropdown */
+.combo-box-popup .list-view .scroll-bar:vertical {
+  -fx-background-color: transparent;
+  -fx-background-radius: 0;
+  -fx-padding: 0 0 0 2px;
+}
+
+.combo-box-popup .list-view .scroll-bar:vertical .thumb {
+  -fx-background-color: #bdbdbd;
+  -fx-background-radius: 3px;
+}
+
+.combo-box-popup .list-view .scroll-bar:vertical .thumb:hover {
+  -fx-background-color: #2196f3;
+}

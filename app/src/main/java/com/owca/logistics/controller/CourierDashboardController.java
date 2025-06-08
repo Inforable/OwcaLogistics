@@ -263,6 +263,7 @@ public class CourierDashboardController {
                 });
 
                 statusComboBox.getStyleClass().add("text-sm");
+                statusComboBox.getStyleClass().addAll("custom-combo-box, filter-combo-box");
                 
                 // Setup button
                 saveButton.getStyleClass().addAll("action-button", "btn-medium");
@@ -352,9 +353,8 @@ public class CourierDashboardController {
             
             private boolean canUpdateShipmentStatus(Shipment shipment) {
                 ShipmentStatus currentStatus = shipment.getStatus();
-                return currentStatus == ShipmentStatus.SHIPMENT_AWAITING_COURIER ||
-                        currentStatus == ShipmentStatus.SHIPMENT_PROCESSING ||
-                       currentStatus == ShipmentStatus.SHIPMENT_SHIPPED;
+                return currentStatus != ShipmentStatus.SHIPMENT_ARRIVED &&
+                        currentStatus != ShipmentStatus.SHIPMENT_FAILED;  // cuma 2 doang yg gbs diubah kurir jdnya ya gini ae biar optimized
             }
 
             private String getStatusMessage(ShipmentStatus status) {

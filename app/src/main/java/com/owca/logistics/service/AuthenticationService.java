@@ -102,4 +102,11 @@ public class AuthenticationService implements IAuthenticationService {
     public boolean isAuthenticated() {
         return currentUser != null;
     }
+
+    @Override
+    public String getPfpPath() {
+        UserRole role = getCurrentUserRole();
+        return (role != null) ? (role == UserRole.COURIER ) ? ((Courier) this.getCurrentUser()).getProfilPicPath()
+            : "/images/admin_pfp.png" : null;
+    }
 }
