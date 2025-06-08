@@ -46,7 +46,10 @@ public class BarcodeController {
     private void initialize() {
         barcodeService = new BarcodeService();
         
-        useResultButton.setDisable(true);
+        if (useResultButton != null) {
+            useResultButton.setDisable(true);
+            useResultButton.setVisible(true);
+        }
         scanButton.setDisable(true);
         
         // Setup camera buttons
@@ -146,7 +149,10 @@ public class BarcodeController {
                 
                 barcodeResultLabel.setText("Barcode: " + barcode);
                 itemTypeLabel.setText("Item Type: " + lastItemType);
-                useResultButton.setDisable(false);
+                if (useResultButton != null) {
+                    useResultButton.setDisable(false);
+                    useResultButton.setVisible(true);
+                }
                 barcodeInputField.setText(barcode);
                 
                 // Auto stop camera after detection
@@ -223,18 +229,23 @@ public class BarcodeController {
                 
                 barcodeResultLabel.setText("Barcode: " + barcode);
                 itemTypeLabel.setText("Item Type: " + lastItemType);
-                useResultButton.setDisable(false);
+                if (useResultButton != null) {
+                    useResultButton.setDisable(false);
+                    useResultButton.setVisible(true);
+                }
                 barcodeInputField.setText(barcode);
                 
                 showAlert(Alert.AlertType.INFORMATION, "Barcode Detected", 
-                    String.format("Successfully detected EAN-13 barcode!\n\nBarcode: %s\nItem Type: %s", 
+                    String.format("Successfully detected EAN-13 barcode!\n\nBarcode: %s\nItem Type: %s\n\nClick 'Apply to Parcel Form' to use this result.", 
                         barcode, lastItemType));
                 
             } else {
                 // No barcode found
                 barcodeResultLabel.setText("Barcode: No barcode detected");
                 itemTypeLabel.setText("Item Type: No valid barcode found");
-                useResultButton.setDisable(true);
+                if (useResultButton != null) {
+                    useResultButton.setDisable(true);
+                }
                 
                 showAlert(Alert.AlertType.WARNING, "No Barcode Found", 
                     "No valid EAN-13 barcode detected in this image.\n\n" +
@@ -247,7 +258,9 @@ public class BarcodeController {
         } catch (Exception e) {
             barcodeResultLabel.setText("Barcode: Scan failed");
             itemTypeLabel.setText("Item Type: Error occurred");
-            useResultButton.setDisable(true);
+            if (useResultButton != null) {
+                useResultButton.setDisable(true);
+            }
             
             showAlert(Alert.AlertType.ERROR, "Scan Error", 
                 "Error occurred while scanning: " + e.getMessage());
@@ -266,16 +279,21 @@ public class BarcodeController {
             
             barcodeResultLabel.setText("Barcode: " + barcode);
             itemTypeLabel.setText("Item Type: " + lastItemType);
-            useResultButton.setDisable(false);
+            if (useResultButton != null) {
+                useResultButton.setDisable(false);
+                useResultButton.setVisible(true);
+            }
             
             showAlert(Alert.AlertType.INFORMATION, "EAN-13 Valid", 
-                String.format("Valid EAN-13 barcode!\n\nBarcode: %s\nItem Type: %s",
+                String.format("Valid EAN-13 barcode!\n\nBarcode: %s\nItem Type: %s\n\nClick 'Apply to Parcel Form' to use this result.",
                     barcode, lastItemType));
             
         } else {
             barcodeResultLabel.setText("Barcode: Invalid EAN-13 format");
             itemTypeLabel.setText("Item Type: Invalid barcode");
-            useResultButton.setDisable(true);
+            if (useResultButton != null) {
+                useResultButton.setDisable(true);
+            }
             
             showAlert(Alert.AlertType.ERROR, "Invalid EAN-13", 
                 info.getErrorMessage() != null ? info.getErrorMessage() : 
@@ -325,7 +343,14 @@ public class BarcodeController {
             barcodeInputField.setText(sampleBarcode);
             barcodeResultLabel.setText("Barcode: " + sampleBarcode + " (Sample)");
             itemTypeLabel.setText("Item Type: " + lastItemType);
-            useResultButton.setDisable(false);
+            if (useResultButton != null) {
+                useResultButton.setDisable(false);
+                useResultButton.setVisible(true);
+            }
+            
+            showAlert(Alert.AlertType.INFORMATION, "Sample Selected", 
+                String.format("Sample barcode selected!\n\nBarcode: %s\nItem Type: %s\n\nClick 'Apply to Parcel Form' to use this result.",
+                    sampleBarcode, lastItemType));
         }
     }
 }

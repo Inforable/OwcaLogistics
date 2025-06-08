@@ -338,4 +338,21 @@
   "itemType" : "Home & Office",
   "status" : "REGISTERED",
   "description" : "LED Desk Lamp with USB Charging"
+}, {
+  "volume" : 8000.0,
+  "displayName" : "Parcel PCL0016",
+  "ID" : "PCL0016",
+  "dimension" : {
+    "volume" : 8000.0,
+    "volumeInCm3" : 8000.0,
+    "valid" : true,
+    "p" : 20.0,
+    "l" : 20.0,
+    "t" : 20.0,
+    "unit" : "cm"
+  },
+  "weight" : 1.0,
+  "itemType" : "Food",
+  "status" : "UNREGISTERED",
+  "description" : null
 } ]

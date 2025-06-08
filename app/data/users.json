@@ -1,14 +1,4 @@
 [ {
-  "userId" : "CR0008",
-  "fullname" : "ANJ",
-  "role" : "COURIER",
-  "lastLogin" : null,
-  "isActive" : true,
-  "gender" : "MALE",
-  "birthDate" : "2005-06-12",
-  "profilPicPath" : null,
-  "userConcreteType" : "courier"
-}, {
   "userId" : "CR0004",
   "fullname" : "Yatno",
   "role" : "COURIER",
@@ -79,10 +69,20 @@
   "profilPicPath" : null,
   "userConcreteType" : "courier"
 }, {
+  "userId" : "CR0008",
+  "fullname" : "ANJ",
+  "role" : "COURIER",
+  "lastLogin" : "2025-06-08T20:09:43.673443807",
+  "isActive" : true,
+  "gender" : "MALE",
+  "birthDate" : "2005-06-12",
+  "profilPicPath" : null,
+  "userConcreteType" : "courier"
+}, {
   "userId" : "admin001",
   "fullname" : "Administrator OWCA",
   "role" : "ADMIN",
-  "lastLogin" : "2025-06-08T16:40:44.786608619",
+  "lastLogin" : "2025-06-08T20:33:05.308965262",
   "isActive" : true,
   "username" : "admin",
   "password" : "admin123",

@@ -12,136 +12,156 @@
             styleClass="login-container">
 
   <center>
-    <StackPane styleClass="login-wrapper">
+    <!-- ✅ ScrollPane for height responsiveness -->
+    <ScrollPane fx:id="mainScrollPane" styleClass="main-scroll-pane" 
+                fitToWidth="true" fitToHeight="true" 
+                vbarPolicy="AS_NEEDED" hbarPolicy="NEVER">
       
-      <!-- Step 1: Role selection with cards -->
-      <VBox spacing="40" alignment="CENTER" fx:id="selectionPane" styleClass="selection-container">
+      <StackPane styleClass="login-wrapper">
         
-        <!-- Header Section -->
-        <VBox spacing="16" alignment="CENTER" styleClass="header-section">
-          <HBox spacing="16" alignment="CENTER" styleClass="logo-section">
-            <StackPane styleClass="brand-logo">
-              <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
-                  <image>
-                      <Image url="@/images/logo.png" />
-                  </image>
-              </ImageView>
-            </StackPane>
-            <Label text="O.W.C.A Logistics" styleClass="brand-title"/>
-          </HBox>
-        </VBox>
-        
-        <!-- Login Cards -->
-        <HBox spacing="32" alignment="CENTER" styleClass="cards-container">
+        <!-- Step 1: Role selection with cards -->
+        <VBox spacing="40" alignment="CENTER" fx:id="selectionPane" styleClass="selection-container">
           
-          <!-- Admin Card -->
-          <VBox spacing="20" alignment="CENTER" styleClass="form-card" onMouseClicked="#onAdminSelect">
-            <VBox spacing="20" alignment="CENTER" styleClass="card-header">
-              <ImageView fitHeight="24" fitWidth="24" styleClass="card-icon">
-                <Image url="@../images/users-round.png"/>
-              </ImageView>
-              <Label text="Admin Dashboard" styleClass="card-title"/>
-            </VBox>
-            
-            <VBox spacing="10" styleClass="card-features">
-              <Label text="• Shipment management and tracking" styleClass="feature-item"/>
-              <Label text="• Courier management and tracking" styleClass="feature-item"/>
-              <Label text="• Performance analytics and reports" styleClass="feature-item"/>
-            </VBox>
-            
-            <Button text="Access Admin Panel" onAction="#onAdminSelect" 
-                    styleClass="card-button admin-button" maxWidth="Infinity"/>
+          <!-- Header Section -->
+          <VBox spacing="16" alignment="CENTER" fx:id="headerSection" styleClass="header-section">
+            <HBox spacing="16" alignment="CENTER" styleClass="logo-section">
+              <StackPane styleClass="brand-logo">
+                <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@/images/logo.png" />
+                    </image>
+                </ImageView>
+              </StackPane>
+              <Label text="O.W.C.A. Logistics" styleClass="brand-title"/>
+            </HBox>
           </VBox>
           
-          <!-- Courier Card -->
-          <VBox spacing="20" alignment="CENTER" styleClass="form-card" onMouseClicked="#onCourierSelect">
-            <VBox spacing="20" alignment="CENTER" styleClass="card-header">
-              <ImageView fitHeight="24" fitWidth="24" styleClass="card-icon">
-                <Image url="@../images/truck.png"/>
-              </ImageView>
-              <Label text="Courier Dashboard" styleClass="card-title"/>
-            </VBox>
-            
-            <VBox spacing="10" styleClass="card-features">
-              <Label text="• Active delivery assignments" styleClass="feature-item"/>
-              <Label text="• Real-time status updates" styleClass="feature-item"/>
-              <Label text="• Performance tracking" styleClass="feature-item"/>
-            </VBox>
-            
-            <Button text="Access Courier App" onAction="#onCourierSelect" 
-                    styleClass="card-button courier-button" maxWidth="Infinity"/>
+          <!-- ✅ NEW: Responsive Cards Container Wrapper -->
+          <VBox fx:id="cardsContainerWrapper" alignment="CENTER">
+            <HBox fx:id="cardsContainer" spacing="32" alignment="CENTER" styleClass="cards-container">
+              
+              <!-- Admin Card -->
+              <VBox spacing="20" alignment="CENTER" styleClass="form-card" 
+                    onMouseClicked="#onAdminSelect">
+                
+                <VBox spacing="20" alignment="CENTER" styleClass="card-header">
+                  <ImageView fitHeight="24" fitWidth="24" styleClass="card-icon">
+                    <image>
+                      <Image url="@../images/users-round.png"/>
+                    </image>
+                  </ImageView>
+                  <Label text="Admin Dashboard" styleClass="card-title"/>
+                </VBox>
+                
+                <VBox spacing="8" styleClass="card-features">
+                  <Label text="• Shipment management and tracking" styleClass="feature-item"/>
+                  <Label text="• Courier management and tracking" styleClass="feature-item"/>
+                  <Label text="• Performance analytics and reports" styleClass="feature-item"/>
+                </VBox>
+                
+                <Button text="Access Admin Panel" onAction="#onAdminSelect" 
+                        styleClass="card-button admin-button" maxWidth="Infinity"/>
+              </VBox>
+              
+              <!-- Courier Card -->
+              <VBox spacing="20" alignment="CENTER" styleClass="form-card" 
+                    onMouseClicked="#onCourierSelect">
+                
+                <VBox spacing="20" alignment="CENTER" styleClass="card-header">
+                  <ImageView fitHeight="24" fitWidth="24" styleClass="card-icon">
+                    <image>
+                      <Image url="@../images/truck.png"/>
+                    </image>
+                  </ImageView>
+                  <Label text="Courier Dashboard" styleClass="card-title"/>
+                </VBox>
+                
+                <VBox spacing="8" styleClass="card-features">
+                  <Label text="• Active delivery assignments" styleClass="feature-item"/>
+                  <Label text="• Real-time status updates" styleClass="feature-item"/>
+                  <Label text="• Performance tracking" styleClass="feature-item"/>
+                </VBox>
+                
+                <Button text="Access Courier App" onAction="#onCourierSelect" 
+                        styleClass="card-button courier-button" maxWidth="Infinity"/>
+              </VBox>
+              
+            </HBox>
           </VBox>
           
-        </HBox>
-        
-        <!-- Footer -->
-        <Label text="© 2025 Tubes 2 OOP - ZZZ" 
-               styleClass="footer-text"/>
-        
-      </VBox>
-
-      <!-- Step 2a: Courier Login Form -->
-      <VBox spacing="24" alignment="CENTER" fx:id="courierPane" visible="false" styleClass="login-form-container">
-        <VBox spacing="20" alignment="CENTER" styleClass="form-card">
-          
-          <VBox spacing="12" alignment="CENTER" styleClass="form-header">
-            <ImageView fitHeight="24" fitWidth="24" styleClass="form-icon">
-              <Image url="@../images/truck.png"/>
-            </ImageView>
-            <Label text="Courier Login" styleClass="form-title"/>
-            <Label text="Enter your details to access the courier dashboard" styleClass="form-subtitle"/>
-          </VBox>
-          
-          <VBox spacing="16" styleClass="form-fields">
-            <VBox spacing="6">
-              <Label text="Full Name" styleClass="field-label"/>
-              <TextField fx:id="fullNameField" promptText="Enter your full name..." 
-                        styleClass="form-input" maxWidth="320"/>
-            </VBox>
-          </VBox>
-          
-          <HBox spacing="12" alignment="CENTER" styleClass="form-actions">
-            <Button text="Back" onAction="#onBackToSelection" styleClass="primary-button"/>
-            <Button text="Login" onAction="#onCourierLogin" styleClass="primary-button"/>
-          </HBox>
+          <!-- Footer -->
+          <Label text="© 2025 Tubes 2 OOP - ZZZ" 
+                 styleClass="footer-text"/>
           
         </VBox>
-      </VBox>
 
-      <!-- Step 2b: Admin Login Form -->
-      <VBox spacing="24" alignment="CENTER" fx:id="adminPane" visible="false" styleClass="login-form-container">
-        <VBox spacing="20" alignment="CENTER" styleClass="form-card">
-          
-          <VBox spacing="12" alignment="CENTER" styleClass="form-header">
-            <ImageView fitHeight="24" fitWidth="24" styleClass="form-icon">
-              <Image url="@../images/users.png"/>
-            </ImageView>
-            <Label text="Admin Login" styleClass="form-title"/>
-            <Label text="Enter your credentials to access the admin dashboard" styleClass="form-subtitle"/>
-          </VBox>
-          
-          <VBox spacing="16" styleClass="form-fields">
-            <VBox spacing="6">
-              <Label text="Username" styleClass="field-label"/>
-              <TextField fx:id="userField" promptText="Enter your username..." 
-                        styleClass="form-input" maxWidth="320"/>
+        <!-- Step 2a: Courier Login Form -->
+        <VBox spacing="24" alignment="CENTER" fx:id="courierPane" visible="false" styleClass="login-form-container">
+          <VBox spacing="20" alignment="CENTER" styleClass="form-card">
+            
+            <VBox spacing="12" alignment="CENTER" styleClass="form-header">
+              <ImageView fitHeight="32" fitWidth="32" styleClass="form-icon">
+                <image>
+                  <Image url="@../images/truck.png"/>
+                </image>
+              </ImageView>
+              <Label text="Courier Login" styleClass="form-title"/>
+              <Label text="Enter your details to access the courier dashboard" styleClass="form-subtitle"/>
             </VBox>
             
-            <VBox spacing="6">
-              <Label text="Password" styleClass="field-label"/>
-              <PasswordField fx:id="passField" promptText="Enter your password..." 
-                           styleClass="form-input" maxWidth="320"/>
+            <VBox spacing="16" styleClass="form-fields">
+              <VBox spacing="6">
+                <Label text="Full Name" styleClass="field-label"/>
+                <TextField fx:id="fullNameField" promptText="Enter your full name..." 
+                          styleClass="form-input" maxWidth="320"/>
+              </VBox>
             </VBox>
+            
+            <HBox spacing="12" alignment="CENTER" styleClass="form-actions">
+              <Button text="Back" onAction="#onBackToSelection" styleClass="secondary-button"/>
+              <Button text="Login" onAction="#onCourierLogin" styleClass="primary-button"/>
+            </HBox>
+            
           </VBox>
-          
-          <HBox spacing="12" alignment="CENTER" styleClass="form-actions">
-            <Button text="Back" onAction="#onBackToSelection" styleClass="primary-button"/>
-            <Button text="Login" onAction="#onAdminLogin" styleClass="primary-button"/>
-          </HBox>
-          
         </VBox>
-      </VBox>
 
-    </StackPane>
+        <!-- Step 2b: Admin Login Form -->
+        <VBox spacing="24" alignment="CENTER" fx:id="adminPane" visible="false" styleClass="login-form-container">
+          <VBox spacing="20" alignment="CENTER" styleClass="form-card">
+            
+            <VBox spacing="12" alignment="CENTER" styleClass="form-header">
+              <ImageView fitHeight="32" fitWidth="32" styleClass="form-icon">
+                <image>
+                  <Image url="@../images/users.png"/>
+                </image>
+              </ImageView>
+              <Label text="Admin Login" styleClass="form-title"/>
+              <Label text="Enter your credentials to access the admin dashboard" styleClass="form-subtitle"/>
+            </VBox>
+            
+            <VBox spacing="16" styleClass="form-fields">
+              <VBox spacing="6">
+                <Label text="Username" styleClass="field-label"/>
+                <TextField fx:id="userField" promptText="Enter your username..." 
+                          styleClass="form-input" maxWidth="320"/>
+              </VBox>
+              
+              <VBox spacing="6">
+                <Label text="Password" styleClass="field-label"/>
+                <PasswordField fx:id="passField" promptText="Enter your password..." 
+                             styleClass="form-input" maxWidth="320"/>
+              </VBox>
+            </VBox>
+            
+            <HBox spacing="12" alignment="CENTER" styleClass="form-actions">
+              <Button text="Back" onAction="#onBackToSelection" styleClass="secondary-button"/>
+              <Button text="Login" onAction="#onAdminLogin" styleClass="primary-button"/>
+            </HBox>
+            
+          </VBox>
+        </VBox>
+
+      </StackPane>
+    </ScrollPane>
   </center>
 </BorderPane>
