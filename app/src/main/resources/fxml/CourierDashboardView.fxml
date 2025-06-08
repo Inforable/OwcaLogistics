@@ -12,6 +12,10 @@
             fx:controller="com.owca.logistics.controller.CourierDashboardController"
             styleClass="dashboard-container">
    
+    <top>
+        <fx:include source="components/TopbarComponent.fxml" fx:id="topbar"/>
+    </top>
+
    <left>
         <HBox>
            <children>
