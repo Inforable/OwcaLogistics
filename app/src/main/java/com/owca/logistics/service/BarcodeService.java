@@ -2,28 +2,118 @@ package com.owca.logistics.service;
 
 import javafx.scene.image.Image;
 import javafx.scene.image.PixelReader;
+import java.awt.image.BufferedImage;
+import java.awt.Dimension;
 
 public class BarcodeService {
     
     private boolean isScanning = false;
-    private boolean useSimulation = false; // Ubah ke false supaya real detection
+    private boolean useSimulation = false;
+    private CameraService cameraService;
     
     public BarcodeService() {
-        System.out.println("BarcodeService initialized - Real barcode detection mode");
+        System.out.println("BarcodeService initialized - Real barcode detection mode with camera support");
         useSimulation = false;
+        cameraService = new CameraService();
     }
     
     public boolean isUsingSimulation() {
         return useSimulation;
     }
     
+    // Camera integration methods
+    public CameraService getCameraService() {
+        return cameraService;
+    }
+    
+    public boolean startCameraCapture(javafx.scene.image.ImageView imageView, java.util.function.Consumer<String> onBarcodeDetected) {
+        if (!cameraService.isCameraAvailable()) {
+            System.err.println("No camera available for barcode scanning");
+            return false;
+        }
+        return cameraService.startCamera(imageView, onBarcodeDetected);
+    }
+    
+    public void stopCameraCapture() {
+        cameraService.stopCamera();
+    }
+    
+    public boolean isCameraActive() {
+        return cameraService.isCameraRunning();
+    }
+    
+    public boolean isCameraAvailable() {
+        return cameraService.isCameraAvailable();
+    }
+    
+    // Enhanced barcode scanning from JavaFX Image
     public String scanBarcodeFromImage(Image image) {
         if (image == null) {
             return null;
         }
         
-        // Real barcode detection dari image
-        return detectBarcodeFromImage(image);
+        try {
+            // Try real barcode detection first
+            String realBarcode = detectBarcodeFromImage(image);
+            if (realBarcode != null) {
+                return realBarcode;
+            }
+            
+            // If real detection fails, try ZXing with converted image
+            BufferedImage bufferedImage = convertFXImageToBufferedImage(image);
+            if (bufferedImage != null) {
+                return decodeBarcode(bufferedImage);
+            }
+            
+        } catch (Exception e) {
+            System.err.println("Error scanning barcode from image: " + e.getMessage());
+        }
+        
+        return null;
+    }
+    
+    private BufferedImage convertFXImageToBufferedImage(javafx.scene.image.Image fxImage) {
+        int width = (int) fxImage.getWidth();
+        int height = (int) fxImage.getHeight();
+        
+        BufferedImage bufferedImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        
+        javafx.scene.image.PixelReader pixelReader = fxImage.getPixelReader();
+        
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                javafx.scene.paint.Color fxColor = pixelReader.getColor(x, y);
+                int rgb = ((int)(fxColor.getRed() * 255) << 16) |
+                         ((int)(fxColor.getGreen() * 255) << 8) |
+                         (int)(fxColor.getBlue() * 255);
+                bufferedImage.setRGB(x, y, rgb);
+            }
+        }
+        
+        return bufferedImage;
+    }
+    
+    private String decodeBarcode(BufferedImage image) {
+        try {
+            // Use ZXing for barcode detection
+            com.google.zxing.LuminanceSource source = new BufferedImageLuminanceSource(image);
+            com.google.zxing.BinaryBitmap bitmap = new com.google.zxing.BinaryBitmap(new com.google.zxing.common.HybridBinarizer(source));
+            
+            com.google.zxing.MultiFormatReader reader = new com.google.zxing.MultiFormatReader();
+            com.google.zxing.Result result = reader.decode(bitmap);
+            
+            String barcodeText = result.getText();
+            
+            // Validate EAN-13 format
+            if (barcodeText != null && barcodeText.matches("\\d{13}")) {
+                return barcodeText;
+            }
+            
+        } catch (Exception e) {
+            // No barcode found
+        }
+        
+        return null;
     }
     
     private String detectBarcodeFromImage(Image image) {
@@ -48,7 +138,7 @@ public class BarcodeService {
                     return extractedBarcode;
                 }
                 
-                // Kalau ga bisa extract exact number, return null (no barcode found)
+                // Kalau ga bisa extract exact number, return null
                 return null;
             }
             
@@ -207,7 +297,7 @@ public class BarcodeService {
         return "8001234567890"; // Sample detected barcode
     }
     
-    // Method yang sudah ada sebelumnya tetap sama
+    // Existing methods tetap sama
     public String generateSampleBarcode(String itemType) {
         if (itemType == null) {
             return "8001234567890";
@@ -296,8 +386,9 @@ public class BarcodeService {
     public BarcodeInfo validateBarcode(String barcode) {
         boolean isValid = isValidEAN13(barcode);
         String itemType = getItemTypeFromBarcode(barcode);
+        String errorMessage = isValid ? null : "Invalid EAN-13 format. Must be 13 digits.";
         
-        return new BarcodeInfo(barcode, isValid, "EAN-13", itemType);
+        return new BarcodeInfo(barcode, isValid, "EAN-13", itemType, errorMessage);
     }
     
     public static class BarcodeInfo {
@@ -305,18 +396,25 @@ public class BarcodeService {
         private boolean valid;
         private String format;
         private String itemType;
+        private String errorMessage;
         
         public BarcodeInfo(String barcode, boolean valid, String format, String itemType) {
+            this(barcode, valid, format, itemType, null);
+        }
+        
+        public BarcodeInfo(String barcode, boolean valid, String format, String itemType, String errorMessage) {
             this.barcode = barcode;
             this.valid = valid;
             this.format = format;
             this.itemType = itemType;
+            this.errorMessage = errorMessage;
         }
         
         public String getBarcode() { return barcode; }
         public boolean isValid() { return valid; }
         public String getFormat() { return format; }
         public String getItemType() { return itemType; }
+        public String getErrorMessage() { return errorMessage; }
         
         @Override
         public String toString() {

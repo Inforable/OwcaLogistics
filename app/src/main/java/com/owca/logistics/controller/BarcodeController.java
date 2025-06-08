@@ -1,6 +1,7 @@
 package com.owca.logistics.controller;
 
 import com.owca.logistics.service.BarcodeService;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.*;
@@ -24,6 +25,11 @@ public class BarcodeController {
     @FXML private Label itemTypeLabel;
     @FXML private Button useResultButton;
     @FXML private Button cancelButton;
+
+
+    @FXML private Button startCameraButton;
+    @FXML private Button stopCameraButton;
+    @FXML private Label cameraStatusLabel;
     
     private BarcodeService barcodeService;
     private String lastValidBarcode;
@@ -43,6 +49,11 @@ public class BarcodeController {
         useResultButton.setDisable(true);
         scanButton.setDisable(true);
         
+        // Setup camera buttons
+        if (stopCameraButton != null) {
+            stopCameraButton.setDisable(true);
+        }
+        
         // Setup sample type combo box dengan semua item types
         sampleTypeComboBox.getItems().addAll("Electronics", "Clothing", "Books", "Footwear", "Food", "Health & Beauty");
         sampleTypeComboBox.setValue("Electronics");
@@ -50,6 +61,31 @@ public class BarcodeController {
         // Set initial state
         barcodeResultLabel.setText("Barcode: Not detected");
         itemTypeLabel.setText("Item Type: Choose scanning method above");
+        
+        // Set camera status if available
+        if (cameraStatusLabel != null) {
+            try {
+                if (barcodeService.isCameraAvailable()) {
+                    cameraStatusLabel.setText("Camera: Ready");
+                    System.out.println("Camera available and ready");
+                } else {
+                    cameraStatusLabel.setText("Camera: Not available");
+                    System.out.println("Camera not available - possible causes:");
+                    System.out.println("  1. No webcam connected");
+                    System.out.println("  2. Webcam being used by another app");
+                    System.out.println("  3. Permission denied");
+                    System.out.println("  4. Driver issues");
+                    
+                    if (startCameraButton != null) {
+                        startCameraButton.setDisable(true);
+                    }
+                }
+            } catch (Exception e) {
+                cameraStatusLabel.setText("Camera: Error - " + e.getMessage());
+                System.err.println("Camera initialization error: " + e.getMessage());
+                e.printStackTrace();
+            }
+        }
         
         // Show simulation mode info if applicable
         if (barcodeService.isUsingSimulation()) {
@@ -60,6 +96,67 @@ public class BarcodeController {
     
     public void setResultHandler(BarcodeResultHandler handler) {
         this.resultHandler = handler;
+    }
+    
+    // Camera methods
+    @FXML
+    private void startCamera() {
+        if (!barcodeService.isCameraAvailable()) {
+            showAlert(Alert.AlertType.ERROR, "Camera Not Available", 
+                "No camera detected on this system. Please connect a camera or use image file scanning instead.");
+            return;
+        }
+        
+        boolean started = barcodeService.startCameraCapture(imageView, this::onCameraDetectedBarcode);
+        
+        if (started) {
+            if (startCameraButton != null) startCameraButton.setDisable(true);
+            if (stopCameraButton != null) stopCameraButton.setDisable(false);
+            loadImageButton.setDisable(true);
+            scanButton.setDisable(true);
+            if (cameraStatusLabel != null) cameraStatusLabel.setText("Camera: Running - Position barcode in view");
+            
+            showAlert(Alert.AlertType.INFORMATION, "Camera Started", 
+                "Camera started successfully. Position barcode in front of camera for automatic detection.");
+        } else {
+            showAlert(Alert.AlertType.ERROR, "Camera Error", 
+                "Failed to start camera. Please check if camera is available and not used by other applications.");
+        }
+    }
+    
+    @FXML
+    private void stopCamera() {
+        barcodeService.stopCameraCapture();
+        
+        if (startCameraButton != null) startCameraButton.setDisable(false);
+        if (stopCameraButton != null) stopCameraButton.setDisable(true);
+        loadImageButton.setDisable(false);
+        scanButton.setDisable(false);
+        if (cameraStatusLabel != null) cameraStatusLabel.setText("Camera: Stopped");
+        
+        imageView.setImage(null);
+        currentImage = null;
+    }
+    
+    private void onCameraDetectedBarcode(String barcode) {
+        Platform.runLater(() -> {
+            if (barcodeService.isValidEAN13(barcode)) {
+                lastValidBarcode = barcode;
+                lastItemType = barcodeService.getItemTypeFromBarcode(barcode);
+                
+                barcodeResultLabel.setText("Barcode: " + barcode);
+                itemTypeLabel.setText("Item Type: " + lastItemType);
+                useResultButton.setDisable(false);
+                barcodeInputField.setText(barcode);
+                
+                // Auto stop camera after detection
+                stopCamera();
+                
+                showAlert(Alert.AlertType.INFORMATION, "Barcode Detected", 
+                    String.format("Successfully detected from camera!\n\nBarcode: %s\nItem Type: %s", 
+                        barcode, lastItemType));
+            }
+        });
     }
     
     @FXML
@@ -77,6 +174,11 @@ public class BarcodeController {
     
     @FXML
     private void loadImage() {
+        // Stop camera if running
+        if (barcodeService.isCameraActive()) {
+            stopCamera();
+        }
+        
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Select Image with Barcode");
         fileChooser.getExtensionFilters().addAll(
@@ -92,8 +194,8 @@ public class BarcodeController {
                 imageView.setImage(currentImage);
                 scanButton.setDisable(false);
                 
-                showAlert(Alert.AlertType.INFORMATION, "Image Loaded", 
-                    "Image loaded successfully. Click 'Scan Barcode' to detect barcode from the image.");
+                barcodeResultLabel.setText("Barcode: Image loaded, click Scan to detect");
+                itemTypeLabel.setText("Item Type: Pending scan");
                 
             } catch (Exception e) {
                 showAlert(Alert.AlertType.ERROR, "Error", "Failed to load image: " + e.getMessage());
@@ -104,7 +206,7 @@ public class BarcodeController {
     @FXML
     private void scanBarcode() {
         if (currentImage == null) {
-            showAlert(Alert.AlertType.WARNING, "No Image", "Please load an image first.");
+            showAlert(Alert.AlertType.WARNING, "No Image", "Please load an image first or use camera capture.");
             return;
         }
         
@@ -115,19 +217,18 @@ public class BarcodeController {
         try {
             String barcode = barcodeService.scanBarcodeFromImage(currentImage);
             
-            if (barcode != null) {
+            if (barcode != null && !barcode.isEmpty()) {
                 lastValidBarcode = barcode;
                 lastItemType = barcodeService.getItemTypeFromBarcode(barcode);
                 
                 barcodeResultLabel.setText("Barcode: " + barcode);
                 itemTypeLabel.setText("Item Type: " + lastItemType);
                 useResultButton.setDisable(false);
+                barcodeInputField.setText(barcode);
                 
                 showAlert(Alert.AlertType.INFORMATION, "Barcode Detected", 
                     String.format("Successfully detected EAN-13 barcode!\n\nBarcode: %s\nItem Type: %s", 
                         barcode, lastItemType));
-                
-                barcodeInputField.setText(barcode);
                 
             } else {
                 // No barcode found
@@ -157,9 +258,11 @@ public class BarcodeController {
     private void validateManualBarcode() {
         String barcode = barcodeInputField.getText().trim();
         
-        if (barcodeService.isValidEAN13(barcode)) {
+        BarcodeService.BarcodeInfo info = barcodeService.validateBarcode(barcode);
+        
+        if (info.isValid()) {
             lastValidBarcode = barcode;
-            lastItemType = barcodeService.getItemTypeFromBarcode(barcode);
+            lastItemType = info.getItemType();
             
             barcodeResultLabel.setText("Barcode: " + barcode);
             itemTypeLabel.setText("Item Type: " + lastItemType);
@@ -175,6 +278,7 @@ public class BarcodeController {
             useResultButton.setDisable(true);
             
             showAlert(Alert.AlertType.ERROR, "Invalid EAN-13", 
+                info.getErrorMessage() != null ? info.getErrorMessage() : 
                 "Invalid EAN-13 barcode format.\n\nRequired: 13 digits (e.g., 8001234567890)");
         }
     }
@@ -183,15 +287,21 @@ public class BarcodeController {
     private void useResult() {
         if (lastValidBarcode != null && resultHandler != null) {
             resultHandler.onBarcodeScanned(lastValidBarcode, lastItemType);
-            
-            Stage stage = (Stage) useResultButton.getScene().getWindow();
-            stage.close();
+            closeDialog();
         }
     }
     
     @FXML
     private void cancel() {
-        Stage stage = (Stage) cancelButton.getScene().getWindow();
+        // Stop camera if running
+        if (barcodeService.isCameraActive()) {
+            stopCamera();
+        }
+        closeDialog();
+    }
+    
+    private void closeDialog() {
+        Stage stage = (Stage) root.getScene().getWindow();
         stage.close();
     }
     
@@ -200,7 +310,7 @@ public class BarcodeController {
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);
-        alert.showAndWait();
+        alert.show();
     }
 
     @FXML
@@ -209,8 +319,13 @@ public class BarcodeController {
         String sampleBarcode = (String) source.getUserData();
         
         if (sampleBarcode != null) {
+            lastValidBarcode = sampleBarcode;
+            lastItemType = barcodeService.getItemTypeFromBarcode(sampleBarcode);
+            
             barcodeInputField.setText(sampleBarcode);
-            validateManualBarcode();
+            barcodeResultLabel.setText("Barcode: " + sampleBarcode + " (Sample)");
+            itemTypeLabel.setText("Item Type: " + lastItemType);
+            useResultButton.setDisable(false);
         }
     }
 }
