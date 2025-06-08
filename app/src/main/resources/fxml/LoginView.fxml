@@ -118,7 +118,7 @@
             </VBox>
             
             <HBox spacing="12" alignment="CENTER" styleClass="form-actions">
-              <Button text="Back" onAction="#onBackToSelection" styleClass="secondary-button"/>
+              <Button text="Back" onAction="#onBackToSelection" styleClass="primary-button"/>
               <Button text="Login" onAction="#onCourierLogin" styleClass="primary-button"/>
             </HBox>
             
@@ -154,7 +154,7 @@
             </VBox>
             
             <HBox spacing="12" alignment="CENTER" styleClass="form-actions">
-              <Button text="Back" onAction="#onBackToSelection" styleClass="secondary-button"/>
+              <Button text="Back" onAction="#onBackToSelection" styleClass="primary-button"/>
               <Button text="Login" onAction="#onAdminLogin" styleClass="primary-button"/>
             </HBox>
             

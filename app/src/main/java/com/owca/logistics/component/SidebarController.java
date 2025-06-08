@@ -33,7 +33,7 @@ import javafx.scene.layout.HBox;
 
 public class SidebarController {
 
-    @FXML private VBox sidebarRoot;
+    @FXML public VBox sidebarRoot;
     @FXML private Label sidebarTitle;
     @FXML private Label usernameLabel;
     @FXML private Label fullnameLabel;
@@ -43,8 +43,6 @@ public class SidebarController {
     @FXML private Button dashboardButton;
     @FXML private Button couriersButton;
     @FXML private Button deliveriesButton;
-    @FXML private Button routesButton;
-    @FXML private Button vehiclesButton;
     @FXML private Button parcelsButton;
     @FXML private Button notificationsButton;
     @FXML private Button settingsButton;
@@ -95,12 +93,6 @@ public class SidebarController {
         
         deliveriesButton.setVisible(!isCourier);
         deliveriesButton.setManaged(!isCourier);
-        
-        routesButton.setVisible(false);
-        routesButton.setManaged(false);
-        
-        vehiclesButton.setVisible(false);
-        vehiclesButton.setManaged(false);
         
         parcelsButton.setVisible(!isCourier);
         parcelsButton.setManaged(!isCourier);

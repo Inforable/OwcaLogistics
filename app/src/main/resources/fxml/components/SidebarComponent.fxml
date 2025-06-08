@@ -54,18 +54,6 @@
                 </graphic>
                 <userData>Deliveries</userData>
             </Button>
-            <Button fx:id="routesButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Routes">
-                <graphic>
-                    <ImageView fitHeight="16" fitWidth="16"><Image url="@/images/map-pin.png" /></ImageView>
-                </graphic>
-                <userData>Routes</userData>
-            </Button>
-            <Button fx:id="vehiclesButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Vehicles">
-                <graphic>
-                    <ImageView fitHeight="16" fitWidth="16"><Image url="@/images/truck.png" /></ImageView>
-                </graphic>
-                <userData>Vehicles</userData>
-            </Button>
             <Button fx:id="parcelsButton" styleClass="sidebar-nav-button" onAction="#handleNavigationClick" text="Parcels">
                 <graphic>
                     <ImageView fitHeight="16" fitWidth="16"><Image url="@/images/package-2.png" /></ImageView>

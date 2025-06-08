@@ -9,7 +9,7 @@
 
     <Label text="Shipment Preview" styleClass="section-title"/>
     
-    <TableView fx:id="shipmentTable" prefHeight="200" styleClass="shipments-table">
+    <TableView fx:id="shipmentTable" prefHeight="200" styleClass="couriers-table">
         <columns>
             <TableColumn fx:id="shipmentIdColumn" text="Shipment ID" prefWidth="100"/>
             <TableColumn fx:id="senderColumn" text="Sender" prefWidth="150"/>

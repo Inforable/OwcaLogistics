@@ -2,6 +2,7 @@ package com.owca.logistics.controller;
 
 import com.owca.logistics.config.ServiceRegistry;
 import com.owca.logistics.component.SidebarController;
+import com.owca.logistics.component.TopbarController;
 import com.owca.logistics.enums.ShipmentStatus;
 import com.owca.logistics.model.Shipment;
 import com.owca.logistics.model.Notification;
@@ -39,7 +40,12 @@ public class CourierDashboardController {
     
     @FXML private BorderPane root;
     @FXML private SidebarController sidebarController;
+    @FXML private TopbarController topbarController;
     
+    // RESPONSIVE CONTROL
+    private String currentLayout = "";
+    private static final double MOBILE_BREAKPOINT = 768;
+
     @FXML private ComboBox<String> statusFilter;
     @FXML private TextField searchField;
 
@@ -97,6 +103,12 @@ public class CourierDashboardController {
         
         if (sidebarController != null) {
             sidebarController.setSidebarTitle("Courier Panel");
+            sidebarController.setOnNavigationSelected(this::handleNavigation);
+        }
+
+        if (topbarController != null) {
+            topbarController.setTopbarTitle("Courier Panel"); 
+            topbarController.setOnNavigationSelected(this::handleNavigation);
         }
         
         // Setup table
@@ -120,8 +132,24 @@ public class CourierDashboardController {
         
         // Load CSS
         Platform.runLater(this::loadDashboardCSS);
+        Platform.runLater(this::setupResponsiveLayout);
         
         setupNotificationListener();
+    }
+
+    private void setupResponsiveLayout() {
+        if (root.getScene() != null && root.getScene().getWindow() != null) {
+            Stage stage = (Stage) root.getScene().getWindow();
+            
+            stage.widthProperty().addListener((obs, oldVal, newVal) -> {
+                handleResponsiveLayout(newVal.doubleValue());
+            });
+            
+            // Initial check
+            handleResponsiveLayout(stage.getWidth());
+        } else {
+            Platform.runLater(this::setupResponsiveLayout);
+        }
     }
 
     private void setupNotificationListener() {
@@ -136,6 +164,63 @@ public class CourierDashboardController {
             }
             else System.out.println("Emang gada notif ae");
         });
+    }
+
+    private void handleResponsiveLayout(double width) {
+        Platform.runLater(() -> {
+            String newLayout = width <= MOBILE_BREAKPOINT ? "mobile" : "desktop";
+            
+            if (!newLayout.equals(currentLayout)) {
+                currentLayout = newLayout;
+                
+                if (newLayout.equals("mobile")) {
+                    // Show topbar, hide sidebar
+                    if (sidebarController != null && sidebarController.sidebarRoot != null) {
+                        sidebarController.sidebarRoot.setVisible(false);
+                        sidebarController.sidebarRoot.setManaged(false);
+                    }
+                    if (topbarController != null && topbarController.topbarRoot != null) {
+                        topbarController.topbarRoot.setVisible(true);
+                        topbarController.topbarRoot.setManaged(true);
+                    }
+                    System.out.println("📱 Courier Dashboard: Switched to mobile - showing topbar");
+                } else {
+                    // Show sidebar, hide topbar
+                    if (sidebarController != null && sidebarController.sidebarRoot != null) {
+                        sidebarController.sidebarRoot.setVisible(true);
+                        sidebarController.sidebarRoot.setManaged(true);
+                    }
+                    if (topbarController != null && topbarController.topbarRoot != null) {
+                        topbarController.topbarRoot.setVisible(false);
+                        topbarController.topbarRoot.setManaged(false);
+                    }
+                    System.out.println("🖥️ Courier Dashboard: Switched to desktop - showing sidebar");
+                }
+            }
+        });
+    }
+
+    private void handleNavigation(String navItem) {
+        System.out.println("📍 Courier Navigation: " + navItem);
+        
+        // ✅ Sync selection between sidebar and topbar
+        if (sidebarController != null) {
+            sidebarController.selectNavigationItem(navItem);
+        }
+        if (topbarController != null) {
+            topbarController.selectNavigationItem(navItem);
+        }
+        
+        // ✅ For courier, probably only Dashboard is available
+        // But you can add more cases if needed
+        switch (navItem) {
+            case "Dashboard":
+                // Already showing dashboard
+                break;
+            default:
+                System.out.println("⚠️ Navigation item not available for courier: " + navItem);
+                // Stay on dashboard
+        }
     }
 
     private void showToastNotification(Notification notification) {

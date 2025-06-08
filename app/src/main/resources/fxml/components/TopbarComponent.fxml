@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+
+<VBox fx:id="topbarRoot" styleClass="topbar-container"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.owca.logistics.component.TopbarController">
+
+    <!-- Main Top Navigation Bar -->
+    <HBox styleClass="topbar-main" spacing="12" alignment="CENTER_LEFT">
+        <padding>
+            <Insets top="8.0" bottom="8.0" left="16.0" right="16.0" />
+        </padding>
+
+        <!-- Hamburger Menu Button -->
+        <Button fx:id="hamburgerButton" styleClass="hamburger-button" onAction="#toggleMobileMenu" text="☰" />
+
+        <!-- Logo and Brand -->
+        <StackPane styleClass="topbar-logo-container">
+            <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                <image>
+                    <Image url="@/images/logo.png" />
+                </image>
+            </ImageView>
+        </StackPane>
+        
+        <VBox alignment="CENTER_LEFT">
+            <Label text="O.W.C.A Logistics" styleClass="topbar-brand-title" />
+            <Label fx:id="topbarTitle" text="Role" styleClass="topbar-role" />
+        </VBox>
+        
+        <!-- Spacer -->
+        <HBox HBox.hgrow="ALWAYS" />
+        
+        <!-- User Profile (Small) -->
+        <StackPane styleClass="topbar-profile-container" onMouseClicked="#handleUserInfoClick">
+            <cursor>
+                <Cursor fx:constant="HAND" />
+            </cursor>
+            <ImageView fx:id="topbarProfileImage" fitHeight="32.0" fitWidth="32.0" 
+                    pickOnBounds="true" preserveRatio="true" smooth="true"
+                    styleClass="topbar-profile-image">
+                <image>
+                    <Image url="@/images/admin_pfp.png" />
+                </image>
+            </ImageView>
+        </StackPane>
+    </HBox>
+
+    <!-- Mobile Dropdown Menu (Initially Hidden) -->
+    <VBox fx:id="mobileMenuContainer" styleClass="mobile-menu-container" visible="false" managed="false">
+        
+        <!-- Navigation Section with GridPane -->
+        <VBox spacing="8" styleClass="mobile-nav-section">
+            <padding>
+                <Insets top="16.0" bottom="16.0" left="16.0" right="16.0" />
+            </padding>
+            
+            <Label styleClass="mobile-category-label" text="Management" />
+            
+            <!-- ✅ NEW: GridPane for 2x3 layout -->
+            <GridPane styleClass="mobile-nav-grid" hgap="12" vgap="12">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="33.33" />
+                    <ColumnConstraints percentWidth="33.33" />
+                    <ColumnConstraints percentWidth="33.33" />
+                </columnConstraints>
+                
+                <!-- Row 1 -->
+                <Button fx:id="dashboardButton" styleClass="mobile-nav-button grid-button" 
+                        onAction="#handleNavigationClick" text="Dashboard" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <graphic>
+                        <ImageView fitHeight="20" fitWidth="20"><Image url="@/images/chart-column.png" /></ImageView>
+                    </graphic>
+                    <userData>Dashboard</userData>
+                    <padding>
+                        <Insets top="16.0" bottom="16.0" left="12.0" right="12.0" />
+                    </padding>
+                </Button>
+                
+                <Button fx:id="couriersButton" styleClass="mobile-nav-button grid-button" 
+                        onAction="#handleNavigationClick" text="Couriers" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <graphic>
+                        <ImageView fitHeight="20" fitWidth="20"><Image url="@/images/users.png" /></ImageView>
+                    </graphic>
+                    <userData>Couriers</userData>
+                    <padding>
+                        <Insets top="16.0" bottom="16.0" left="12.0" right="12.0" />
+                    </padding>
+                </Button>
+                
+                <Button fx:id="deliveriesButton" styleClass="mobile-nav-button grid-button" 
+                        onAction="#handleNavigationClick" text="Shipments" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <graphic>
+                        <ImageView fitHeight="20" fitWidth="20"><Image url="@/images/package.png" /></ImageView>
+                    </graphic>
+                    <userData>Deliveries</userData>
+                    <padding>
+                        <Insets top="16.0" bottom="16.0" left="12.0" right="12.0" />
+                    </padding>
+                </Button>
+                
+                <!-- Row 2 -->
+                <Button fx:id="parcelsButton" styleClass="mobile-nav-button grid-button" 
+                        onAction="#handleNavigationClick" text="Parcels" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <graphic>
+                        <ImageView fitHeight="20" fitWidth="20"><Image url="@/images/package-2.png" /></ImageView>
+                    </graphic>
+                    <userData>Parcels</userData>
+                    <padding>
+                        <Insets top="16.0" bottom="16.0" left="12.0" right="12.0" />
+                    </padding>
+                </Button>
+                
+                <Button fx:id="notificationsButton" styleClass="mobile-nav-button grid-button" 
+                        onAction="#handleNavigationClick" text="Notifications" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <graphic>
+                        <ImageView fitHeight="20" fitWidth="20"><Image url="@/images/bell.png" /></ImageView>
+                    </graphic>
+                    <userData>Notifications</userData>
+                    <padding>
+                        <Insets top="16.0" bottom="16.0" left="12.0" right="12.0" />
+                    </padding>
+                </Button>
+                
+                <Button fx:id="settingsButton" styleClass="mobile-nav-button grid-button" 
+                        onAction="#handleNavigationClick" text="Settings" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                    <graphic>
+                        <ImageView fitHeight="20" fitWidth="20"><Image url="@/images/settings.png" /></ImageView>
+                    </graphic>
+                    <userData>Settings</userData>
+                    <padding>
+                        <Insets top="16.0" bottom="16.0" left="12.0" right="12.0" />
+                    </padding>
+                </Button>
+            </GridPane>
+        </VBox>
+
+        <!-- User Info Section -->
+        <HBox styleClass="mobile-user-info-section" spacing="12" onMouseClicked="#handleUserInfoClick">
+            <cursor>
+                <Cursor fx:constant="HAND" />
+            </cursor>
+            <padding>
+                <Insets top="12.0" bottom="12.0" left="16.0" right="16.0" />
+            </padding>
+            
+            <StackPane styleClass="mobile-user-profile-container" prefWidth="40" prefHeight="40">
+                <ImageView fx:id="mobileUserProfileImage" fitHeight="36.0" fitWidth="36.0" 
+                        pickOnBounds="true" preserveRatio="true" smooth="true"
+                        styleClass="mobile-user-profile-image">
+                    <image>
+                        <Image url="@/images/admin_pfp.png" />
+                    </image>
+                </ImageView>
+            </StackPane>
+            
+            <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                <Label fx:id="fullnameLabel" text="Fullname" styleClass="mobile-fullname" />
+                <Label fx:id="usernameLabel" text="Username" styleClass="mobile-username" />
+            </VBox>
+            
+            <!-- Logout Button -->
+            <Button text="Logout" styleClass="mobile-logout-button" onAction="#handleLogout" />
+        </HBox>
+    </VBox>
+
+    <!-- Overlay Background (for when menu is open) -->
+    <StackPane fx:id="overlayBackground" styleClass="mobile-overlay-background" 
+               visible="false" managed="false" onMouseClicked="#closeMobileMenu" />
+
+</VBox>
