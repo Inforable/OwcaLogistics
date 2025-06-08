@@ -87,6 +87,27 @@ public class ShipmentTablePreviewController {
         }
     }
 
+    @FXML
+    private void handleRefresh() {
+        try {
+            System.out.println("Refreshing shipment table...");
+            shipmentTable.getItems().clear();
+            loadRecentShipments();
+            System.out.println("Shipment table refreshed successfully");
+        } catch (Exception e) {
+            System.err.println("Failed to refresh shipment table: " + e.getMessage());
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Refresh Error");
+            alert.setHeaderText("Failed to refresh shipment data");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
+        }
+    }
+
+    public void refresh() {
+        handleRefresh();
+    }
+
     public TableView<Shipment> getShipmentTable() {
         return shipmentTable;
     }

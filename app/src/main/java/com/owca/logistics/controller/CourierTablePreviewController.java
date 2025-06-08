@@ -47,7 +47,6 @@ public class CourierTablePreviewController {
                 }
             }
         });
-        
     }
 
     public void loadRecentCouriers() {
@@ -61,6 +60,27 @@ public class CourierTablePreviewController {
         } catch (Exception e) {
             System.err.println("Failed to load couriers: " + e.getMessage());
         }
+    }
+
+    @FXML
+    private void handleRefresh() {
+        try {
+            System.out.println("Refreshing courier table...");
+            courierTable.getItems().clear();
+            loadRecentCouriers();
+            System.out.println("Courier table refreshed successfully");
+        } catch (Exception e) {
+            System.err.println("Failed to refresh courier table: " + e.getMessage());
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Refresh Error");
+            alert.setHeaderText("Failed to refresh courier data");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
+        }
+    }
+
+    public void refresh() {
+        handleRefresh();
     }
 
     public TableView<Courier> getCourierTable() {
