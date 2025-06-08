@@ -34,7 +34,7 @@ public class Parcel {
 
     // Konstruktor untuk parcel baru:
     public Parcel(String ID, Dimension dimension, float weight, String itemType) {
-        this(ID, dimension, weight, itemType, ParcelSystemStatus.REGISTERED);
+        this(ID, dimension, weight, itemType, ParcelSystemStatus.UNREGISTERED);
     }
 
     public Parcel(String ID, Dimension dimension, float weight, String itemType, ParcelSystemStatus status) {

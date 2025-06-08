@@ -53,7 +53,7 @@ public class ParcelService implements IParcelService {
         }
 
         Parcel newParcel = builder.build();
-        // Status default REGISTERED sudah diatur oleh konstruktor Parcel yang dipanggil builder.
+        // Status default UNREGISTERED sudah diatur oleh konstruktor Parcel yang dipanggil builder.
         return parcelRepository.save(newParcel);
     }
 
@@ -229,5 +229,57 @@ public class ParcelService implements IParcelService {
                 return isAvailable && !isReservedForOthers;
             })
             .collect(Collectors.toList());
+    }
+
+    public Parcel registerParcelFromBarcode(String barcode, String itemType, String description) {
+        // Generate ID parcel otomatis
+        String parcelId = generateNextParcelId();
+        
+        // Set dimensi dan berat default berdasarkan item type
+        float[] defaultDims = getDefaultDimensionsByItemType(itemType);
+        float defaultWeight = getDefaultWeightByItemType(itemType);
+        
+        return registerNewParcel(
+            parcelId,
+            defaultDims[0], // p
+            defaultDims[1], // l 
+            defaultDims[2], // t
+            "cm",
+            defaultWeight,
+            itemType,
+            description != null ? description : "Scanned: " + barcode
+        );
+    }
+
+    private float[] getDefaultDimensionsByItemType(String itemType) {
+        // Default dimensions [p, l, t] based on item type
+        switch (itemType.toLowerCase()) {
+            case "electronics":
+                return new float[]{15.0f, 10.0f, 3.0f};
+            case "clothing":
+                return new float[]{30.0f, 25.0f, 5.0f};
+            case "books":
+                return new float[]{20.0f, 15.0f, 2.0f};
+            case "footwear":
+                return new float[]{35.0f, 20.0f, 12.0f};
+            default:
+                return new float[]{20.0f, 15.0f, 5.0f}; // default
+        }
+    }
+
+    private float getDefaultWeightByItemType(String itemType) {
+        // Default weight in kg based on item type
+        switch (itemType.toLowerCase()) {
+            case "electronics":
+                return 0.5f;
+            case "clothing":
+                return 0.3f;
+            case "books":
+                return 0.4f;
+            case "footwear":
+                return 1.0f;
+            default:
+                return 0.5f; // default
+        }
     }
 }
