@@ -2,6 +2,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.image.*?>
+
 <BorderPane xmlns="http://javafx.com/javafx/11.0.1" 
             xmlns:fx="http://javafx.com/fxml/1" 
             fx:controller="com.owca.logistics.controller.AdminDashboardController"
@@ -20,31 +22,49 @@
    <center>
        <!-- Dynamic content area - will be replaced based on sidebar selection -->
        <StackPane fx:id="contentArea" styleClass="dashboard-content">
-        <VBox spacing="20" alignment="TOP_CENTER" fx:id="defaultContent">
+        <VBox spacing="20" alignment="CENTER_LEFT" fx:id="defaultContent">
+            <HBox styleClass="dashboard-header">
+                <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@/images/chart-column.png" />
+                    </image>
+                </ImageView>
+                <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                    <Label text="Admin Dashboard" styleClass="heading-2"/>
+                </VBox>
+
+                <fx:include source="DigitalClock.fxml"/> 
+                
+            </HBox>
             
             <!-- Upper Half: Table Carousel -->
-            <VBox spacing="10" alignment="CENTER">
-                <HBox spacing="10" alignment="CENTER_RIGHT">
-                    <Button text="◀" onAction="#showPreviousTable"/>
-                    <Button text="▶" onAction="#showNextTable"/>
-                </HBox>
+            <ScrollPane fitToWidth="true" styleClass="transparent-scroll-pane">
+            <VBox spacing="20" alignment="CENTER">
+                <VBox spacing="10" alignment="CENTER">
+                    <StackPane fx:id="tableCarousel" prefHeight="250"/>
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="◀" onAction="#showPreviousTable" styleClass="action-button, btn-medium"/>
+                        <Button text="▶" onAction="#showNextTable" styleClass="action-button, btn-medium"/>
+                    </HBox>
+                </VBox>
 
-                <StackPane fx:id="tableCarousel" prefHeight="250"/>
-            </VBox>
+                <!-- Separator -->
+                <Separator/>
 
-            <!-- Separator -->
-            <Separator/>
+                <!-- Lower Half: Plugin Carousel -->
+                <VBox spacing="10" alignment="CENTER">
 
-            <!-- Lower Half: Plugin Carousel -->
-            <VBox spacing="10" alignment="CENTER">
-                <HBox spacing="10" alignment="CENTER_RIGHT">
-                    <Button text="◀" onAction="#showPreviousPlugin"/>
-                    <Button text="▶" onAction="#showNextPlugin"/>
-                </HBox>
+                    <StackPane fx:id="pluginCarousel" prefHeight="250"/>
 
-                <StackPane fx:id="pluginCarousel" prefHeight="250"/>
-            </VBox>
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="◀" onAction="#showPreviousPlugin" styleClass="action-button, btn-medium"/>
+                        <Button text="▶" onAction="#showNextPlugin" styleClass="action-button, btn-medium"/>
+                    </HBox>
 
+                    <Label text=""/>
+                </VBox>
+              </VBox>  
+            </ScrollPane>
         </VBox>
     </StackPane>
 

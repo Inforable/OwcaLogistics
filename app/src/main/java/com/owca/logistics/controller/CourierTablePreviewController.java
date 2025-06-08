@@ -28,6 +28,25 @@ public class CourierTablePreviewController {
         genderColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getGender().toString()));
         dobColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getBirthDate().toString()));
         statusColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().isActive() ? "Active" : "Inactive"));
+        statusColumn.setCellFactory(column -> new TableCell<Courier, String>() {
+            @Override
+            protected void updateItem(String status, boolean empty) {
+                super.updateItem(status, empty);
+                if (empty || status == null) {
+                    setText(null);
+                    setGraphic(null);
+                } else {
+                    Label statusLabel = new Label(status);
+                    if ("Active".equals(status)) {
+                        statusLabel.getStyleClass().add("status-active");
+                    } else {
+                        statusLabel.getStyleClass().add("status-inactive");
+                    }
+                    setGraphic(statusLabel);
+                    setText(null);
+                }
+            }
+        });
         
     }
 

@@ -96,17 +96,17 @@ public class SidebarController {
         deliveriesButton.setVisible(!isCourier);
         deliveriesButton.setManaged(!isCourier);
         
-        routesButton.setVisible(!isCourier);
-        routesButton.setManaged(!isCourier);
+        routesButton.setVisible(false);
+        routesButton.setManaged(false);
         
-        vehiclesButton.setVisible(!isCourier);
-        vehiclesButton.setManaged(!isCourier);
+        vehiclesButton.setVisible(false);
+        vehiclesButton.setManaged(false);
         
         parcelsButton.setVisible(!isCourier);
         parcelsButton.setManaged(!isCourier);
         
-        notificationsButton.setVisible(!isCourier);
-        notificationsButton.setManaged(!isCourier);
+        notificationsButton.setVisible(false);
+        notificationsButton.setManaged(false);
         
         settingsButton.setVisible(!isCourier);
         settingsButton.setManaged(!isCourier);

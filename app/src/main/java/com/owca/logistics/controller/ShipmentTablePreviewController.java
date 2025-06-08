@@ -3,11 +3,11 @@ package com.owca.logistics.controller;
 import com.owca.logistics.model.Shipment;
 import com.owca.logistics.service.IShipmentService;
 import com.owca.logistics.config.ServiceRegistry;
+
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -34,6 +34,42 @@ public class ShipmentTablePreviewController {
                 return new SimpleStringProperty(data.getValue().getCreatedDate().toString());
             } else {
                 return new SimpleStringProperty("-");
+            }
+        });
+        statusColumn.setCellFactory(column -> new TableCell<Shipment, String>() {
+            @Override
+            protected void updateItem(String status, boolean empty) {
+                super.updateItem(status, empty);
+                if (empty || status == null) {
+                    setText(null);
+                    setGraphic(null);
+                } else {
+                    Label statusLabel = new Label(status);
+                    switch (status) {
+                        case "PENDING":
+                            statusLabel.getStyleClass().add("status-pending");
+                            break;
+                        case "PROCESSING":
+                            statusLabel.getStyleClass().add("status-processing");
+                            break;
+                        case "AWAITING COURIER":
+                            statusLabel.getStyleClass().add("status-awaiting-courier");
+                            break;
+                        case "SHIPPED":
+                            statusLabel.getStyleClass().add("status-shipped");
+                            break;
+                        case "ARRIVED":
+                            statusLabel.getStyleClass().add("status-arrived");
+                            break;
+                        case "FAILED":
+                            statusLabel.getStyleClass().add("status-failed");
+                            break;
+                        default:
+                            break;
+                    }
+                    setGraphic(statusLabel);
+                    setText(null);
+                }
             }
         });
     }
