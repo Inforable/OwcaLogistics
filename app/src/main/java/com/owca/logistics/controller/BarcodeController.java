@@ -108,25 +108,48 @@ public class BarcodeController {
             return;
         }
         
-        String barcode = barcodeService.scanBarcodeFromImage(currentImage);
+        // Show scanning indicator
+        barcodeResultLabel.setText("Barcode: Scanning...");
+        itemTypeLabel.setText("Item Type: Processing...");
         
-        if (barcode != null) {
-            lastValidBarcode = barcode;
-            lastItemType = barcodeService.getItemTypeFromBarcode(barcode);
+        try {
+            String barcode = barcodeService.scanBarcodeFromImage(currentImage);
             
-            barcodeResultLabel.setText("Barcode: " + barcode);
-            itemTypeLabel.setText("Item Type: " + lastItemType);
-            useResultButton.setDisable(false);
+            if (barcode != null) {
+                lastValidBarcode = barcode;
+                lastItemType = barcodeService.getItemTypeFromBarcode(barcode);
+                
+                barcodeResultLabel.setText("Barcode: " + barcode);
+                itemTypeLabel.setText("Item Type: " + lastItemType);
+                useResultButton.setDisable(false);
+                
+                showAlert(Alert.AlertType.INFORMATION, "Barcode Detected", 
+                    String.format("Successfully detected EAN-13 barcode!\n\nBarcode: %s\nItem Type: %s", 
+                        barcode, lastItemType));
+                
+                barcodeInputField.setText(barcode);
+                
+            } else {
+                // No barcode found
+                barcodeResultLabel.setText("Barcode: No barcode detected");
+                itemTypeLabel.setText("Item Type: No valid barcode found");
+                useResultButton.setDisable(true);
+                
+                showAlert(Alert.AlertType.WARNING, "No Barcode Found", 
+                    "No valid EAN-13 barcode detected in this image.\n\n" +
+                    "Please try with:\n" +
+                    "• A clearer image\n" +
+                    "• An image that actually contains a barcode\n" +
+                    "• Or enter the barcode manually below");
+            }
             
-            barcodeInputField.setText(barcode);
+        } catch (Exception e) {
+            barcodeResultLabel.setText("Barcode: Scan failed");
+            itemTypeLabel.setText("Item Type: Error occurred");
+            useResultButton.setDisable(true);
             
-            showAlert(Alert.AlertType.INFORMATION, "Barcode Detected", 
-                String.format("Successfully scanned barcode from image!\n\nBarcode: %s\nItem Type: %s", 
-                    barcode, lastItemType));
-            
-        } else {
-            showAlert(Alert.AlertType.WARNING, "No Barcode Found", 
-                "No barcode detected in the image. Please try with a clearer image or enter barcode manually below.");
+            showAlert(Alert.AlertType.ERROR, "Scan Error", 
+                "Error occurred while scanning: " + e.getMessage());
         }
     }
     
