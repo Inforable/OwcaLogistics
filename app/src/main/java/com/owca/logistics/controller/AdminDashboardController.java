@@ -5,12 +5,14 @@ import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.TableView;
 import com.owca.logistics.model.Courier;
 import com.owca.logistics.component.HeaderController;
 import com.owca.logistics.component.SidebarController;
+import com.owca.logistics.component.TopbarController;
 import com.owca.logistics.model.Shipment;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -24,11 +26,15 @@ public class AdminDashboardController implements NavigationController {
     
     @FXML private HeaderController headerController;
     @FXML private SidebarController sidebarController;
+    @FXML private TopbarController topbarController;
     @FXML private StackPane contentArea;
     @FXML private VBox defaultContent;
     @FXML private StackPane tableCarousel;
     @FXML private StackPane pluginCarousel;
 
+    // ✅ RESPONSIVE CONTROL
+    private String currentLayout = "";
+    private static final double MOBILE_BREAKPOINT = 768;
     
     // Keep reference to current content controller for navigation
     private ShipmentManagementContentController currentShipmentController;
@@ -47,10 +53,15 @@ public class AdminDashboardController implements NavigationController {
             headerController.setDashboardTitle("👑 Admin Dashboard");
         }
         
-        // Set sidebar title
+        // SETUP BOTH SIDEBAR AND TOPBAR
         if (sidebarController != null) {
             sidebarController.setSidebarTitle("Admin Panel");
-            sidebarController.setOnNavigationSelected(this::handleSidebarNavigation);
+            sidebarController.setOnNavigationSelected(this::handleNavigation);
+        }
+        
+        if (topbarController != null) {
+            topbarController.setTopbarTitle("Admin Panel");
+            topbarController.setOnNavigationSelected(this::handleNavigation);
         }
         
         // Load CSS after scene is fully initialized
@@ -58,6 +69,7 @@ public class AdminDashboardController implements NavigationController {
             loadDashboardCSS();
             loadTablePreviews();
             loadPluginPreviews();
+            setupResponsiveLayout();
         });
         
         
@@ -84,13 +96,67 @@ public class AdminDashboardController implements NavigationController {
             e.printStackTrace();
         }
     }
+
+    private void setupResponsiveLayout() {
+        if (contentArea.getScene() != null && contentArea.getScene().getWindow() != null) {
+            Stage stage = (Stage) contentArea.getScene().getWindow();
+            
+            stage.widthProperty().addListener((obs, oldVal, newVal) -> {
+                handleResponsiveLayout(newVal.doubleValue());
+            });
+            
+            // Initial check
+            handleResponsiveLayout(stage.getWidth());
+        } else {
+            Platform.runLater(this::setupResponsiveLayout);
+        }
+    }
+
+    private void handleResponsiveLayout(double width) {
+        Platform.runLater(() -> {
+            String newLayout = width <= MOBILE_BREAKPOINT ? "mobile" : "desktop";
+            
+            if (!newLayout.equals(currentLayout)) {
+                currentLayout = newLayout;
+                
+                if (newLayout.equals("mobile")) {
+                    // Show topbar, hide sidebar
+                    if (sidebarController != null && sidebarController.sidebarRoot != null) {
+                        sidebarController.sidebarRoot.setVisible(false);
+                        sidebarController.sidebarRoot.setManaged(false);
+                    }
+                    if (topbarController != null && topbarController.topbarRoot != null) {
+                        topbarController.topbarRoot.setVisible(true);
+                        topbarController.topbarRoot.setManaged(true);
+                    }
+                    System.out.println("📱 Switched to mobile - showing topbar");
+                } else {
+                    // Show sidebar, hide topbar
+                    if (sidebarController != null && sidebarController.sidebarRoot != null) {
+                        sidebarController.sidebarRoot.setVisible(true);
+                        sidebarController.sidebarRoot.setManaged(true);
+                    }
+                    if (topbarController != null && topbarController.topbarRoot != null) {
+                        topbarController.topbarRoot.setVisible(false);
+                        topbarController.topbarRoot.setManaged(false);
+                    }
+                    System.out.println("🖥️ Switched to desktop - showing sidebar");
+                }
+            }
+        });
+    }
     
-    /**
-     * Handle navigation from sidebar
-     * This method is called when a sidebar button is clicked
-     */
-    private void handleSidebarNavigation(String navItem) {
+    // ✅ UNIFIED: Handle navigation from both sidebar and topbar
+    private void handleNavigation(String navItem) {
         System.out.println("📍 Navigating to: " + navItem);
+        
+        // ✅ Sync selection between sidebar and topbar
+        if (sidebarController != null) {
+            sidebarController.selectNavigationItem(navItem);
+        }
+        if (topbarController != null) {
+            topbarController.selectNavigationItem(navItem);
+        }
         
         switch (navItem) {
             case "Dashboard":
@@ -101,12 +167,6 @@ public class AdminDashboardController implements NavigationController {
                 break;
             case "Couriers":
                 showCourierManagement();
-                break;
-            case "Routes":
-                showRouteManagement();
-                break;
-            case "Vehicles":
-                showVehicleManagement();
                 break;
             case "Parcels":
                 showParcelsManagement();
