@@ -42,10 +42,10 @@ public class ParcelTablePreviewController {
                     Label statusLabel = new Label(item.toString());
                     switch (item) {
                         case UNREGISTERED:
-                            statusLabel.getStyleClass().add("parcel-status-unregistered"); // Amber
+                            statusLabel.getStyleClass().add("parcel-status-unregistered");
                             break;
                         case REGISTERED:
-                            statusLabel.getStyleClass().add("parcel-status-registered");; // Blue
+                            statusLabel.getStyleClass().add("parcel-status-registered");
                             break;
                         default:
                             break;
@@ -67,6 +67,27 @@ public class ParcelTablePreviewController {
         } catch (Exception e) {
             System.err.println("Failed to load parcels: " + e.getMessage());
         }
+    }
+
+    @FXML
+    private void handleRefresh() {
+        try {
+            System.out.println("Refreshing parcel table...");
+            parcelTable.getItems().clear();
+            loadRecentParcels();
+            System.out.println("Parcel table refreshed successfully");
+        } catch (Exception e) {
+            System.err.println("Failed to refresh parcel table: " + e.getMessage());
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Refresh Error");
+            alert.setHeaderText("Failed to refresh parcel data");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
+        }
+    }
+
+    public void refresh() {
+        handleRefresh();
     }
 
     public TableView<Parcel> getParcelTable() {
