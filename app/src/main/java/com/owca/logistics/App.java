@@ -22,6 +22,7 @@ import com.owca.logistics.repository.SettingsRepository;
 import com.owca.logistics.repository.ShipmentRepository;
 import com.owca.logistics.repository.UserRepository;
 import com.owca.logistics.service.AuthenticationService;
+import com.owca.logistics.service.ServiceFacade;
 import com.owca.logistics.service.CourierService;
 import com.owca.logistics.service.DigitalClockService;
 import com.owca.logistics.service.ICourierService;
