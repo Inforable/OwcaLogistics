@@ -27,7 +27,7 @@
                   <!-- Live Camera Section -->
                   <VBox spacing="10.0" style="-fx-background-color: #e8f5e8; -fx-padding: 15; -fx-border-color: #27ae60; -fx-border-width: 2; -fx-border-radius: 5;">
                      <children>
-                        <Label style="-fx-font-weight: bold; -fx-text-fill: #27ae60; -fx-font-size: 14px;" text="📹 Live Camera Scan" />
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #27ae60; -fx-font-size: 14px;" text="Live Camera Scan" />
                         <Label fx:id="cameraStatusLabel" style="-fx-text-fill: #666;" text="Camera: Ready" />
                         <HBox spacing="10.0" alignment="CENTER_LEFT">
                            <children>

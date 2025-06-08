@@ -1,8 +1,0 @@
-Manifest-Version: 1.0
-Plugin-Class: com.owca.logistics.plugin.types.analytics.AnalyticsPlugin
-Plugin-Name: Shipment Analytics Plugin
-Plugin-Version: 1.0.0
-Plugin-Description: Interactive analytics dashboard with pie charts
-Plugin-Author: OWCA Development Team
-Created-By: OWCA Logistics System
-
