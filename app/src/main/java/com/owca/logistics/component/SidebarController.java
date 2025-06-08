@@ -336,6 +336,9 @@ public class SidebarController {
     @FXML
     private void handleLogout() {
         // Logout user
+        if (ServiceRegistry.getNotificationService() != null) {
+            ServiceRegistry.getNotificationService().stopChecking();
+        }
         boolean success = authService.logout();
         if (success) {
             // Navigate back to login

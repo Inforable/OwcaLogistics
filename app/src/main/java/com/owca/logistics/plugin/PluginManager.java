@@ -2,13 +2,17 @@ package com.owca.logistics.plugin;
 
 import java.io.File;
 import java.io.InputStream;
-import java.io.IOException;
 import java.net.URL;
 import java.net.URLClassLoader;
-import java.util.*;
-import com.owca.logistics.service.ServiceFacade;
-import com.owca.logistics.model.AppSettings;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Properties;
 import java.util.stream.Collectors;
+
+import com.owca.logistics.model.AppSettings;
+import com.owca.logistics.service.ServiceFacade;
 
 public class PluginManager {
 
@@ -91,7 +95,8 @@ public class PluginManager {
             Class<?> clazz = classLoader.loadClass(className);
             Object instance = clazz.getDeclaredConstructor().newInstance();
 
-            if (instance instanceof IPlugin plugin) {
+            if (instance instanceof IPlugin) {
+                IPlugin plugin = (IPlugin) instance;
                 plugin.initialize(serviceFacade);
                 plugin.start();
                 loadedPlugins.put(plugin.getDescriptor().getId(), plugin);

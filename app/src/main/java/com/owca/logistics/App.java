@@ -28,6 +28,7 @@ import com.owca.logistics.service.DigitalClockService;
 import com.owca.logistics.service.ICourierService;
 import com.owca.logistics.service.IParcelService;
 import com.owca.logistics.service.IShipmentService;
+import com.owca.logistics.service.NotificationService;
 import com.owca.logistics.service.ParcelService;
 import com.owca.logistics.service.SettingsService;
 import com.owca.logistics.service.ShipmentService;
@@ -134,6 +135,7 @@ public class App extends Application {
                 shipmentRepository, parcelService, userRepository, authService, courierService);
             SettingsService settingsService = SettingsService.getInstance(settingsRepository, authService);
             DigitalClockService digitalClockService = DigitalClockService.getInstance();
+            NotificationService notificationService = NotificationService.getInstance(shipmentService, authService);
             
             // Set services in registry
             ServiceRegistry.setAuthService(authService);
@@ -142,6 +144,7 @@ public class App extends Application {
             ServiceRegistry.setCourierService(courierService);
             ServiceRegistry.setSettingsService(settingsService);
             ServiceRegistry.setDigitalClockService(digitalClockService);
+            ServiceRegistry.setNotificationService(notificationService);
 
             serviceFacade = new ServiceFacade(
                 authService, courierService, settingsService, parcelService, shipmentService);

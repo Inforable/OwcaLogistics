@@ -1,94 +1,100 @@
 package com.owca.logistics.service;
 
+import com.owca.logistics.enums.NotificationType;
+import com.owca.logistics.enums.UserRole;
 import com.owca.logistics.model.Notification;
-
+import com.owca.logistics.model.Shipment;
+import com.owca.logistics.model.User;
 import javafx.application.Platform;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+import java.time.LocalDateTime;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
-/**
- * Service for managing and displaying in-app notifications.
- * Implemented as a Singleton.
- * Uses JavaFX properties to allow UI components to observe notifications.
- */
 public class NotificationService implements INotificationService {
 
     private static volatile NotificationService instance;
+    private final IShipmentService shipmentService;
+    private final IAuthenticationService authService;
 
-    private final ObjectProperty<Notification> latestNotification;
-    private final ObservableList<Notification> notificationHistory;
+    private final ObjectProperty<Notification> latestNotification = new SimpleObjectProperty<>(null);
+    private final Set<String> notifiedShipmentIds = new HashSet<>();
+    private Thread checkingThread;
+    private volatile boolean isRunning = false;
 
-    private static final int MAX_HISTORY_SIZE = 10;
-
-    // Konstruktor privat untuk Singleton
-    private NotificationService() {
-        this.latestNotification = new SimpleObjectProperty<>(null);
-        this.notificationHistory = FXCollections.observableArrayList();
+    private NotificationService(IShipmentService shipmentService, IAuthenticationService authService) {
+        this.shipmentService = shipmentService;
+        this.authService = authService;
     }
 
-    /**
-     * Gets the single instance of NotificationService.
-     * Uses double-checked locking for thread-safe lazy initialization.
-     *
-     * @return The singleton instance of NotificationService.
-     */
-    public static NotificationService getInstance() {
+    public static synchronized NotificationService getInstance(IShipmentService shipmentService, IAuthenticationService authService) {
         if (instance == null) {
-            synchronized (NotificationService.class) {
-                if (instance == null) {
-                    instance = new NotificationService();
-                }
-            }
+            instance = new NotificationService(shipmentService, authService);
         }
         return instance;
     }
 
     @Override
-    public void showNotification(Notification notification) {
-        if (notification == null) {
-            return;
-        }
-        if (Platform.isFxApplicationThread()) {
-            this.latestNotification.set(null);
-            this.latestNotification.set(notification);
-            addNotificationToHistory(notification);
-        } else {
-            Platform.runLater(() -> {
-                this.latestNotification.set(null);
-                this.latestNotification.set(notification);
-                addNotificationToHistory(notification);
-            });
-        }
-        System.out.println("Notifikasi: [" + notification.getType() + "] " +
-                           (notification.getTitle() != null ? notification.getTitle() + " - " : "") +
-                           notification.getMessage());
+    public void startChecking() {
+        if (isRunning) return;
+        isRunning = true;
+        System.out.println("Memulai Notification Service untuk Kurir...");
+
+        checkingThread = new Thread(() -> {
+            while (isRunning) {
+                try {
+                    if (authService.isAuthenticated() && authService.getCurrentUserRole() == UserRole.COURIER) {
+                        User courier = authService.getCurrentUser();
+                        LocalDateTime lastLogin = courier.getLastLogin();
+                        List<Shipment> assignedShipments = shipmentService.getShipmentsForCourierDashboard(courier.getUserId());
+
+                        List<Shipment> newAssignments = assignedShipments.stream()
+                            .filter(s -> s.getLatestUpdatedDate().isAfter(lastLogin) && !notifiedShipmentIds.contains(s.getShipmentID()))
+                            .sorted(Comparator.comparing(Shipment::getLatestUpdatedDate))
+                            .collect(Collectors.toList());
+
+                        for (Shipment shipment : newAssignments) {
+                            Notification newAssignmentNotif = new Notification(
+                                NotificationType.PARCEL_ASSIGNMENT,
+                                "Tugas Baru Diterima",
+                                "Anda mendapatkan tugas pengiriman baru untuk resi: " + shipment.getNoResi()
+                            );
+
+                            Platform.runLater(() -> {
+                                latestNotification.set(null);
+                                latestNotification.set(newAssignmentNotif);
+                            });
+
+                            notifiedShipmentIds.add(shipment.getShipmentID());
+                        }
+                    }
+                    Thread.sleep(20000); // Cek setiap 20 detik
+                } catch (InterruptedException e) {
+                    isRunning = false;
+                }
+            }
+            System.out.println("Notification Service untuk Kurir berhenti.");
+        });
+
+        checkingThread.setDaemon(true);
+        checkingThread.start();
     }
 
-    private void addNotificationToHistory(Notification notification) {
-        if (notificationHistory.size() >= MAX_HISTORY_SIZE) {
-            notificationHistory.remove(0);
+    @Override
+    public void stopChecking() {
+        isRunning = false;
+        if (checkingThread != null) {
+            checkingThread.interrupt();
         }
-        notificationHistory.add(notification);
+        notifiedShipmentIds.clear();
     }
 
     @Override
     public ObjectProperty<Notification> latestNotificationProperty() {
         return this.latestNotification;
-    }
-
-    @Override
-    public ObservableList<Notification> getNotificationHistory() {
-        return FXCollections.unmodifiableObservableList(this.notificationHistory);
-    }
-
-    @Override
-    public void clearNotificationHistory() {
-         if (Platform.isFxApplicationThread()) {
-            this.notificationHistory.clear();
-        } else {
-            Platform.runLater(this.notificationHistory::clear);
-        }
     }
 }

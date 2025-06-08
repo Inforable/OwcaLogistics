@@ -49,16 +49,6 @@
   "profilPicPath" : "",
   "userConcreteType" : "courier"
 }, {
-  "userId" : "CR0002",
-  "fullname" : "Syafiq Ganteng",
-  "role" : "COURIER",
-  "lastLogin" : "2025-06-07T19:23:27.8243419",
-  "isActive" : true,
-  "gender" : "FEMALE",
-  "birthDate" : "1992-08-22",
-  "profilPicPath" : null,
-  "userConcreteType" : "courier"
-}, {
   "userId" : "CR0006",
   "fullname" : "Riza",
   "role" : "COURIER",
@@ -87,4 +77,14 @@
   "username" : "admin",
   "password" : "admin123",
   "userConcreteType" : "admin"
+}, {
+  "userId" : "CR0002",
+  "fullname" : "Syafiq Ganteng",
+  "role" : "COURIER",
+  "lastLogin" : "2025-06-08T15:48:00.887981698",
+  "isActive" : true,
+  "gender" : "FEMALE",
+  "birthDate" : "1992-08-22",
+  "profilPicPath" : null,
+  "userConcreteType" : "courier"
 } ]

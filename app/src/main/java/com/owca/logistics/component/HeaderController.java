@@ -12,6 +12,7 @@ import com.owca.logistics.model.Admin;
 import com.owca.logistics.model.Courier;
 import com.owca.logistics.service.AuthenticationService;
 import com.owca.logistics.config.FXMLSceneManager;
+import com.owca.logistics.config.ServiceRegistry;
 import com.owca.logistics.App;
 
 public class HeaderController {
@@ -80,6 +81,9 @@ public class HeaderController {
     
     @FXML
     private void handleLogout() {
+        if (ServiceRegistry.getNotificationService() != null) {
+            ServiceRegistry.getNotificationService().stopChecking();
+        }
         // Logout user
         boolean success = authService.logout();
         if (success) {

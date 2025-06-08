@@ -4,9 +4,12 @@ import com.owca.logistics.config.ServiceRegistry;
 import com.owca.logistics.component.SidebarController;
 import com.owca.logistics.enums.ShipmentStatus;
 import com.owca.logistics.model.Shipment;
+import com.owca.logistics.model.Notification;
 import com.owca.logistics.service.AuthenticationService;
+import com.owca.logistics.service.INotificationService;
 import com.owca.logistics.service.IShipmentService;
 
+import javafx.animation.PauseTransition;
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.SimpleObjectProperty;
@@ -18,8 +21,13 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Text;  
+import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import javafx.util.Callback;
-
+import javafx.util.Duration;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -113,7 +121,48 @@ public class CourierDashboardController {
         // Load CSS
         Platform.runLater(this::loadDashboardCSS);
         
-        System.out.println("✅ CourierDashboardController initialization completed");
+        setupNotificationListener();
+    }
+
+    private void setupNotificationListener() {
+        INotificationService notificationService = ServiceRegistry.getNotificationService();
+        if (notificationService == null) return;
+
+        notificationService.latestNotificationProperty().addListener((obs, oldNotif, newNotif) -> {
+            if (newNotif != null) {
+                showToastNotification(newNotif);
+            }
+        });
+    }
+
+    private void showToastNotification(Notification notification) {
+        Stage toastStage = new Stage();
+        toastStage.initOwner(root.getScene().getWindow());
+        toastStage.setResizable(false);
+        toastStage.initStyle(StageStyle.TRANSPARENT);
+
+        StackPane rootPane = new StackPane();
+        rootPane.setStyle("-fx-background-radius: 8; -fx-background-color: rgba(23, 23, 23, 0.85); -fx-padding: 15px;");
+        
+        Text text = new Text(notification.getTitle() + "\n" + notification.getMessage());
+        text.setFill(Color.WHITE);
+        rootPane.getChildren().add(text);
+
+        Scene scene = new Scene(rootPane);
+        scene.setFill(Color.TRANSPARENT);
+        toastStage.setScene(scene);
+
+        // Atur posisi di pojok kanan atas
+        javafx.geometry.Rectangle2D screenBounds = javafx.stage.Screen.getPrimary().getVisualBounds();
+        toastStage.setX(screenBounds.getMaxX() - 350 - 10);
+        toastStage.setY(screenBounds.getMinY() + 10);
+        
+        toastStage.show();
+
+        // Transisi untuk menghilangkan popup setelah beberapa detik
+        PauseTransition delay = new PauseTransition(Duration.seconds(7));
+        delay.setOnFinished(event -> toastStage.close());
+        delay.play();
     }
     
     private void setupFilters() {

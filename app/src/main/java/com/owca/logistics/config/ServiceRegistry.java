@@ -20,6 +20,7 @@ public class ServiceRegistry {
     private static IUserRepository userRepository;
     private static IParcelRepository parcelRepository;
     private static ISettingsRepository settingsRepository;
+    private static INotificationService notificationService;
     
     // Getters
     public static IShipmentService getShipmentService() {
@@ -61,6 +62,10 @@ public class ServiceRegistry {
     public static ISettingsRepository getSettingsRepository() {
         return settingsRepository;
     }
+
+    public static INotificationService getNotificationService() {
+        return notificationService;
+    }
     
     // Setters
     public static void setShipmentService(IShipmentService service) {
@@ -101,6 +106,10 @@ public class ServiceRegistry {
     
     public static void setSettingsRepository(ISettingsRepository repository) {
         settingsRepository = repository;
+    }
+
+    public static void setNotificationService(INotificationService service) {
+        notificationService = service;
     }
 
     public static void registerUserRepository(UserRepository newRepository) {

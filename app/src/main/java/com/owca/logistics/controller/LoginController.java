@@ -64,6 +64,7 @@ public class LoginController {
         }
         boolean ok = authService.loginCourier(fullname);
         if (ok) {
+            ServiceRegistry.getNotificationService().startChecking();
             navigateToDashboard(authService.getCurrentUser());
         } else {
             showAlert("Login Failed", "Courier not found");
