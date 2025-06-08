@@ -3,6 +3,8 @@ package com.owca.logistics.service;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
+import org.springframework.cglib.core.Local;
+
 import com.owca.logistics.enums.UserRole;
 import com.owca.logistics.model.Admin;
 import com.owca.logistics.model.Courier;
@@ -13,6 +15,7 @@ import com.owca.logistics.repository.IUserRepository;
 public class AuthenticationService implements IAuthenticationService {
     private static AuthenticationService instance;
     private User currentUser;
+    private LocalDateTime lastLoginTime;
     private final IUserRepository userRepository;
 
     private AuthenticationService(IUserRepository userRepository) {
@@ -60,8 +63,7 @@ public class AuthenticationService implements IAuthenticationService {
             
             if (user instanceof Courier && user.isActive()) {
                 this.currentUser = user;
-                user.setLastLogin(LocalDateTime.now());
-                userRepository.save(user);
+                lastLoginTime = LocalDateTime.now();
                 System.out.println("Courier login successful!");
                 return true;
             } else {
@@ -83,6 +85,9 @@ public class AuthenticationService implements IAuthenticationService {
     public boolean logout(){
         try {
             if (userRepository instanceof AbstractFileRepository) {
+                User user = getCurrentUser();
+                user.setLastLogin(lastLoginTime);
+                userRepository.save(user);
                 ((AbstractFileRepository<?, ?>) userRepository).flushToFile();
             }
             this.currentUser = null;

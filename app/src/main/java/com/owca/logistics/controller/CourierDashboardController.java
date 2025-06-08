@@ -128,14 +128,18 @@ public class CourierDashboardController {
         INotificationService notificationService = ServiceRegistry.getNotificationService();
         if (notificationService == null) return;
 
+        System.out.println("Notif jalan");
         notificationService.latestNotificationProperty().addListener((obs, oldNotif, newNotif) -> {
             if (newNotif != null) {
                 showToastNotification(newNotif);
+                System.out.println("harusnya muncul");
             }
+            else System.out.println("Emang gada notif ae");
         });
     }
 
     private void showToastNotification(Notification notification) {
+        System.out.println("Tes Notification: " + notification.getTitle() + " - " + notification.getMessage());
         Stage toastStage = new Stage();
         toastStage.initOwner(root.getScene().getWindow());
         toastStage.setResizable(false);

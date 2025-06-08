@@ -9,8 +9,8 @@
             fx:controller="com.owca.logistics.controller.EditShipmentContentController">
    
    <center>
-       <ScrollPane fitToWidth="true" styleClass="transparent-scroll-pane">
-           <VBox spacing="20" styleClass="dashboard-content">
+       
+           <VBox spacing="20" alignment="CENTER_LEFT">
                
                <!-- Form Header -->
                <HBox alignment="CENTER_LEFT" spacing="20" styleClass="dashboard-header">
@@ -20,7 +20,9 @@
                </HBox>
                
                <!-- Basic Information -->
-               <VBox spacing="15" styleClass="dashboard-subcontent">
+            <ScrollPane fitToWidth="true" styleClass="transparent-scroll-pane">
+                <VBox spacing="20" alignment="CENTER_LEFT">
+                <VBox spacing="15" styleClass="dashboard-subcontent">
                    <HBox spacing="20">
                        <VBox spacing="5" HBox.hgrow="ALWAYS">
                            <Label text="Shipment ID*" styleClass="field-label"/>
@@ -179,8 +181,9 @@
                    <Button text="Cancel" onAction="#handleCancel" styleClass="danger-button, btn-medium"/>
                    <Button text="Update Shipment" onAction="#handleUpdateShipment" styleClass="action-button, btn-medium"/>
                </HBox>
-               
-           </VBox>
-       </ScrollPane>
+               <Label text=""/>
+               </VBox>
+           </ScrollPane>
+       </VBox>
    </center>
 </BorderPane>
